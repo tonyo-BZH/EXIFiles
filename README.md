@@ -1,9 +1,9 @@
 # EXIFiles
 <img src="https://github.com/tonyo-BZH/EXIFiles/blob/main/ressources/logos/titre-noir.jpg" alt="logo" width="400">  
 
-**EXIFiles** est une application web permettant d’examiner les métadonnées contenues dans des fichiers, notamment les photographies, les vidéos et les fichiers audio. à partir de la version 2.0 il est également possible de modifier et compléter les données EXIF des images JPEG.
+**EXIFiles** est une application web permettant d’examiner les métadonnées contenues dans des fichiers, notamment les photographies, les vidéos et les fichiers audio. à partir de la version 2.0 il est également possible de modifier et compléter les métadonnées de certains fichiers.
 
-La particularité de cette application est qu'elle propose une géolocalisation et la génération de parcours dans une carte intégrée. De plus elle fonctionne localement dans un navigateur sans installation ni compte.
+La particularité de cette application est qu'elle propose une géolocalisation via des coordonnées GPS et la génération de parcours dans une carte intégrée. De plus elle fonctionne localement dans un navigateur sans installation ni compte.
 
 L’application aide à comprendre quelles informations un fichier peut révéler : date de prise de vue, caractéristiques du média, coordonnées GPS, informations IPTC/XMP ou encore tags audio. Elle peut notamment servir à l’analyse de fichiers, à la sensibilisation à la vie privée numérique et à des activités pédagogiques autour des métadonnées.  
 
