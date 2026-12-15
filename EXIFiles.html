@@ -9,8 +9,8 @@
 <title>EXIFiles</title>
 <script>
 /* === À MODIFIER À CHAQUE PUBLICATION (mettre aussi à jour version.json et créer la release GitHub) === */
-var APP_VERSION = "2.2";
-var APP_DATE = "22/11/2026";
+var APP_VERSION = "3.0";
+var APP_DATE = "15/12/2026";
 </script>
 <style>
 /* Leaflet 1.9.4 (BSD-2-Clause) */
@@ -743,12 +743,29 @@ td.act{white-space:nowrap}
 .stamp{display:none;flex:none;width:clamp(120px,16vw,190px);height:auto;pointer-events:none}
 body.editmode .stamp{display:block}
 .sv{position:relative;display:inline-flex}
-.sv[data-tip]:hover::after,.sv[data-tip]:focus-within::after{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 8px);z-index:60;width:max-content;max-width:min(320px,80vw);padding:8px 12px;border:1px solid #d02a24;border-radius:8px;background:var(--surface);color:#d02a24;font:600 .85rem/1.35 var(--body);box-shadow:0 6px 20px rgba(0,0,0,.3);pointer-events:none;white-space:normal}
-:root[data-theme="dark"] .sv[data-tip]:hover::after,:root[data-theme="dark"] .sv[data-tip]:focus-within::after{color:#ff6b63;border-color:#ff6b63}
-.tipbad{display:block;position:relative;margin-top:8px;padding:6px 10px;border:1px solid #d02a24;border-radius:8px;background:var(--surface);color:#d02a24;font-size:.82rem;font-weight:600;line-height:1.3}
-.tipbad::before{content:"";position:absolute;left:14px;top:-6px;width:10px;height:10px;background:var(--surface);border-left:1px solid #d02a24;border-top:1px solid #d02a24;transform:rotate(45deg)}
-:root[data-theme="dark"] .tipbad{color:#ff6b63;border-color:#ff6b63}
-:root[data-theme="dark"] .tipbad::before{border-color:#ff6b63}
+.kv.pre dd{white-space:pre-wrap;overflow-wrap:anywhere}
+#drop.locked{opacity:.45;filter:grayscale(1);cursor:not-allowed}
+#drop.locked *{pointer-events:none}
+.ef textarea{width:100%;box-sizing:border-box;font:inherit;padding:7px 9px;border:2px dotted #ffd400;border-radius:8px;background:transparent;color:inherit;resize:vertical;min-height:4.2em}
+.ef textarea.dirty{color:#ff6b63}
+.ef.wide{grid-column:1/-1}
+.acover{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:16px 0 4px}
+.acimg{width:120px;height:120px;display:flex;align-items:center;justify-content:center;border:2px dotted #ffd400;border-radius:10px;overflow:hidden;font-size:.8rem;text-align:center;padding:4px;box-sizing:border-box}
+.acimg img{max-width:100%;max-height:100%;display:block}
+.acbtns{display:flex;gap:10px;flex-wrap:wrap}
+.bkind{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+.bkind button[aria-pressed="true"]{outline:2px solid #ffd400}
+#ntip{position:fixed;inset:auto;margin:0;overflow:visible;width:max-content;max-width:min(340px,86vw);padding:9px 14px;border:1px solid #0ff;border-radius:6px;background:#000;color:#0ff;font:500 13.5px/1.4 var(--body);text-align:left;white-space:normal;box-shadow:0 0 10px #0ff,0 0 20px #0ff;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility .3s;z-index:2000}
+#ntip.on{opacity:1;visibility:visible}
+#ntip.err{border-color:#ff3b30;color:#ff6b63;box-shadow:0 0 10px #ff3b30,0 0 20px #ff3b30}
+.tip button:disabled,.sv button:disabled{pointer-events:none}
+.tipbad{display:block;position:relative;margin-top:10px;padding:7px 11px;border:1px solid #ff3b30;border-radius:6px;background:#000;color:#ff6b63;font-size:.82rem;font-weight:600;line-height:1.3;box-shadow:0 0 6px #ff3b30,0 0 14px rgba(255,59,48,.55)}
+.tipbad::before{content:"";position:absolute;left:14px;top:-6px;width:10px;height:10px;background:#000;border-left:1px solid #ff3b30;border-top:1px solid #ff3b30;transform:rotate(45deg)}
+.leaflet-tooltip.thm{background:#000;color:#0ff;border:1px solid #0ff;border-radius:6px;box-shadow:0 0 10px #0ff,0 0 20px #0ff}
+.leaflet-tooltip-top.thm::before{border-top-color:#0ff}
+.leaflet-tooltip-bottom.thm::before{border-bottom-color:#0ff}
+.leaflet-tooltip-left.thm::before{border-left-color:#0ff}
+.leaflet-tooltip-right.thm::before{border-right-color:#0ff}
 .ef input.bad{border-color:#d02a24;background:rgba(208,42,36,.08)}
 .tg{cursor:help;display:inline-flex;align-items:center;gap:8px;font-size:.9rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
 .sw{all:unset;display:inline-block;cursor:pointer;position:relative;width:46px;height:26px;border-radius:13px;background:var(--line);transition:background .15s;flex:none}
@@ -877,7 +894,7 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.45)}
 .mtip{max-width:170px;white-space:normal;text-align:center;line-height:1.3}
 .mtn{font-weight:700}
 .mtf{overflow-wrap:anywhere}
-.mtd{color:#5b6776;font-size:.8rem}
+.mtd{color:#8ffcff;font-size:.8rem}
 .mtip img{display:block;max-width:160px;max-height:160px;border-radius:4px;margin:0 auto 4px}
 .lm{border-radius:50%;background:#fff;border:3px solid #2740e6;color:#18212d;font:600 11px/18px var(--body);text-align:center}
 .lm.first{border-color:#16794c}
@@ -927,7 +944,7 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.45)}
     </table>
     <div class="empty" id="empty">Aucun fichier pour l'instant.</div>
   </div>
-  <div class="row" id="batchRow" hidden><button type="button" class="bx ed-ctl" id="batchBtn" aria-pressed="false" title="Modifier les mêmes métadonnées dans tous les fichiers compatibles (JPEG, PNG, WebP) de la liste">✏️ Modifier en lot 📚</button><span class="sub" style="margin:0">…ou sélectionnez 1 fichier pour le modifier individuellement</span></div>
+  <div class="row" id="batchRow" hidden><button type="button" class="bx ed-ctl" id="batchBtn" aria-pressed="false" title="Modifier les mêmes métadonnées dans tous les fichiers compatibles (photos JPEG, PNG, WebP ou fichiers audio) de la liste">✏️ Modifier en lot 📚</button><span class="sub" id="batchHint" style="margin:0">…ou sélectionnez 1 fichier pour le modifier individuellement</span></div>
   <textarea id="csv" hidden readonly aria-label="Export CSV"></textarea>
   <section id="panel" hidden aria-live="polite"></section>
   <section id="route" hidden aria-live="polite"></section>
@@ -956,7 +973,7 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.45)}
   <div class="acts"><button type="button" class="primary" id="pdfDlgOk">OK</button></div>
 </dialog>
 <dialog id="editDlg" class="dlg wide" aria-labelledby="editDlgTxt">
-  <p id="editDlgTxt"><strong>Avertissement :</strong> N’utilisez pas cet outil à des fins illégales, frauduleuses ou trompeuses.<br>Utilisez cette fonctionnalité en toute connaissance de cause, car les modifications apportées seront irréversibles.<br>Seuls les documents de type <strong>image</strong> aux formats JPEG, PNG et WebP (extensions <strong>.JPG</strong>, <strong>.JPEG</strong>, <strong>.JFIF</strong>, <strong>.PNG</strong> et <strong>.WEBP</strong>) peuvent être modifiés.</p>
+  <p id="editDlgTxt"><strong>Avertissement :</strong> N’utilisez pas cet outil à des fins illégales, frauduleuses ou trompeuses.<br>Utilisez cette fonctionnalité en toute connaissance de cause, car les modifications apportées seront irréversibles.<br>Seuls les fichiers de type <strong>image</strong> (JPEG, PNG et WebP : extensions <strong>.JPG</strong>, <strong>.JPEG</strong>, <strong>.JFIF</strong>, <strong>.PNG</strong> et <strong>.WEBP</strong>) et <strong>audio</strong> (MP3, FLAC, Ogg, Opus, M4A, WAV, AIFF et WMA) et <strong>vidéo</strong> (MP4, MOV, M4V et 3GP) peuvent être modifiés.</p>
   <label for="editPhrase">Pour activer le mode Édition, recopiez exactement le texte (en respectant les majuscules) :<br> <strong>OK</strong></label>
   <input type="text" id="editPhrase" autocomplete="off" autocapitalize="off" spellcheck="false">
   <p class="err" id="editErr" role="alert" hidden>Le texte saisi ne correspond pas. Recopiez exactement : OK</p>
@@ -970,8 +987,8 @@ dialog.dlg::backdrop{background:rgba(0,0,0,.45)}
 <dialog id="allDlg" class="dlg wide" aria-labelledby="allTitle">
   <h2 id="allTitle">⚠️ Supprimer toutes les métadonnées</h2>
   <p id="allIntro"></p>
-  <p>Cela concerne la position GPS, les dates, l’auteur, l’appareil, les numéros de série, la miniature intégrée, les données du constructeur, les blocs IPTC et XMP et les commentaires. Une fois la copie enregistrée, ces informations ne pourront plus être récupérées dans cette copie.</p>
-  <p>L’image elle-même, son orientation et son profil de couleurs sont conservés. Les fichiers d’origine ne sont jamais modifiés, et la suppression n’est appliquée qu’à l’enregistrement.</p>
+  <p id="allBody1">Cela concerne la position GPS, les dates, l’auteur, l’appareil, les numéros de série, la miniature intégrée, les données du constructeur, les blocs IPTC et XMP et les commentaires. Une fois la copie enregistrée, ces informations ne pourront plus être récupérées dans cette copie.</p>
+  <p id="allBody2">L’image elle-même, son orientation et son profil de couleurs sont conservés. Les fichiers d’origine ne sont jamais modifiés, et la suppression n’est appliquée qu’à l’enregistrement.</p>
   <div class="acts"><button type="button" id="allCancel">Annuler</button><button type="button" class="primary" id="allOk">Tout supprimer</button></div>
 </dialog>
 <dialog id="privDlg" class="dlg wide" aria-labelledby="privTitle">
@@ -3638,7 +3655,7 @@ SOFTWARE.
           m.onloadedmetadata=function(){
             var s=isFinite(m.duration)?fmtDur(m.duration):"";
             if(m.videoWidth) s+=(s?" · ":"")+m.videoWidth+" × "+m.videoHeight+" px";
-            it.extra=s;URL.revokeObjectURL(url);done();
+            if(!it.audioExtra) it.extra=s;URL.revokeObjectURL(url);done();
           };
           m.onerror=function(){URL.revokeObjectURL(url);done()};
           m.src=url;
@@ -3648,6 +3665,7 @@ SOFTWARE.
   }
 
   function addFiles(list){
+    if(batch.on){statusEl.textContent="Ajout de fichiers impossible pendant la modification en lot : quittez d’abord ce mode.";return}
     var arr=Array.prototype.slice.call(list);
     if(!arr.length) return;
     var fresh=arr.map(function(f){
@@ -3680,9 +3698,11 @@ SOFTWARE.
   function isImg(it){return /^image\//.test(it.type)||/\.(jpe?g|jfif|png|gif|webp|bmp|avif|tiff?|heic|heif)$/i.test(it.name)}
   function thumbHtml(it){return it.thumb?'<img class="lt" src="'+it.thumb+'" alt="">':""}
   async function createdOf(it){
-    if(it.created||!window.exifr||!isImg(it)) return;
+    if(it.created) return;
+    if(!isImg(it)&&isVideoItem(it)){var VM=await mediaOf(it);if(VM&&VM.kind==="video"&&VM.V.date) it.created=VM.V.date.getTime();return}
+    if(!window.exifr||!isImg(it)) return;
     try{
-      var m=await exifr.parse(it.file,["DateTimeOriginal","CreateDate"]), d=m&&(m.DateTimeOriginal||m.CreateDate);
+      var m=await exifr.parse(await exifrSrc(it),["DateTimeOriginal","CreateDate"]), d=m&&(m.DateTimeOriginal||m.CreateDate);
       if(d instanceof Date&&!isNaN(d)) it.created=d.getTime();
     }catch(e){}
   }
@@ -3710,7 +3730,7 @@ SOFTWARE.
       var dir=it.path?'<small>'+esc(it.path.slice(0,it.path.length-it.name.length))+'</small>':"";
       return '<tr'+(it.id===selId?' class="sel"':'')+'><td class="th" data-th="'+it.id+'">'+thumbHtml(it)+'</td><td class="name"><button type="button" data-id="'+it.id+'" title="Voir toutes les métadonnées">'+esc(it.name)+'</button>'+dir+'</td><td>'+esc(it.ext||"—")+'</td><td>'+esc(it.type)+
         '</td><td class="num" title="'+it.size.toLocaleString("fr-FR")+' octets">'+fmtSize(it.size)+
-        '</td><td class="num" data-cr="'+it.id+'">'+(it.created?fmtDate(it.created):"—")+'</td><td class="num">'+fmtDate(it.mod)+'</td><td>'+esc(it.extra||"—")+
+        '</td><td class="num" data-cr="'+it.id+'">'+(it.created?fmtDate(it.created):"—")+'</td><td class="num">'+fmtDate(it.mod)+'</td><td data-ex="'+it.id+'">'+esc(it.extra||"—")+
         '</td><td class="gp" data-gp="'+it.id+'">'+gpsHtml(it)+'</td><td class="act"><button type="button" class="rm" data-rm="'+it.id+'" title="Retirer de la liste" aria-label="Retirer '+esc(it.name)+' de la liste">✕</button></td></tr>';
     }).join("");
     r.forEach(function(it){
@@ -3718,6 +3738,10 @@ SOFTWARE.
         it.tq=true;
         thumbQ=thumbQ.then(function(){return thumbOf(it)}).then(function(){setThumbCell(it)},function(){});
         metaQ=metaQ.then(function(){return geoOf(it)}).then(function(){setGpsCell(it);return createdOf(it)}).then(function(){setCreatedCell(it)},function(){});
+      }else if(isMediaItem(it)&&!it.tq){
+        it.tq=true;
+        thumbQ=thumbQ.then(function(){return thumbOf(it)}).then(function(){setThumbCell(it)},function(){});
+        metaQ=metaQ.then(function(){return mediaOf(it)}).then(function(M){var x=M&&(M.kind==="audio"?M.A.extra:M.V.extra);if(x){it.extra=x;it.audioExtra=true}setExtraCell(it);return geoOf(it)}).then(function(){setGpsCell(it);return createdOf(it)}).then(function(){setCreatedCell(it)},function(){});
       }
     });
     $("empty").hidden=items.length>0;
@@ -3769,6 +3793,1867 @@ SOFTWARE.
   function entries(o){return Object.keys(o||{}).filter(function(k){return o[k]!==undefined}).map(function(k){return [k,o[k]]})}
   function b64(d){var s="",a=new Uint8Array(d);for(var i=0;i<a.length;i+=8192)s+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return btoa(s)}
 
+  /* ===== Lecture des métadonnées audio : FLAC, OGG/Opus, WAV, AIFF, WMA (+ informations techniques MP3, M4A, MP4) ===== */
+  var AUDIO_EXT=/\.(flac|wav|aif|aiff|aifc|mp3|ogg|oga|opus|m4a|mp4|wma)$/i;
+  function isAudioItem(it){return AUDIO_EXT.test(it.name)||/^audio\//.test(it.type)}
+  function be16(b,i){return (b.charCodeAt(i)<<8)|b.charCodeAt(i+1)}
+  function le16(b,i){return b.charCodeAt(i)|(b.charCodeAt(i+1)<<8)}
+  function le64(b,i){return le32(b,i)+le32(b,i+4)*4294967296}
+  function be64(b,i){return be32(b,i)*4294967296+be32(b,i+4)}
+  function decTxt(bin,enc){
+    try{return new TextDecoder(enc||"utf-8").decode(binToU8(bin))}catch(e){return bin}
+  }
+  function decAuto(bin){
+    bin=bin.replace(/\x00+$/,"");
+    try{return new TextDecoder("utf-8",{fatal:true}).decode(binToU8(bin))}catch(e){return decTxt(bin,"windows-1252")}
+  }
+  function rdr(file){
+    return {size:file.size,read:async function(off,len){
+      if(off>=file.size||len<=0) return "";
+      return u8ToBin(new Uint8Array(await file.slice(off,Math.min(file.size,off+len)).arrayBuffer()));
+    }};
+  }
+  function audioSniff(h){
+    if(h.slice(0,4)==="fLaC") return "flac";
+    if(h.slice(0,4)==="OggS") return "ogg";
+    if(h.slice(0,4)==="RIFF"&&h.slice(8,12)==="WAVE") return "wav";
+    if(h.slice(0,4)==="FORM"&&/^(AIFF|AIFC)$/.test(h.slice(8,12))) return "aiff";
+    if(h.slice(4,8)==="ftyp") return "mp4";
+    if(h.slice(0,16)==="\x30\x26\xB2\x75\x8E\x66\xCF\x11\xA6\xD9\x00\xAA\x00\x62\xCE\x6C") return "wma";
+    if(h.slice(0,3)==="ID3"||(h.charCodeAt(0)===255&&(h.charCodeAt(1)&224)===224)) return "mp3";
+    return "";
+  }
+  function chLabel(n){return n===1?"Mono":n===2?"Stéréo":n===6?"5.1 (6 canaux)":n===8?"7.1 (8 canaux)":n+" canaux"}
+  function khz(sr){return (sr/1000).toLocaleString("fr-FR",{maximumFractionDigits:2})+" kHz"}
+  function kbps(b){return Math.round(b/1000)+" kb/s"}
+  function durLabel(s){return fmtDur(s)+" ("+s.toLocaleString("fr-FR",{maximumFractionDigits:2})+" s)"}
+  var TAGNAMES={title:"Titre",artist:"Artiste",album:"Album",albumartist:"Artiste de l’album",date:"Date / année",track:"Piste",disc:"Disque",genre:"Genre",composer:"Compositeur",performer:"Interprète",conductor:"Chef d’orchestre",comment:"Commentaire",lyrics:"Paroles",copyright:"Copyright",publisher:"Éditeur / label",encoder:"Encodeur / logiciel",bpm:"BPM",isrc:"ISRC",language:"Langue",description:"Description",keywords:"Mots-clés",subject:"Sujet",engineer:"Ingénieur",source:"Source"};
+  function normTags(map){
+    if(map.comment===undefined&&map.description!==undefined){map.comment=map.description;delete map.description}
+    var out=[];
+    Object.keys(TAGNAMES).forEach(function(k){if(map[k]!==undefined&&map[k]!=="") out.push([TAGNAMES[k],map[k]])});
+    return out;
+  }
+  var VORBISMAP={TITLE:"title",ARTIST:"artist",ALBUM:"album",ALBUMARTIST:"albumartist","ALBUM ARTIST":"albumartist",DATE:"date",YEAR:"date",TRACKNUMBER:"track",DISCNUMBER:"disc",GENRE:"genre",COMPOSER:"composer",PERFORMER:"performer",CONDUCTOR:"conductor",COMMENT:"comment",DESCRIPTION:"description",LYRICS:"lyrics",UNSYNCEDLYRICS:"lyrics",COPYRIGHT:"copyright",ORGANIZATION:"publisher",LABEL:"publisher",PUBLISHER:"publisher",ENCODER:"encoder","ENCODED-BY":"encoder",BPM:"bpm",ISRC:"isrc",LANGUAGE:"language"};
+  function vorbisComments(d,p){
+    var n=le32(d,p); p+=4; var vendor=decTxt(d.substr(p,n)); p+=n; var c=le32(d,p); p+=4, list=[];
+    for(var i=0;i<c&&p+4<=d.length;i++){
+      var l=le32(d,p); p+=4; var s=decTxt(d.substr(p,l)); p+=l;
+      var e=s.indexOf("="); list.push(e>0?[s.slice(0,e),s.slice(e+1)]:[s,""]);
+    }
+    return {vendor:vendor,list:list};
+  }
+  function flacPicture(d){
+    var p=4, ml=be32(d,p); p+=4; var mime=d.substr(p,ml); p+=ml; var dl=be32(d,p); p+=4+dl; p+=16; var n=be32(d,p); p+=4;
+    return {format:mime||"image/jpeg",data:binToU8(d.substr(p,n))};
+  }
+  function applyVorbis(out,vc){
+    var map={}, cnt={};
+    out.raw.push(["Fabricant de l’encodeur",vc.vendor]);
+    vc.list.forEach(function(kv){
+      var K=kv[0].toUpperCase(), v=kv[1];
+      if(K==="METADATA_BLOCK_PICTURE"){
+        try{out.cover=out.cover||flacPicture(atob(v))}catch(e){}
+        out.raw.push([kv[0],"[image intégrée]"]); return;
+      }
+      out.raw.push([kv[0],v]);
+      if(K==="TRACKTOTAL"||K==="TOTALTRACKS"){cnt.track=v;return}
+      if(K==="DISCTOTAL"||K==="TOTALDISCS"){cnt.disc=v;return}
+      var m=VORBISMAP[K]; if(m&&map[m]===undefined) map[m]=v;
+    });
+    if(cnt.track&&map.track&&map.track.indexOf("/")<0) map.track+="/"+cnt.track;
+    if(cnt.disc&&map.disc&&map.disc.indexOf("/")<0) map.disc+="/"+cnt.disc;
+    out.tags=normTags(map);
+  }
+  /* --- ID3v2 minimal (blocs ID3 dans WAV / AIFF) --- */
+  function id3Text(enc,b){
+    if(enc===0) return decTxt(b,"iso-8859-1").replace(/\x00+$/,"");
+    if(enc===1){var le=!(b.charCodeAt(0)===254&&b.charCodeAt(1)===255);return decTxt(b.replace(/^(\xFF\xFE|\xFE\xFF)/,""),le?"utf-16le":"utf-16be").replace(/\x00+$/,"")}
+    if(enc===2) return decTxt(b,"utf-16be").replace(/\x00+$/,"");
+    return decTxt(b).replace(/\x00+$/,"");
+  }
+  function id3Split(enc,b){   // coupe au premier terminateur (1 ou 2 octets selon l'encodage)
+    var w=(enc===1||enc===2)?2:1, i=0;
+    for(;i+w<=b.length;i+=w){if(b.charCodeAt(i)===0&&(w===1||b.charCodeAt(i+1)===0)) return [b.slice(0,i),b.slice(i+w)]}
+    return [b,""];
+  }
+  var ID3MAP={TIT2:"title",TPE1:"artist",TALB:"album",TPE2:"albumartist",TDRC:"date",TYER:"date",TRCK:"track",TPOS:"disc",TCON:"genre",TCOM:"composer",TPE3:"conductor",TCOP:"copyright",TPUB:"publisher",TENC:"encoder",TSSE:"encoder",TBPM:"bpm",TSRC:"isrc",TLAN:"language",TIT1:"keywords"};
+  function parseId3(d,out){
+    if(d.slice(0,3)!=="ID3") return false;
+    var ver=d.charCodeAt(3), size=((d.charCodeAt(6)&127)<<21)|((d.charCodeAt(7)&127)<<14)|((d.charCodeAt(8)&127)<<7)|(d.charCodeAt(9)&127);
+    var p=10, end=Math.min(d.length,10+size), map=out.__id3map||{}, n=0;
+    if(d.charCodeAt(5)&64){var xs=ver===4?(((d.charCodeAt(10)&127)<<21)|((d.charCodeAt(11)&127)<<14)|((d.charCodeAt(12)&127)<<7)|(d.charCodeAt(13)&127)):be32(d,10)+4;p+=xs}
+    var idl=ver===2?3:4, hl=ver===2?6:10;
+    while(p+hl<=end){
+      var id=d.substr(p,idl); if(!/^[A-Z0-9]{3,4}$/.test(id)) break;
+      var sz=ver===2?((d.charCodeAt(p+3)<<16)|(d.charCodeAt(p+4)<<8)|d.charCodeAt(p+5)):(ver===4?(((d.charCodeAt(p+4)&127)<<21)|((d.charCodeAt(p+5)&127)<<14)|((d.charCodeAt(p+6)&127)<<7)|(d.charCodeAt(p+7)&127)):be32(d,p+4));
+      var body=d.substr(p+hl,sz); p+=hl+sz; n++;
+      if(!body.length) continue;
+      var enc=body.charCodeAt(0), v=null, key=ID3MAP[id];
+      if(id[0]==="T"&&id!=="TXXX"){v=id3Text(enc,body.slice(1))}
+      else if(id==="TXXX"){var s=id3Split(enc,body.slice(1)), dn=id3Text(enc,s[0]), dv=id3Text(enc,s[1]);out.raw.push(["TXXX : "+dn,dv]);var tk={comment:"comment",description:"description",album_artist:"albumartist",albumartist:"albumartist"}[dn.toLowerCase()];if(tk&&map[tk]===undefined) map[tk]=dv;continue}
+      else if(id==="COMM"||id==="USLT"||id==="COM"||id==="ULT"){var s2=id3Split(enc,body.slice(4));v=id3Text(enc,s2[1]);key=(id==="USLT"||id==="ULT")?"lyrics":"comment"}
+      else if(id==="APIC"||id==="PIC"){
+        var rest=body.slice(1), mz=rest.indexOf("\x00"), mime=id==="PIC"?"image/"+rest.slice(0,3).toLowerCase():rest.slice(0,mz);
+        var after=id==="PIC"?rest.slice(4):rest.slice(mz+2), s3=id3Split(enc,after);
+        out.cover=out.cover||{format:mime==="image/jpg"?"image/jpeg":(mime||"image/jpeg"),data:binToU8(s3[1])};
+        out.raw.push([id,"[image intégrée]"]);continue;
+      }
+      if(v!==null){out.raw.push([id,v]); if(key&&map[key]===undefined) map[key]=v}
+    }
+    out.__id3map=map; out.tagfmt.push("ID3v2."+ver);
+    return true;
+  }
+  /* --- FLAC --- */
+  async function readFlac(R,out){
+    var off=4,last=false,si=null;
+    while(!last&&off+4<=R.size){
+      var h=await R.read(off,4); last=!!(h.charCodeAt(0)&128);
+      var type=h.charCodeAt(0)&127, len=(h.charCodeAt(1)<<16)|(h.charCodeAt(2)<<8)|h.charCodeAt(3);
+      var d=await R.read(off+4,len); off+=4+len;
+      if(type===0) si=d;
+      else if(type===4) applyVorbis(out,vorbisComments(d,0));
+      else if(type===6&&!out.cover) out.cover=flacPicture(d);
+    }
+    out.tagfmt.push("Vorbis comment");
+    if(si){
+      var sr=(si.charCodeAt(10)<<12)|(si.charCodeAt(11)<<4)|(si.charCodeAt(12)>>4), ch=((si.charCodeAt(12)>>1)&7)+1, bps=(((si.charCodeAt(12)&1)<<4)|(si.charCodeAt(13)>>4))+1;
+      var total=(si.charCodeAt(13)&15)*4294967296+be32(si,14), dur=sr?total/sr:0;
+      out.info={codec:"FLAC (sans perte)",format:"FLAC",sr:sr,ch:ch,bits:bps,dur:dur,br:dur?(R.size-off)*8/dur:0};
+    }
+  }
+  /* --- Ogg (Vorbis, Opus, FLAC dans Ogg) --- */
+  async function readOgg(R,out){
+    var pos=0,pk=[],cur="";
+    while(pk.length<2&&pos<R.size){
+      var hd=await R.read(pos,27); if(hd.slice(0,4)!=="OggS") break;
+      var ns=hd.charCodeAt(26), seg=await R.read(pos+27,ns), dl=0, i;
+      for(i=0;i<ns;i++) dl+=seg.charCodeAt(i);
+      var data=await R.read(pos+27+ns,dl), o=0;
+      for(i=0;i<ns;i++){var l=seg.charCodeAt(i);cur+=data.substr(o,l);o+=l;if(l<255){pk.push(cur);cur=""}}
+      pos+=27+ns+dl;
+    }
+    var p0=pk[0]||"", p1=pk[1]||"", info=null;
+    if(p0.slice(1,7)==="vorbis"){
+      var ch=p0.charCodeAt(11), sr=le32(p0,12), nom=le32(p0,20)|0;
+      info={codec:"Vorbis",format:"Ogg Vorbis",sr:sr,ch:ch,bits:0,nom:nom>0?nom:0};
+      if(p1.slice(1,7)==="vorbis") applyVorbis(out,vorbisComments(p1,7));
+    }else if(p0.slice(0,8)==="OpusHead"){
+      info={codec:"Opus",format:"Ogg Opus",sr:48000,ch:p0.charCodeAt(9),bits:0,pre:le16(p0,10),insr:le32(p0,12)};
+      if(p1.slice(0,8)==="OpusTags") applyVorbis(out,vorbisComments(p1,8));
+    }else if(p0.slice(0,5)==="\x7fFLAC"){
+      var si=p0.substr(17,34);
+      info={codec:"FLAC (sans perte)",format:"Ogg FLAC",sr:(si.charCodeAt(10)<<12)|(si.charCodeAt(11)<<4)|(si.charCodeAt(12)>>4),ch:((si.charCodeAt(12)>>1)&7)+1,bits:(((si.charCodeAt(12)&1)<<4)|(si.charCodeAt(13)>>4))+1};
+      if((p1.charCodeAt(0)&127)===4) applyVorbis(out,vorbisComments(p1.slice(4),0));
+    }else if(p0.slice(0,8)==="Speex   "){
+      info={codec:"Speex",format:"Ogg Speex",sr:le32(p0,36),ch:le32(p0,48),bits:0};
+    }
+    if(info){
+      var t=await R.read(Math.max(0,R.size-65536),65536), idx=t.length, g=-1;
+      while((idx=t.lastIndexOf("OggS",idx-1))>=0){
+        var hi=le32(t,idx+10); if(hi!==4294967295||le32(t,idx+6)!==4294967295){g=le64(t,idx+6);break}
+        if(idx===0) break;
+      }
+      if(g>=0&&info.sr){info.dur=info.codec==="Opus"?Math.max(0,(g-info.pre)/48000):g/info.sr}
+      info.br=info.nom||(info.dur?R.size*8/info.dur:0);
+      out.info=info;
+    }
+    out.tagfmt.push("Vorbis comment");
+  }
+  /* --- WAV --- */
+  var WAVTAGS={fmt:{1:"PCM",2:"ADPCM Microsoft",3:"PCM flottant",6:"A-law",7:"µ-law",17:"IMA ADPCM",85:"MP3",255:"AAC",353:"WMA",65534:"PCM étendu"}};
+  var INFOMAP={INAM:"title",IART:"artist",IPRD:"album",ICRD:"date",ITRK:"track",IPRT:"track",IGNR:"genre",ICMT:"comment",ICOP:"copyright",ISFT:"encoder",IENG:"engineer",ILNG:"language",IKEY:"keywords",ISBJ:"subject",ISRC:"source"};
+  async function readWav(R,out){
+    var off=12,map={},fmt=null,data=-1,fact=-1;
+    while(off+8<=R.size){
+      var h=await R.read(off,8), id=h.slice(0,4), sz=le32(h,4), body=off+8;
+      if(id==="fmt ") fmt=await R.read(body,Math.min(sz,40));
+      else if(id==="data") data=(sz===4294967295||body+sz>R.size)?R.size-body:sz;
+      else if(id==="fact") fact=le32(await R.read(body,4),0);
+      else if(id==="LIST"){
+        var d=await R.read(body,Math.min(sz,1048576));
+        if(d.slice(0,4)==="INFO"){
+          var p=4;
+          while(p+8<=d.length){
+            var k=d.substr(p,4), l=le32(d,p+4), v=decAuto(d.substr(p+8,l)); p+=8+l+(l&1);
+            out.raw.push([k,v]); if(INFOMAP[k]&&map[INFOMAP[k]]===undefined) map[INFOMAP[k]]=v;
+          }
+          out.tagfmt.push("RIFF INFO");
+        }
+      }else if(id==="bext"){
+        var b=await R.read(body,Math.min(sz,602)), f=function(a,n){return decAuto(b.substr(a,n))};
+        [["Description (bext)",f(0,256)],["Producteur (bext)",f(256,32)],["Référence (bext)",f(288,32)],["Date d’origine (bext)",f(320,10)],["Heure d’origine (bext)",f(330,8)]].forEach(function(r){if(r[1]) out.raw.push(r)});
+        if(f(0,256)&&map.description===undefined) map.description=f(0,256);
+        out.tagfmt.push("BWF (bext)");
+      }else if(id==="id3 "||id==="ID3 "){
+        var d3=await R.read(body,Math.min(sz,8388608));
+        if(parseId3(d3,out)){var m3=out.__id3map;Object.keys(m3).forEach(function(k){if(map[k]===undefined) map[k]=m3[k]})}
+      }else if(id==="iXML"){
+        out.raw.push(["iXML",decAuto(await R.read(body,Math.min(sz,4096)))]); out.tagfmt.push("iXML");
+      }
+      off=body+sz+(sz&1);
+    }
+    out.tags=normTags(map);
+    if(fmt){
+      var tag=le16(fmt,0), ch=le16(fmt,2), sr=le32(fmt,4), byr=le32(fmt,8), bits=le16(fmt,14);
+      if(tag===65534&&fmt.length>=26) tag=le16(fmt,24);
+      var dur=0; if(tag===1||tag===3||tag===65534) dur=byr&&data>=0?data/byr:0; else if(fact>=0&&sr) dur=fact/sr; else if(byr&&data>=0) dur=data/byr;
+      var nm=WAVTAGS.fmt[tag]||("0x"+tag.toString(16));
+      out.info={codec:nm+(bits&&(tag===1||tag===3)?" "+bits+" bits":""),format:"WAV",sr:sr,ch:ch,bits:bits,dur:dur,br:byr*8};
+    }
+  }
+  /* --- AIFF / AIFC --- */
+  function ext80(d,i){
+    var e=be16(d,i)&32767, hi=be32(d,i+2), lo=be32(d,i+6);
+    if(e===0&&hi===0&&lo===0) return 0;
+    return hi*Math.pow(2,e-16414)+lo*Math.pow(2,e-16446);
+  }
+  async function readAiff(R,out){
+    var kind=(await R.read(8,4)), off=12, map={}, comm=null;
+    while(off+8<=R.size){
+      var h=await R.read(off,8), id=h.slice(0,4), sz=be32(h,4), body=off+8;
+      if(id==="COMM") comm=await R.read(body,Math.min(sz,64));
+      else if(id==="NAME"){map.title=decAuto(await R.read(body,sz));out.raw.push(["NAME",map.title])}
+      else if(id==="AUTH"){map.artist=decAuto(await R.read(body,sz));out.raw.push(["AUTH",map.artist])}
+      else if(id==="(c) "){map.copyright=decAuto(await R.read(body,sz));out.raw.push(["(c)",map.copyright])}
+      else if(id==="ANNO"){var a=decAuto(await R.read(body,sz));out.raw.push(["ANNO",a]);if(map.comment===undefined) map.comment=a}
+      else if(id==="ID3 "||id==="id3 "){
+        var d3=await R.read(body,Math.min(sz,8388608));
+        if(parseId3(d3,out)){var m3=out.__id3map;Object.keys(m3).forEach(function(k){if(map[k]===undefined) map[k]=m3[k]})}
+      }
+      off=body+sz+(sz&1);
+    }
+    if(map.title||map.artist||map.copyright||map.comment) out.tagfmt.push("Blocs texte AIFF");
+    out.tags=normTags(map);
+    if(comm){
+      var ch=be16(comm,0), frames=be32(comm,2), bits=be16(comm,6), sr=ext80(comm,8), comp=kind==="AIFC"?comm.substr(18,4):"NONE";
+      var names={NONE:"PCM",sowt:"PCM (petit-boutiste)",fl32:"PCM flottant 32 bits",fl64:"PCM flottant 64 bits",ulaw:"µ-law",alaw:"A-law",ima4:"IMA 4:1"};
+      out.info={codec:(names[comp]||comp)+(bits&&/^(NONE|sowt)$/.test(comp)?" "+bits+" bits":""),format:kind==="AIFC"?"AIFF-C":"AIFF",sr:sr,ch:ch,bits:bits,dur:sr?frames/sr:0,br:ch*bits*sr};
+    }
+  }
+  /* --- WMA / ASF --- */
+  function guidHex(b,i){var s="";for(var k=0;k<16;k++) s+=("0"+b.charCodeAt(i+k).toString(16)).slice(-2);return s}
+  var ASFG={fileprops:"a1dcab8c47a9cf118ee400c00c205365",stream:"9107dcb7b7a9cf118ee600c00c205365",content:"3326b2758e66cf11a6d900aa0062ce6c",ext:"40a4d0d207e3d21197f000a0c95ea850",hext:"b503bf5f2ea9cf118ee300c00c205365",audio:"409e69f84d5bcf11a8fd00805f5c442b",video:"c0ef19bc4d5bcf11a8fd00805f5c442b",meta:"eacbf8c5af5b77488467aa8c44fa4cca",lib:"941c23449894d149a1411d134e457054"};
+  var WMAMAP={"wm/albumtitle":"album","wm/albumartist":"albumartist","wm/genre":"genre","wm/year":"date","wm/track":"track","wm/tracknumber":"track","wm/partofset":"disc","wm/composer":"composer","wm/lyrics":"lyrics","wm/publisher":"publisher","wm/beatsperminute":"bpm","wm/isrc":"isrc","wm/encodingsettings":"encoder","wm/toolname":"encoder","wm/language":"language","wm/conductor":"conductor","wm/writer":"composer","title":"title","author":"artist","copyright":"copyright","description":"comment","date":"date","year":"date","album":"album","genre":"genre","comment":"comment"};
+  function u16s(b){return decTxt(b,"utf-16le").replace(/\x00+$/,"")}
+  function wmaValue(type,v){
+    if(type===0) return u16s(v);
+    if(type===2||type===3) return String(le32(v,0));
+    if(type===4) return String(le64(v,0));
+    if(type===5) return String(le16(v,0));
+    return null;
+  }
+  function wmaPicture(v){
+    var p=5, i=p, mime="";
+    for(;i+2<=v.length;i+=2){if(v.charCodeAt(i)===0&&v.charCodeAt(i+1)===0) break}
+    mime=u16s(v.slice(p,i)); p=i+2;
+    for(i=p;i+2<=v.length;i+=2){if(v.charCodeAt(i)===0&&v.charCodeAt(i+1)===0) break}
+    p=i+2; var n=le32(v,1);
+    return {format:mime||"image/jpeg",data:binToU8(v.substr(p,n))};
+  }
+  async function readWma(R,out){
+    var h0=await R.read(0,30), hsz=Math.min(le64(h0,16),16777216), d=await R.read(30,hsz-30), p=0, map={}, info={codec:"WMA",format:"WMA (ASF)",sr:0,ch:0,bits:0,dur:0,br:0}, video=null;
+    function rec(name,type,v){
+      var val=wmaValue(type,v);
+      if(name==="WM/Picture"||(type===1&&/Picture/.test(name))){try{out.cover=out.cover||wmaPicture(v)}catch(e){} out.raw.push([name,"[image intégrée]"]);return}
+      if(val===null) return;
+      out.raw.push([name,val]); var mk=WMAMAP[name.toLowerCase()]; if(mk&&map[mk]===undefined) map[mk]=val;
+    }
+    function objects(b,start,end,top){
+      var q=start;
+      while(q+24<=end){
+        var g=guidHex(b,q), sz=le64(b,q+16); if(sz<24) break;
+        var o=q+24, e=Math.min(end,q+sz);
+        if(g===ASFG.fileprops){
+          var play=le64(b,o+40), pre=le64(b,o+56), maxbr=le32(b,o+76);
+          info.dur=Math.max(0,play/1e7-pre/1000); info.maxbr=maxbr;
+          var ft=le64(b,o+24); if(ft>0) out.created=new Date(ft/1e4-11644473600000);
+        }else if(g===ASFG.stream){
+          var st=guidHex(b,o), tsl=le32(b,o+40);
+          if(st===ASFG.audio&&!info.sr){
+            var w=b.substr(o+54,tsl), tag=le16(w,0);
+            info.ch=le16(w,2); info.sr=le32(w,4); info.br=le32(w,8)*8; info.bits=le16(w,14);
+            info.codec={352:"WMA v1",353:"WMA v2 (standard)",354:"WMA Pro",355:"WMA sans perte",10:"WMA voix"}[tag]||("WMA (0x"+tag.toString(16)+")");
+          }else if(st===ASFG.video&&!video){video={w:le32(b,o+54),h:le32(b,o+58),codec:wmvCodecName(b.substr(o+81,4))}}
+        }else if(g===ASFG.content){
+          var L=[le16(b,o),le16(b,o+2),le16(b,o+4),le16(b,o+6),le16(b,o+8)], pp=o+10, names=["Title","Author","Copyright","Description","Rating"], keys=["title","artist","copyright","comment",""];
+          for(var i=0;i<5;i++){var s=u16s(b.substr(pp,L[i]));pp+=L[i];if(s){out.raw.push([names[i],s]);if(keys[i]) map[keys[i]]=s}}
+        }else if(g===ASFG.ext){
+          var cnt=le16(b,o), r=o+2;
+          for(var k=0;k<cnt&&r<e;k++){var nl=le16(b,r), nm=u16s(b.substr(r+2,nl)); r+=2+nl; var vt=le16(b,r), vl=le16(b,r+2); r+=4; rec(nm,vt,b.substr(r,vl)); r+=vl}
+        }else if(g===ASFG.hext&&top){
+          objects(b,o+22,e,false);
+        }else if(g===ASFG.meta||g===ASFG.lib){
+          var cn=le16(b,o), r2=o+2;
+          for(var k2=0;k2<cn&&r2<e;k2++){
+            var nl2=le16(b,r2+4), vt2=le16(b,r2+6), vl2=le32(b,r2+8); r2+=12; var nm2=u16s(b.substr(r2,nl2)); r2+=nl2; rec(nm2,vt2,b.substr(r2,vl2)); r2+=vl2;
+          }
+        }
+        q+=sz;
+      }
+    }
+    objects(d,0,d.length,true);
+    out.tags=normTags(map); out.tagfmt.push("ASF");
+    info.video=video; if(!info.br&&info.maxbr) info.br=info.maxbr;
+    out.info=info;
+  }
+  /* --- MP3 : informations techniques (les balises sont lues par jsmediatags) --- */
+  function mpegHeader(b,i){
+    var b1=b.charCodeAt(i+1), b2=b.charCodeAt(i+2), b3=b.charCodeAt(i+3), ver=(b1>>3)&3, layer=(b1>>1)&3;
+    if(ver===1||layer===0) return null;
+    var bi=(b2>>4)&15, si=(b2>>2)&3, pad=(b2>>1)&1; if(bi===0||bi===15||si===3) return null;
+    var m1=ver===3, L=4-layer;
+    var T=m1?[[0,32,64,96,128,160,192,224,256,288,320,352,384,416,448],[0,32,48,56,64,80,96,112,128,160,192,224,256,320,384],[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320]][L-1]
+      :(L===1?[0,32,48,56,64,80,96,112,128,144,160,176,192,224,256]:[0,8,16,24,32,40,48,56,64,80,96,112,128,144,160]);
+    var br=T[bi]*1000, base=[44100,48000,32000][si], sr=m1?base:(ver===2?base/2:base/4);
+    var spf=L===1?384:(L===2?1152:(m1?1152:576)), len=L===1?(Math.floor(12*br/sr)+pad)*4:Math.floor((L===3&&!m1?72:144)*br/sr)+pad;
+    var mode=(b3>>6)&3;
+    return {m1:m1,ver:m1?"1":(ver===2?"2":"2.5"),L:L,br:br,sr:sr,spf:spf,len:len,ch:mode===3?1:2,crc:!(b1&1)};
+  }
+  async function readMp3(R,out){
+    out.own=false;
+    var hd=await R.read(0,10), start=0;
+    if(hd.slice(0,3)==="ID3"){
+      var sz=((hd.charCodeAt(6)&127)<<21)|((hd.charCodeAt(7)&127)<<14)|((hd.charCodeAt(8)&127)<<7)|(hd.charCodeAt(9)&127);
+      start=10+sz+((hd.charCodeAt(5)&16)?10:0); out.tagfmt.push("ID3v2."+hd.charCodeAt(3));
+    }
+    var tail=await R.read(Math.max(0,R.size-160),160), v1=tail.length>=128&&tail.substr(tail.length-128,3)==="TAG";
+    if(v1) out.tagfmt.push("ID3v1"); if(tail.indexOf("APETAGEX")>=0) out.tagfmt.push("APEv2");
+    var buf=await R.read(start,Math.min(262144,R.size-start)), i, h=null, pos=-1;
+    for(i=0;i<buf.length-4;i++){
+      if(buf.charCodeAt(i)===255&&(buf.charCodeAt(i+1)&224)===224){
+        var c=mpegHeader(buf,i);
+        if(c){var nx=i+c.len, ok=nx+4>buf.length;
+          if(!ok){var c2=buf.charCodeAt(nx)===255&&(buf.charCodeAt(nx+1)&224)===224?mpegHeader(buf,nx):null; ok=!!(c2&&c2.sr===c.sr&&c2.L===c.L)}
+          if(ok){h=c;pos=i;break}}
+      }
+    }
+    if(!h) return;
+    var side=h.m1?(h.ch===1?17:32):(h.ch===1?9:17), xp=pos+4+(h.crc?2:0)+side, tag=buf.substr(xp,4), frames=0, bytes=0, vbr=false, enc="";
+    if(tag==="Xing"||tag==="Info"){
+      var fl=be32(buf,xp+4), q=xp+8; vbr=tag==="Xing";
+      if(fl&1){frames=be32(buf,q);q+=4} if(fl&2){bytes=be32(buf,q);q+=4} if(fl&4) q+=100; if(fl&8) q+=4;
+      var es=buf.substr(q,9); if(/^[A-Za-z0-9. ]{4,9}/.test(es)&&/^(LAME|L3\.|Lavf|Lavc|GOGO|Xing)/.test(es)) enc=es.replace(/[^\x20-\x7E]+$/,"");
+    }else if(buf.substr(pos+36,4)==="VBRI"){vbr=true;bytes=be32(buf,pos+36+10);frames=be32(buf,pos+36+14)}
+    var audio=R.size-start-pos-(v1?128:0), dur=frames?frames*h.spf/h.sr:(h.br?audio*8/h.br:0);
+    out.info={codec:"MPEG-"+h.ver+" Layer "+"I".repeat(h.L),format:"MP3",sr:h.sr,ch:h.ch,bits:0,dur:dur,br:vbr&&dur?(bytes||audio)*8/dur:h.br,vbr:vbr,enc:enc};
+  }
+  /* --- MP4 / M4A : informations techniques (les balises sont lues par jsmediatags) --- */
+  function boxList(b,s,e){
+    var out=[],p=s;
+    while(p+8<=e){
+      var sz=be32(b,p), type=b.substr(p+4,4), hl=8;
+      if(sz===1){sz=be64(b,p+8);hl=16}else if(sz===0) sz=e-p;
+      if(sz<hl||p+sz>e+0) {if(p+sz>e) sz=e-p; if(sz<hl) break}
+      out.push({type:type,s:p+hl,e:p+sz}); p+=sz;
+    }
+    return out;
+  }
+  function descLen(b,p){var n=0,c,k=0;do{c=b.charCodeAt(p+k);n=(n<<7)|(c&127);k++}while((c&128)&&k<4);return {len:n,hdr:1+k}}
+  function parseEsds(b,s,e){
+    var p=s+4, r={};
+    while(p<e){
+      var tag=b.charCodeAt(p), d=descLen(b,p+1), body=p+1+(d.hdr-1);
+      if(tag===3){var f=b.charCodeAt(body+2);p=body+3+((f&128)?2:0)+((f&64)?1+b.charCodeAt(body+3+((f&128)?2:0)):0)+((f&32)?2:0);continue}
+      if(tag===4){r.oti=b.charCodeAt(body);r.avg=be32(b,body+9);p=body+13;continue}
+      if(tag===5){var a=b.charCodeAt(body)>>3;if(a===31) a=32+(((b.charCodeAt(body)&7)<<3)|(b.charCodeAt(body+1)>>5));r.aot=a;break}
+      p=body+d.len;
+    }
+    return r;
+  }
+  async function readMp4(R,out){
+    out.own=false;
+    var off=0, moov=null, brand="";
+    while(off+8<=R.size){
+      var h=await R.read(off,16), sz=be32(h,0), type=h.substr(4,4), hl=8;
+      if(sz===1){sz=be64(h,8);hl=16}else if(sz===0) sz=R.size-off;
+      if(type==="ftyp") brand=(await R.read(off+8,4)).replace(/\s+$/,"");
+      if(type==="moov"&&sz-hl<=100663296){moov=await R.read(off+hl,sz-hl)}
+      if(sz<8) break; off+=sz;
+    }
+    if(!moov){if(brand) out.info={format:"MPEG-4 ("+brand+")",codec:"",sr:0,ch:0,bits:0,dur:0,br:0};return}
+    var info={format:"MPEG-4 ("+brand+")",codec:"",sr:0,ch:0,bits:0,dur:0,br:0,tracks:[]}, top=boxList(moov,0,moov.length);
+    top.forEach(function(bx){
+      if(bx.type==="mvhd"){var v=moov.charCodeAt(bx.s),ts=v===1?be32(moov,bx.s+20):be32(moov,bx.s+12), du=v===1?be64(moov,bx.s+24):be32(moov,bx.s+16);info.dur=ts?du/ts:0}
+      if(bx.type==="udta"||bx.type==="meta"){}
+      if(bx.type!=="trak") return;
+      var tr={}, kids=boxList(moov,bx.s,bx.e), k;
+      kids.forEach(function(c){
+        if(c.type==="tkhd"){tr.w=Math.round(be32(moov,c.e-8)/65536);tr.h=Math.round(be32(moov,c.e-4)/65536)}
+        if(c.type==="mdia"){
+          boxList(moov,c.s,c.e).forEach(function(m){
+            if(m.type==="hdlr") tr.kind=moov.substr(m.s+8,4);
+            if(m.type==="minf") boxList(moov,m.s,m.e).forEach(function(n){
+              if(n.type==="stbl") boxList(moov,n.s,n.e).forEach(function(t){
+                if(t.type==="stsd"){
+                  var es=t.s+8, esz=be32(moov,es), et=moov.substr(es+4,4); tr.codec=et;
+                  if(tr.kind==="soun"){
+                    tr.ch=be16(moov,es+24); tr.bits=be16(moov,es+26); tr.sr=be32(moov,es+32)>>>16;
+                    boxList(moov,es+36,es+esz).forEach(function(x){if(x.type==="esds") tr.es=parseEsds(moov,x.s,x.e)});
+                  }else if(tr.kind==="vide"){tr.vw=be16(moov,es+32);tr.vh=be16(moov,es+34)}
+                }
+              });
+            });
+          });
+        }
+      });
+      info.tracks.push(tr);
+    });
+    var AOT={1:"AAC Main",2:"AAC-LC",3:"AAC SSR",4:"AAC LTP",5:"HE-AAC (SBR)",29:"HE-AAC v2 (PS)",23:"AAC-LD",39:"AAC-ELD"};
+    var CN={mp4a:"AAC",alac:"ALAC (Apple Lossless)","ac-3":"Dolby Digital (AC-3)","ec-3":"Dolby Digital Plus (E-AC-3)",Opus:"Opus",fLaC:"FLAC",samr:"AMR",avc1:"H.264 (AVC)",avc3:"H.264 (AVC)",hvc1:"H.265 (HEVC)",hev1:"H.265 (HEVC)",av01:"AV1",vp09:"VP9",mp4v:"MPEG-4 Visuel",jpeg:"Motion JPEG",mjpa:"Motion JPEG"};
+    var au=info.tracks.filter(function(t){return t.kind==="soun"})[0], vi=info.tracks.filter(function(t){return t.kind==="vide"&&t.vw})[0];
+    if(au){
+      info.sr=au.sr; info.ch=au.ch; info.bits=/alac|sowt|twos|fl32|in24/.test(au.codec)?au.bits:0;
+      var nm=CN[au.codec]||au.codec; if(au.codec==="mp4a"&&au.es&&au.es.aot) nm="AAC — "+(AOT[au.es.aot]||("type "+au.es.aot));
+      info.codec=nm; info.br=au.es&&au.es.avg?au.es.avg:0;
+    }
+    if(vi) info.video={codec:CN[vi.codec]||vi.codec,w:vi.vw,h:vi.vh};
+    if(!info.br&&info.dur&&au&&!vi) info.br=R.size*8/info.dur;
+    out.info=info; out.tagfmt.push("MP4 (ilst)");
+  }
+  /* --- assemblage --- */
+  var AUDIOFMT={flac:readFlac,ogg:readOgg,wav:readWav,aiff:readAiff,wma:readWma,mp3:readMp3,mp4:readMp4};
+  async function readAudio(file){
+    var R=rdr(file), fmt=audioSniff(await R.read(0,16)); if(!fmt) return null;
+    var out={fmt:fmt,own:fmt!=="mp3"&&fmt!=="mp4",tech:[],tags:[],raw:[],cover:null,tagfmt:[],info:null,extra:""};
+    try{await AUDIOFMT[fmt](R,out)}catch(e){out.error=String(e&&e.message||e)}
+    var i=out.info, T=out.tech;
+    if(i){
+      if(i.format) T.push(["Format",i.format]);
+      if(i.codec) T.push(["Codec",i.codec]);
+      if(i.dur) T.push(["Durée",durLabel(i.dur)]);
+      if(i.sr) T.push(["Fréquence d’échantillonnage",khz(i.sr)]);
+      if(i.ch) T.push(["Canaux",chLabel(i.ch)]);
+      if(i.bits) T.push(["Profondeur",i.bits+" bits"]);
+      if(i.br) T.push(["Débit"+(i.vbr?" moyen (variable)":""),kbps(i.br)]);
+      if(i.enc) T.push(["Encodeur",i.enc]);
+      if(i.video) T.push(["Vidéo",i.video.codec+(i.video.w?" — "+i.video.w+" × "+i.video.h+" px":"")]);
+      if(out.created&&!isNaN(out.created)) T.push(["Date de création",out.created.toLocaleString("fr-FR",{dateStyle:"medium",timeStyle:"short"})]);
+      var ex=[]; if(i.dur) ex.push(fmtDur(i.dur)); if(i.video&&i.video.w) ex.push(i.video.w+"×"+i.video.h); else{if(i.sr) ex.push(khz(i.sr)); if(i.ch) ex.push(chLabel(i.ch).toLowerCase())}
+      out.extra=ex.join(" · ");
+    }
+    if(out.tagfmt.length) T.push(["Balises présentes",out.tagfmt.join(", ")]);
+    delete out.__id3map;
+    return out;
+  }
+  /* ===== Lecture des WebP (EXIF, XMP, ICC) et des textes PNG, pour exifr qui ne les lit pas ===== */
+  async function webpForExifr(file){
+    var R=rdr(file), off=12, ex=null, xmp=null, icc=null;
+    while(off+8<=R.size){
+      var h=await R.read(off,8), id=h.slice(0,4), sz=le32(h,4), body=off+8;
+      if(id==="EXIF") ex=await R.read(body,Math.min(sz,8388608));
+      else if(id==="XMP ") xmp=await R.read(body,Math.min(sz,8388608));
+      else if(id==="ICCP") icc=await R.read(body,Math.min(sz,8388608));
+      off=body+sz+(sz&1);
+    }
+    if(ex&&ex.slice(0,6)==="Exif\x00\x00") ex=ex.slice(6);
+    if(!ex&&!xmp&&!icc) return null;
+    var seg=function(m,p){return "\xFF"+String.fromCharCode(m)+String.fromCharCode((p.length+2)>>8,(p.length+2)&255)+p};
+    var out="\xFF\xD8";
+    if(ex){if(ex.length+8<=65535) out+=seg(0xE1,"Exif\x00\x00"+ex); else return binToU8(ex)}
+    if(xmp&&xmp.length+31<=65535) out+=seg(0xE1,"http://ns.adobe.com/xap/1.0/\x00"+xmp);
+    if(icc){var n=Math.ceil(icc.length/65000);for(var i=0;i<n;i++) out+=seg(0xE2,"ICC_PROFILE\x00"+String.fromCharCode(i+1,n)+icc.substr(i*65000,65000))}
+    return binToU8(out+"\xFF\xD9");
+  }
+  function exifrSrc(it){
+    if(!it.exifrP) it.exifrP=(async function(){
+      var head=await rdr(it.file).read(0,12);
+      if(head.slice(0,4)==="RIFF"&&head.slice(8,12)==="WEBP"){var x=await webpForExifr(it.file);if(x) return x}
+      return it.file;
+    })().catch(function(){return it.file});
+    return it.exifrP;
+  }
+  async function inflateCap(bin,cap){
+    var ds=new DecompressionStream("deflate"), w=ds.writable.getWriter();
+    w.write(binToU8(bin)).catch(function(){}); w.close().catch(function(){});
+    var r=ds.readable.getReader(), parts=[], n=0;
+    for(;;){var x=await r.read(); if(x.done) break; parts.push(x.value); n+=x.value.length; if(n>=cap){try{await r.cancel()}catch(e){} break}}
+    var all=new Uint8Array(Math.min(n,cap)), o=0;
+    parts.forEach(function(p){var m=Math.min(p.length,all.length-o); if(m>0){all.set(p.subarray(0,m),o);o+=m}});
+    return {text:u8ToBin(all),cut:n>=cap};
+  }
+  async function pngTextValue(type,d,z){
+    var t="";
+    try{
+      if(type==="tEXt") t=decTxt(d.slice(z+1),"windows-1252");
+      else if(type==="zTXt"){var r=await inflateCap(d.slice(z+2),2097152); t=decTxt(r.text,"windows-1252")+(r.cut?" … (tronqué)":"")}
+      else{
+        var comp=d.charCodeAt(z+1), z2=d.indexOf("\x00",z+3), z3=z2<0?-1:d.indexOf("\x00",z2+1);
+        if(z3<0) return "(illisible)";
+        var body=d.slice(z3+1);
+        if(comp){var r2=await inflateCap(body,2097152); t=decTxt(r2.text)+(r2.cut?" … (tronqué)":"")}
+        else t=decTxt(body);
+      }
+    }catch(e){return "(contenu compressé illisible)"}
+    return t.length>20000?t.slice(0,20000)+" … (tronqué)":t;
+  }
+  async function pngTexts(file){
+    var R=rdr(file);
+    if((await R.read(0,8))!=="\x89PNG\r\n\x1a\n") return null;
+    var off=8, rows=[];
+    while(off+12<=R.size){
+      var ch=await R.read(off,8), len=be32(ch,0), type=ch.slice(4,8), body=off+8;
+      if(type==="tEXt"||type==="zTXt"||type==="iTXt"){
+        var d=await R.read(body,Math.min(len,4194304)), z=d.indexOf("\x00");
+        if(z>0&&d.slice(0,z)!=="XML:com.adobe.xmp") rows.push([decTxt(d.slice(0,z),"windows-1252"),await pngTextValue(type,d,z)]);
+      }else if(type==="tIME"&&len===7){
+        var t=await R.read(body,7), p=function(n){return String(n).padStart(2,"0")};
+        rows.push(["Date de modification (tIME, UTC)",be16(t,0)+"-"+p(t.charCodeAt(2))+"-"+p(t.charCodeAt(3))+" "+p(t.charCodeAt(4))+":"+p(t.charCodeAt(5))+":"+p(t.charCodeAt(6))]);
+      }
+      if(type==="IEND") break;
+      off=body+len+4;
+    }
+    return rows;
+  }
+  /* ===== XMP : tous les espaces de noms (dc, photoshop, xmpRights, lr…) et pas seulement « xmp » ===== */
+  var XMPFR={
+    dc:{title:"Titre",creator:"Créateur",description:"Description",rights:"Droits",subject:"Mots-clés",format:"Format",publisher:"Éditeur",contributor:"Contributeur",date:"Date",type:"Type",language:"Langue",source:"Source",identifier:"Identifiant",coverage:"Couverture",relation:"Relation"},
+    photoshop:{Headline:"Gros titre",Credit:"Crédit",Source:"Source",City:"Ville",State:"Région / État",Country:"Pays",Category:"Catégorie",SupplementalCategories:"Catégories supplémentaires",Instructions:"Instructions",DateCreated:"Date de création",AuthorsPosition:"Fonction de l’auteur",CaptionWriter:"Rédacteur de la légende",TransmissionReference:"Référence de transmission",Urgency:"Urgence"},
+    xmp:{CreatorTool:"Outil de création",CreateDate:"Date de création",ModifyDate:"Date de modification",MetadataDate:"Date des métadonnées",Rating:"Note",Label:"Étiquette",Nickname:"Surnom",Identifier:"Identifiant"},
+    xmpRights:{Marked:"Protégé par le droit d’auteur",WebStatement:"URL des droits",UsageTerms:"Conditions d’utilisation",Owner:"Propriétaire"},
+    lr:{hierarchicalSubject:"Mots-clés hiérarchiques"},
+    Iptc4xmpCore:{CountryCode:"Code pays",Location:"Lieu",IntellectualGenre:"Genre",Scene:"Scène",SubjectCode:"Code sujet"}
+  };
+  var XMPORDER=["dc","photoshop","xmp","xmpRights","Iptc4xmpCore","Iptc4xmpExt","lr","xmpMM"];
+  var NOTXMP={ifd0:1,ifd1:1,exif:1,gps:1,interop:1,jfif:1,ihdr:1,iptc:1,icc:1,errors:1,makerNote:1,userComment:1,thumbnail:1,tiff:1};
+  function xmpVal(v,depth){
+    depth=depth||0;
+    if(v===null||v===undefined) return "";
+    if(typeof v==="boolean") return v?"Oui":"Non";
+    if(v instanceof Date) return isNaN(v)?String(v):v.toLocaleString("fr-FR");
+    if(Array.isArray(v)){
+      var parts=v.map(function(x){return xmpVal(x,depth+1)}).filter(function(x){return x!==""});
+      return parts.join(v.every(function(x){return typeof x!=="object"||x===null})?", ":" · ");
+    }
+    if(typeof v==="object"){
+      if("value" in v&&Object.keys(v).every(function(k){return k==="value"||k==="lang"})) return String(v.value)+(v.lang&&v.lang!=="x-default"?" ["+v.lang+"]":"");
+      if(depth>=3) return "…";
+      return Object.keys(v).filter(function(k){return k!=="parseType"}).map(function(k){return k+" : "+xmpVal(v[k],depth+1)}).join(" ; ");
+    }
+    return String(v);
+  }
+  function xmpRowsOf(m){
+    var ns=Object.keys(m).filter(function(k){return !NOTXMP[k]&&m[k]&&typeof m[k]==="object"&&Object.keys(m[k]).length});
+    ns.sort(function(a,b){var ia=XMPORDER.indexOf(a),ib=XMPORDER.indexOf(b);return ((ia<0?99:ia)-(ib<0?99:ib))||(a<b?-1:a>b?1:0)});
+    var rows=[];
+    ns.forEach(function(n){
+      Object.keys(m[n]).forEach(function(k){
+        var val=xmpVal(m[n][k]); if(val==="") return;
+        var fr=(XMPFR[n]||{})[k];
+        rows.push([fr?fr+" ("+n+":"+k+")":n+":"+k,val]);
+      });
+    });
+    return rows;
+  }
+  /* ===== Pochette d'un fichier audio utilisée comme miniature ===== */
+  function coverOf(it){
+    if(!it.coverP) it.coverP=(async function(){
+      var A=await audioInfoOf(it);
+      if(A&&A.cover&&A.cover.data&&A.cover.data.length) return A.cover;
+      if((!A||!A.own)&&window.jsmediatags&&(/^audio\//.test(it.type)||/\.(mp3|m4a|mp4|aac)$/i.test(it.name))){
+        try{
+          var t=await new Promise(function(ok,ko){window.jsmediatags.read(it.file,{onSuccess:ok,onError:ko})});
+          var p=t&&t.tags&&t.tags.picture;
+          if(p&&p.data&&p.data.length) return {format:p.format||"image/jpeg",data:Uint8Array.from(p.data)};
+        }catch(e){}
+      }
+      return null;
+    })().catch(function(){return null});
+    return it.coverP;
+  }
+  async function coverThumb(it){
+    var cv=await coverOf(it);
+    if(!cv) return false;
+    try{
+      var bmp=await createImageBitmap(new Blob([cv.data],{type:cv.format||"image/jpeg"})), k=Math.min(1,160/Math.max(bmp.width,bmp.height)), c=document.createElement("canvas"), x;
+      c.width=Math.max(1,Math.round(bmp.width*k)); c.height=Math.max(1,Math.round(bmp.height*k));
+      x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height); x.drawImage(bmp,0,0,c.width,c.height);
+      if(bmp.close) bmp.close();
+      return c.toDataURL("image/jpeg",.75);
+    }catch(e){return false}
+  }
+  /* ===== Écriture des métadonnées audio ===== */
+  var AFIELDS=[
+    {k:"title",label:"Titre"},{k:"artist",label:"Artiste"},{k:"album",label:"Album"},{k:"albumartist",label:"Artiste de l’album"},
+    {k:"date",label:"Date / année",ph:"2024 ou 2024-05-12"},{k:"track",label:"Piste",ph:"3 ou 3/12"},{k:"disc",label:"Disque",ph:"1 ou 1/2"},
+    {k:"genre",label:"Genre"},{k:"composer",label:"Compositeur"},{k:"comment",label:"Commentaire",multi:true},{k:"lyrics",label:"Paroles",multi:true},
+    {k:"copyright",label:"Copyright"},{k:"publisher",label:"Éditeur / label"},{k:"bpm",label:"BPM",ph:"120"}
+  ];
+  var AF=AFIELDS.map(function(f){return {id:"a_"+f.k,k:f.k,label:f.label,ph:f.ph||"",multi:!!f.multi}});
+  var AUD_EDIT=/\.(mp3|flac|wav|aif|aiff|aifc|ogg|oga|opus|m4a|mp4|wma)$/i;
+  function sInt(d,i){return ((d.charCodeAt(i)&127)<<21)|((d.charCodeAt(i+1)&127)<<14)|((d.charCodeAt(i+2)&127)<<7)|(d.charCodeAt(i+3)&127)}
+  function sSafe(n){return String.fromCharCode((n>>21)&127,(n>>14)&127,(n>>7)&127,n&127)}
+  function u16le(s){var o="";for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);o+=String.fromCharCode(c&255,c>>8)}return o}
+  function tv(v){return String(v==null?"":v).replace(/\r\n?/g,"\n").trim()}
+  function imgInfo(b){
+    var r={w:0,h:0,depth:24};
+    if(b[0]===0x89&&b[1]===0x50){r.w=(b[16]<<24|b[17]<<16|b[18]<<8|b[19])>>>0;r.h=(b[20]<<24|b[21]<<16|b[22]<<8|b[23])>>>0;var ch={0:1,2:3,3:1,4:2,6:4}[b[25]]||3;r.depth=b[24]*ch;return r}
+    if(b[0]===0xFF&&b[1]===0xD8){
+      var p=2;
+      while(p+9<b.length){
+        if(b[p]!==0xFF){p++;continue}
+        var m=b[p+1], l=(b[p+2]<<8)|b[p+3];
+        if(m>=0xC0&&m<=0xCF&&m!==0xC4&&m!==0xC8&&m!==0xCC){r.h=(b[p+5]<<8)|b[p+6];r.w=(b[p+7]<<8)|b[p+8];r.depth=b[p+4]*b[p+9];return r}
+        p+=2+l;
+      }
+    }
+    return r;
+  }
+  function coverMime(b){return b[0]===0x89&&b[1]===0x50?"image/png":"image/jpeg"}
+  /* --- ID3v2 --- */
+  function id3Parse(d){
+    if(d.slice(0,3)!=="ID3") return null;
+    var ver=d.charCodeAt(3), fl=d.charCodeAt(5), size=sInt(d,6), total=10+size+((fl&16)&&ver===4?10:0);
+    var body=d.substr(10,size); if((fl&128)&&ver<4) body=body.replace(/\xFF\x00/g,"\xFF");
+    var p=0; if(fl&64) p=ver===4?sInt(body,0):be32(body,0)+4;
+    var idl=ver===2?3:4, hl=ver===2?6:10, fr=[];
+    while(p+hl<=body.length){
+      var id=body.substr(p,idl); if(!/^[A-Z0-9]{3,4}$/.test(id)) break;
+      var sz=ver===2?((body.charCodeAt(p+3)<<16)|(body.charCodeAt(p+4)<<8)|body.charCodeAt(p+5)):(ver===4?sInt(body,p+4):be32(body,p+4));
+      if(sz<0||p+hl+sz>body.length) break;
+      fr.push({id:id,flags:ver===2?"\x00\x00":body.substr(p+8,2),data:body.substr(p+hl,sz)}); p+=hl+sz;
+    }
+    if(ver===2){
+      var M2={TT2:"TIT2",TP1:"TPE1",TAL:"TALB",TP2:"TPE2",TYE:"TYER",TRK:"TRCK",TPA:"TPOS",TCO:"TCON",TCM:"TCOM",COM:"COMM",ULT:"USLT",TCR:"TCOP",TPB:"TPUB",TBP:"TBPM",TEN:"TENC",TSS:"TSSE",TDA:"TDAT",TIM:"TIME"};
+      fr=fr.filter(function(f){return M2[f.id]||f.id==="PIC"}).map(function(f){
+        if(f.id==="PIC"){var fm=f.data.substr(1,3), rest=f.data.slice(5), z=rest.indexOf("\x00");return {id:"APIC",flags:"\x00\x00",data:"\x00"+(fm==="PNG"?"image/png":"image/jpeg")+"\x00"+f.data.charAt(4)+rest.slice(z+1)}}
+        return {id:M2[f.id],flags:"\x00\x00",data:f.data};
+      });
+      ver=3;
+    }
+    return {ver:ver,frames:fr,total:total};
+  }
+  function id3Enc(ver,s){
+    if(/^[\x00-\xFF]*$/.test(s)) return {e:"\x00",t:s,z:"\x00"};
+    if(ver===4) return {e:"\x03",t:utf8enc(s),z:"\x00"};
+    return {e:"\x01",t:"\xFF\xFE"+u16le(s),z:"\x00\x00"};
+  }
+  function id3Frame(ver,id,data){return id+(ver===4?sSafe(data.length):pbe32(data.length))+"\x00\x00"+data}
+  function id3Txt(ver,id,s){var c=id3Enc(ver,s);return {id:id,flags:"\x00\x00",data:c.e+c.t}}
+  function id3Lang(ver,id,s){var c=id3Enc(ver,s);return {id:id,flags:"\x00\x00",data:c.e+"eng"+c.z+c.t}}
+  function id3Apic(bytes){return {id:"APIC",flags:"\x00\x00",data:"\x00"+coverMime(bytes)+"\x00\x03\x00"+u8ToBin(bytes)}}
+  function id3Setter(fr,ids,mk){   // remplace les trames « ids » par la nouvelle (ou les supprime si mk est null)
+    var pos=-1;
+    fr=fr.filter(function(f,i){if(ids.indexOf(f.id)>=0){if(pos<0)pos=i;return false}return true});
+    if(mk){var nf=mk(); if(pos<0||pos>fr.length) fr.push(nf); else fr.splice(pos,0,nf)}
+    return fr;
+  }
+  function id3Lng(fr,id,s,ver){   // COMM / USLT : on remplace la trame sans description
+    var pos=-1, idx=-1;
+    fr.forEach(function(f,i){if(f.id===id&&idx<0){var d=f.data, e=d.charCodeAt(0), rest=d.slice(4), w=(e===1||e===2)?2:1, empty=w===1?rest.charAt(0)==="\x00":(rest.slice(0,2)==="\x00\x00"||(rest.length>=4&&/^(\xFF\xFE|\xFE\xFF)\x00\x00/.test(rest)));if(empty) idx=i}});
+    if(idx>=0) fr.splice(idx,1);
+    if(s){var nf=id3Lang(ver,id,s); if(idx>=0) fr.splice(idx,0,nf); else fr.push(nf)}
+    return fr;
+  }
+  function id3Apply(tag,ch,cover,all){
+    var ver=tag&&tag.ver===4?4:3, fr=tag?tag.frames.slice():[];
+    if(all) fr=[];
+    var T=function(k,id){if(ch[k]===undefined) return; var v=tv(ch[k]); fr=id3Setter(fr,[id],v?function(){return id3Txt(ver,id,v)}:null)};
+    T("title","TIT2");T("artist","TPE1");T("album","TALB");T("albumartist","TPE2");T("genre","TCON");T("composer","TCOM");T("copyright","TCOP");T("publisher","TPUB");T("bpm","TBPM");T("track","TRCK");T("disc","TPOS");
+    if(ch.date!==undefined){
+      var dv=tv(ch.date);
+      if(ver===4) fr=id3Setter(fr,["TDRC","TYER","TDAT","TIME"],dv?function(){return id3Txt(4,"TDRC",dv)}:null);
+      else{
+        fr=id3Setter(fr,["TYER","TDAT","TIME","TDRC"],dv?function(){return id3Txt(3,"TYER",dv.slice(0,4))}:null);
+        var m=dv.match(/^\d{4}-(\d{2})-(\d{2})/); if(m) fr.push(id3Txt(3,"TDAT",m[2]+m[1]));
+      }
+    }
+    if(ch.comment!==undefined){
+      fr=fr.filter(function(f){if(f.id!=="TXXX") return true; var e=f.data.charCodeAt(0), w=(e===1||e===2)?2:1, r=f.data.slice(1), i=0; for(;i+w<=r.length;i+=w){if(r.charCodeAt(i)===0&&(w===1||r.charCodeAt(i+1)===0)) break} return !/^(comment|description)$/i.test(id3Text(e,r.slice(0,i)))});
+      fr=id3Lng(fr,"COMM",tv(ch.comment),ver);
+    }
+    if(ch.lyrics!==undefined) fr=id3Lng(fr,"USLT",tv(ch.lyrics),ver);
+    if(cover){fr=fr.filter(function(f){return f.id!=="APIC"}); if(cover.op==="set") fr.push(id3Apic(cover.bytes))}
+    return {ver:ver,frames:fr};
+  }
+  function id3Build(t){
+    if(!t.frames.length) return "";
+    var body=t.frames.map(function(f){return id3Frame(t.ver,f.id,f.data).slice(0,4)+(t.ver===4?sSafe(f.data.length):pbe32(f.data.length))+f.flags+f.data}).join("");
+    return "ID3"+String.fromCharCode(t.ver,0,0)+sSafe(body.length)+body;
+  }
+  function id3Text1(fr,id){
+    var f=fr.filter(function(x){return x.id===id})[0]; if(!f||!f.data) return "";
+    return id3Text(f.data.charCodeAt(0),f.data.slice(1));
+  }
+  function id3v1Build(fr,genreByte){
+    var pad=function(s,n){s=String(s||"").replace(/[^\x00-\xFF]/g,"?").replace(/\n/g," ").slice(0,n);return s+new Array(n-s.length+1).join("\x00")};
+    var cm=fr.filter(function(x){return x.id==="COMM"})[0], cmt="";
+    if(cm){var e=cm.data.charCodeAt(0), rest=cm.data.slice(4), w=(e===1||e===2)?2:1, i=0;for(;i+w<=rest.length;i+=w){if(rest.charCodeAt(i)===0&&(w===1||rest.charCodeAt(i+1)===0)) break}cmt=id3Text(e,rest.slice(i+w))}
+    var yr=(id3Text1(fr,"TDRC")||id3Text1(fr,"TYER")).slice(0,4), tr=parseInt(id3Text1(fr,"TRCK").split("/")[0],10);
+    return "TAG"+pad(id3Text1(fr,"TIT2"),30)+pad(id3Text1(fr,"TPE1"),30)+pad(id3Text1(fr,"TALB"),30)+pad(yr,4)+pad(cmt,28)+"\x00"+String.fromCharCode(tr>0&&tr<256?tr:0)+String.fromCharCode(genreByte);
+  }
+  async function writeMp3(file,ch,cover,all){
+    var R=rdr(file), hd=await R.read(0,10), tag=null, start=0;
+    if(hd.slice(0,3)==="ID3"){
+      var foot=(hd.charCodeAt(5)&16)&&hd.charCodeAt(3)===4?10:0, size=sInt(hd,6);
+      tag=id3Parse(await R.read(0,10+size+foot)); start=10+size+foot;
+    }
+    var tl=file.size>=128?await R.read(file.size-128,128):"", v1=tl.slice(0,3)==="TAG", end=v1?file.size-128:file.size;
+    var nt=id3Apply(tag,ch,cover,all), out=[binToU8(id3Build(nt)),file.slice(start,end)];
+    if(v1&&!all){
+      var gb=ch.genre!==undefined?255:tl.charCodeAt(127);
+      out.push(binToU8(id3v1Build(nt.frames,gb)));
+    }
+    return new Blob(out,{type:"audio/mpeg"});
+  }
+  /* --- commentaires Vorbis (FLAC, Ogg Vorbis, Opus) --- */
+  var VKEYS={title:["TITLE"],artist:["ARTIST"],album:["ALBUM"],albumartist:["ALBUMARTIST","ALBUM ARTIST"],date:["DATE","YEAR"],genre:["GENRE"],composer:["COMPOSER"],copyright:["COPYRIGHT"],publisher:["ORGANIZATION","LABEL","PUBLISHER"],bpm:["BPM"],lyrics:["LYRICS","UNSYNCEDLYRICS"],comment:["COMMENT","DESCRIPTION"],track:["TRACKNUMBER"],disc:["DISCNUMBER"]};
+  function vSet(list,aliases,value){
+    var pos=-1, keep=null;
+    list=list.filter(function(kv,i){var K=kv[0].toUpperCase();if(aliases.indexOf(K)>=0){if(pos<0){pos=i;keep=kv[0]}return false}return true});
+    if(value){var nk=keep||aliases[0], e=[nk,value]; if(pos<0||pos>list.length) list.push(e); else list.splice(pos,0,e)}
+    return list;
+  }
+  function vApply(list,ch,cover,all){
+    if(all) return cover&&cover.op==="set"?[]:[];
+    list=list.slice();
+    Object.keys(ch).forEach(function(k){
+      var v=tv(ch[k]);
+      if(k==="track"||k==="disc"){
+        var m=v.split("/"), tot=(m[1]||"").trim(), nm=m[0].trim();
+        list=vSet(list,VKEYS[k],nm);
+        list=vSet(list,k==="track"?["TRACKTOTAL","TOTALTRACKS"]:["DISCTOTAL","TOTALDISCS"],nm?tot:"");
+      }else if(VKEYS[k]) list=vSet(list,VKEYS[k],v);
+    });
+    return list;
+  }
+  function vBlock(vendor,list,framing){
+    var s=ple32(vendor.length)+vendor+ple32(list.length);
+    list.forEach(function(kv){var e=utf8enc(kv[0]+"="+kv[1]);s+=ple32(e.length)+e});
+    return s+(framing?"\x01":"");
+  }
+  function flacPicBlock(bytes){
+    var inf=imgInfo(bytes), mime=coverMime(bytes);
+    return pbe32(3)+pbe32(mime.length)+mime+pbe32(0)+pbe32(inf.w)+pbe32(inf.h)+pbe32(inf.depth)+pbe32(0)+pbe32(bytes.length)+u8ToBin(bytes);
+  }
+  function b64s(s){var o="",i;for(i=0;i<s.length;i+=30000)o+=btoa(s.slice(i,i+30000));return o}
+  async function writeFlac(file,ch,cover,all){
+    var R=rdr(file), off=4, blocks=[], last=false;
+    if((await R.read(0,4))!=="fLaC") throw new Error("Fichier FLAC invalide.");
+    while(!last&&off+4<=R.size){
+      var h=await R.read(off,4); last=!!(h.charCodeAt(0)&128);
+      var type=h.charCodeAt(0)&127, len=(h.charCodeAt(1)<<16)|(h.charCodeAt(2)<<8)|h.charCodeAt(3);
+      blocks.push({type:type,data:await R.read(off+4,len)}); off+=4+len;
+    }
+    var vc=blocks.filter(function(b){return b.type===4})[0], vendor="EXIFiles", list=[];
+    if(vc){var p=le32(vc.data,0); vendor=decTxt(vc.data.substr(4,p)); var pr=vorbisComments(vc.data,0); list=pr.list.map(function(kv){return [kv[0],kv[1]]})}
+    list=vApply(list,ch,cover,all);
+    var out=[], placed=false, putTags=function(){
+      if(placed) return; placed=true;
+      if(list.length) out.push({type:4,data:vBlock(vendor,list,false)});
+      if(cover&&cover.op==="set") out.push({type:6,data:flacPicBlock(cover.bytes)});
+    };
+    blocks.forEach(function(b){
+      if(b.type===1) return;
+      if(b.type===4){putTags();return}
+      if(b.type===6){if(all||cover) return}
+      out.push(b);
+      if(b.type===0) putTags();
+    });
+    putTags();
+    var head="fLaC";
+    out.forEach(function(b,i){head+=String.fromCharCode((i===out.length-1?128:0)|b.type,(b.data.length>>16)&255,(b.data.length>>8)&255,b.data.length&255)+b.data});
+    return new Blob([binToU8(head),file.slice(off)],{type:"audio/flac"});
+  }
+  /* --- WAV et AIFF (blocs texte natifs + bloc ID3) --- */
+  var WAVINFO={title:"INAM",artist:"IART",album:"IPRD",date:"ICRD",track:"ITRK",genre:"IGNR",comment:"ICMT",copyright:"ICOP"};
+  var AIFFTXT={title:"NAME",artist:"AUTH",copyright:"(c) ",comment:"ANNO"};
+  async function chunkList(R,be){
+    var off=12, out=[];
+    while(off+8<=R.size){
+      var h=await R.read(off,8), sz=be?be32(h,4):le32(h,4);
+      if(off+8+sz>R.size) sz=R.size-off-8;
+      out.push({id:h.slice(0,4),off:off,size:sz}); off+=8+sz+(sz&1);
+    }
+    return out;
+  }
+  function infoParse(d){var p=4,l=[];while(p+8<=d.length){var n=le32(d,p+4);l.push([d.substr(p,4),d.substr(p+8,n)]);p+=8+n+(n&1)}return l}
+  function infoBuild(l){var b="INFO";l.forEach(function(e){b+=e[0]+ple32(e[1].length)+e[1]+(e[1].length&1?"\x00":"")});return "LIST"+ple32(b.length)+b+(b.length&1?"\x00":"")}
+  function chunkBytes(be,id,data){return id+(be?pbe32(data.length):ple32(data.length))+data+(data.length&1?"\x00":"")}
+  async function writeRiff(file,ch,cover,all,be){
+    var R=rdr(file), head=await R.read(0,12), chunks=await chunkList(R,be), native=be?AIFFTXT:WAVINFO, info=null, id3=null, id3id=null, nat={}, i;
+    for(i=0;i<chunks.length;i++){
+      var c=chunks[i];
+      if(!be&&c.id==="LIST"){var d=await R.read(c.off+8,Math.min(c.size,1048576)); if(d.slice(0,4)==="INFO"){info=infoParse(d);c.isInfo=true}}
+      else if(c.id==="id3 "||c.id==="ID3 "){id3=id3Parse(await R.read(c.off+8,Math.min(c.size,16777216)));id3id=c.id;c.isId3=true}
+      else if(be){Object.keys(AIFFTXT).forEach(function(k){if(AIFFTXT[k]===c.id) c.nat=k})}
+    }
+    var seed={};
+    if(!be&&info) info.forEach(function(e){Object.keys(WAVINFO).forEach(function(k){if(WAVINFO[k]===e[0]&&seed[k]===undefined) seed[k]=decAuto(e[1])})});
+    if(be) for(i=0;i<chunks.length;i++){if(chunks[i].nat&&seed[chunks[i].nat]===undefined) seed[chunks[i].nat]=decAuto(await R.read(chunks[i].off+8,Math.min(chunks[i].size,65536)))}
+    var changedKeys=Object.keys(ch), nonNative=changedKeys.some(function(k){return !native[k]&&tv(ch[k])!==""});
+    var needId3=!all&&(!!id3||nonNative||(cover&&cover.op==="set"));
+    var newId3="";
+    if(needId3){
+      var seedAll={}; AFIELDS.forEach(function(f){var v=ch[f.k]!==undefined?ch[f.k]:seed[f.k]; if(v!==undefined) seedAll[f.k]=v});
+      var nt=id3Apply(id3,id3?ch:seedAll,cover,false);
+      newId3=id3Build(nt);
+    }
+    var parts=[], total=4, put=function(x){var u=typeof x==="string"?binToU8(x):x;parts.push(u);total+=u.length};
+    var newInfo=null;
+    if(!be&&!all){
+      var base=info?info.map(function(e){return [e[0],e[1]]}):[];
+      changedKeys.forEach(function(k){
+        var id=WAVINFO[k]; if(!id) return; var v=tv(ch[k]);
+        var pos=-1; base=base.filter(function(e,j){if(e[0]===id){if(pos<0)pos=j;return false}return true});
+        if(v){var ne=[id,utf8enc(v)+"\x00"]; if(pos<0||pos>base.length) base.push(ne); else base.splice(pos,0,ne)}
+      });
+      newInfo=base.length?infoBuild(base):"";
+    }
+    var aiffNat=null;
+    if(be&&!all){aiffNat={};changedKeys.forEach(function(k){if(AIFFTXT[k]) aiffNat[k]=tv(ch[k])})}
+    var wroteInfo=false, wroteId3=false, annoDone=false, annoChanged=!!(be&&!all&&aiffNat&&aiffNat.comment!==undefined);
+    for(i=0;i<chunks.length;i++){
+      var c2=chunks[i], raw=file.slice(c2.off,c2.off+8+c2.size+(c2.size&1));
+      if(all){
+        if(c2.isInfo||c2.isId3||c2.id==="bext"||c2.id==="iXML"||c2.nat) continue;
+        parts.push(raw); total+=8+c2.size+(c2.size&1); continue;
+      }
+      if(c2.isInfo){ if(newInfo&&!wroteInfo){put(newInfo)} wroteInfo=true; continue }
+      if(c2.isId3){ if(newId3&&!wroteId3){put(chunkBytes(be,id3id,newId3))} wroteId3=true; continue }
+      if(be&&c2.nat==="comment"&&annoChanged){
+        if(!annoDone){annoDone=true; var vc=aiffNat.comment; if(vc) put(chunkBytes(true,c2.id,/^[\x00-\xFF]*$/.test(vc)?vc:utf8enc(vc)))}
+        continue;
+      }
+      if(be&&c2.nat&&c2.nat!=="comment"&&aiffNat[c2.nat]!==undefined){
+        var v=aiffNat[c2.nat];
+        if(v){put(chunkBytes(true,c2.id,/^[\x00-\xFF]*$/.test(v)?v:utf8enc(v)))}
+        aiffNat[c2.nat]=undefined; continue;
+      }
+      if(!be&&!wroteInfo&&newInfo&&!info&&c2.id==="data"){put(newInfo);wroteInfo=true}
+      parts.push(raw); total+=8+c2.size+(c2.size&1);
+    }
+    if(be&&!all){
+      Object.keys(aiffNat).forEach(function(k){var v=aiffNat[k]; if(v&&!(k==="comment"&&annoDone)){put(chunkBytes(true,AIFFTXT[k],/^[\x00-\xFF]*$/.test(v)?v:utf8enc(v)))}});
+    }
+    if(!wroteInfo&&newInfo) put(newInfo);
+    if(newId3&&!wroteId3) put(chunkBytes(be,be?"ID3 ":"id3 ",newId3));
+    var size=be?pbe32(total):ple32(total);
+    return new Blob([binToU8(head.slice(0,4)+size+head.slice(8,12))].concat(parts),{type:be?"audio/aiff":"audio/wav"});
+  }
+  function writeWav(file,ch,cover,all){return writeRiff(file,ch,cover,all,false)}
+  function writeAiff(file,ch,cover,all){return writeRiff(file,ch,cover,all,true)}
+  /* --- Ogg Vorbis et Opus --- */
+  var OGGT=null;
+  function oggCrc(u){
+    if(!OGGT){OGGT=new Uint32Array(256);for(var i=0;i<256;i++){var r=(i<<24)>>>0;for(var k=0;k<8;k++) r=(r&0x80000000)?(((r<<1)^0x04C11DB7)>>>0):((r<<1)>>>0);OGGT[i]=r}}
+    var c=0; for(var j=0;j<u.length;j++) c=(((c<<8)>>>0)^OGGT[((c>>>24)&255)^u[j]])>>>0;
+    return c;
+  }
+  function oggPage(type,granLo,granHi,serial,seq,lacing,data){
+    var n=lacing.length, p=new Uint8Array(27+n+data.length), dv=new DataView(p.buffer);
+    p.set([0x4F,0x67,0x67,0x53,0,type]); dv.setUint32(6,granLo,true); dv.setUint32(10,granHi,true); dv.setUint32(14,serial,true); dv.setUint32(18,seq,true);
+    p[26]=n; p.set(lacing,27); p.set(data,27+n); dv.setUint32(22,oggCrc(p),true);
+    return p;
+  }
+  function oggPackets(packets,serial,seq0,bos){
+    var lac=[], i, pages=[];
+    packets.forEach(function(pk){var o=0;for(;;){var l=Math.min(255,pk.length-o);lac.push({l:l,end:l<255,pk:pk,o:o});o+=l;if(l<255)break}});
+    for(i=0;i<lac.length;i+=255){
+      var seg=lac.slice(i,i+255), data=new Uint8Array(seg.reduce(function(s,e){return s+e.l},0)), o2=0;
+      seg.forEach(function(e){data.set(e.pk.subarray(e.o,e.o+e.l),o2);o2+=e.l});
+      var cont=i>0&&!lac[i-1].end, ends=seg.some(function(e){return e.end});
+      pages.push(oggPage((cont?1:0)|(bos&&i===0?2:0),ends?0:0xFFFFFFFF,ends?0:0xFFFFFFFF,serial,seq0+pages.length,new Uint8Array(seg.map(function(e){return e.l})),data));
+    }
+    return pages;
+  }
+  async function writeOgg(file,ch,cover,all){
+    var R=rdr(file), pos=0, pk=[], cur="", nhead=0, pagesRead=0, serial=0, kind="";
+    while((nhead===0||pk.length<nhead)&&pos<R.size){
+      var hd=await R.read(pos,27); if(hd.slice(0,4)!=="OggS") throw new Error("Fichier Ogg invalide.");
+      var ns=hd.charCodeAt(26), seg=await R.read(pos+27,ns), dl=0, i;
+      for(i=0;i<ns;i++) dl+=seg.charCodeAt(i);
+      var data=await R.read(pos+27+ns,dl), o=0, done=false;
+      if(pagesRead===0) serial=le32(hd,14);
+      for(i=0;i<ns;i++){
+        var l=seg.charCodeAt(i); cur+=data.substr(o,l); o+=l;
+        if(l<255){
+          pk.push(cur); cur="";
+          if(pk.length===1){
+            if(pk[0].slice(1,7)==="vorbis"){kind="vorbis";nhead=3}
+            else if(pk[0].slice(0,8)==="OpusHead"){kind="opus";nhead=2}
+            else throw new Error("Seuls les fichiers Ogg Vorbis et Opus peuvent être modifiés.");
+          }
+          if(pk.length===nhead&&i<ns-1) throw new Error("Structure Ogg non prise en charge (données audio dans la page d’en-tête).");
+        }
+      }
+      pagesRead++; pos+=27+ns+dl;
+    }
+    if(pk.length<nhead) throw new Error("En-têtes Ogg incomplets.");
+    var cm=pk[1], off=kind==="vorbis"?7:8, vc=vorbisComments(cm,off), list=vApply(vc.list.map(function(kv){return [kv[0],kv[1]]}),ch,cover,all);
+    if(cover||all) list=list.filter(function(kv){return !/^(METADATA_BLOCK_PICTURE|COVERART|COVERARTMIME)$/i.test(kv[0])});
+    if(cover&&cover.op==="set"&&!all) list.push(["METADATA_BLOCK_PICTURE",b64s(flacPicBlock(cover.bytes))]);
+    var pkt=binToU8((kind==="vorbis"?"\x03vorbis":"OpusTags")+vBlock(vc.vendor,list,kind==="vorbis"));
+    var headers=[binToU8(pk[0])], rest=kind==="vorbis"?[pkt,binToU8(pk[2])]:[pkt];
+    var pages=oggPackets(headers,serial,0,true).concat(oggPackets(rest,serial,1,false));
+    var delta=pages.length-pagesRead, parts=pages.slice();
+    if(delta===0) parts.push(file.slice(pos));
+    else{
+      var q=pos;
+      while(q+27<=R.size){
+        var h2=await R.read(q,27); if(h2.slice(0,4)!=="OggS"){parts.push(file.slice(q));break}
+        var n2=h2.charCodeAt(26), sg=await R.read(q+27,n2), d2=0, k;
+        for(k=0;k<n2;k++) d2+=sg.charCodeAt(k);
+        var pg=binToU8(await R.read(q,27+n2+d2)), dv=new DataView(pg.buffer);
+        dv.setUint32(18,dv.getUint32(18,true)+delta,true); dv.setUint32(22,0,true); dv.setUint32(22,oggCrc(pg),true);
+        parts.push(pg); q+=27+n2+d2;
+      }
+    }
+    return new Blob(parts,{type:"audio/ogg"});
+  }
+  /* --- MP4 / M4A (balises iTunes « ilst ») --- */
+  function mpBoxes(s,start,end){
+    var out=[], p=start;
+    while(p+8<=end){
+      var sz=be32(s,p), hl=8;
+      if(sz===1){sz=be64(s,p+8);hl=16}else if(sz===0) sz=end-p;
+      if(sz<hl||p+sz>end) break;
+      out.push({type:s.substr(p+4,4),hs:p,ds:p+hl,e:p+sz}); p+=sz;
+    }
+    return out;
+  }
+  function mpBox(type,data){return pbe32(8+data.length)+type+data}
+  function mpItem(type,dt,payload){return mpBox(type,mpBox("data",pbe32(dt)+"\x00\x00\x00\x00"+payload))}
+  var MP4TXT={title:"\xA9nam",artist:"\xA9ART",album:"\xA9alb",albumartist:"aART",date:"\xA9day",genre:"\xA9gen",composer:"\xA9wrt",comment:"\xA9cmt",lyrics:"\xA9lyr",copyright:"cprt"};
+  function mpNum(v,withTotal){var m=String(v).split("/"), a=parseInt(m[0],10)||0, b=parseInt(m[1],10)||0, h=function(n){return String.fromCharCode((n>>8)&255,n&255)};return "\x00\x00"+h(a)+h(b)+(withTotal?"\x00\x00":"")}
+  function mpPatch(ms,delta){
+    var u=binToU8(ms), dv=new DataView(u.buffer);
+    (function walk(s,e){
+      mpBoxes(ms,s,e).forEach(function(b){
+        if(b.type==="trak"||b.type==="mdia"||b.type==="minf"||b.type==="stbl") walk(b.ds,b.e);
+        else if(b.type==="stco"||b.type==="co64"){
+          var n=be32(ms,b.ds+4), w=b.type==="stco"?4:8, q=b.ds+8, i;
+          for(i=0;i<n;i++,q+=w){
+            if(w===4){var v=dv.getUint32(q)+delta; if(v>4294967295||v<0) throw new Error("Décalage trop grand pour ce fichier MP4."); dv.setUint32(q,v)}
+            else{var hi=dv.getUint32(q), lo=dv.getUint32(q+4), t=hi*4294967296+lo+delta; dv.setUint32(q,Math.floor(t/4294967296)); dv.setUint32(q+4,t%4294967296)}
+          }
+        }
+      });
+    })(8,ms.length);
+    return u;
+  }
+  async function writeMp4(file,ch,cover,all){
+    var R=rdr(file), off=0, top=[];
+    while(off+8<=R.size){
+      var h=await R.read(off,16), sz=be32(h,0), hl=8;
+      if(sz===1){sz=be64(h,8);hl=16}else if(sz===0) sz=R.size-off;
+      if(sz<8) break;
+      top.push({type:h.substr(4,4),off:off,size:sz,hl:hl}); off+=sz;
+    }
+    var mi=-1; top.forEach(function(t,i){if(t.type==="moov") mi=i});
+    if(mi<0) throw new Error("Bloc « moov » introuvable.");
+    if(top.some(function(t){return t.type==="moof"})) throw new Error("Les fichiers MP4 fragmentés ne sont pas pris en charge.");
+    if(ch.publisher!==undefined&&tv(ch.publisher)!=="") throw new Error("Le champ « Éditeur / label » n’existe pas dans les fichiers M4A et MP4.");
+    var mv=top[mi], body=await R.read(mv.off+mv.hl,mv.size-mv.hl), ms="\x00\x00\x00\x00moov"+body;
+    var kids=mpBoxes(ms,8,ms.length), ud=kids.filter(function(k){return k.type==="udta"})[0], meta=null, items=[], others=[], metaHead="\x00\x00\x00\x00";
+    var udOthers=[];
+    if(ud){
+      mpBoxes(ms,ud.ds,ud.e).forEach(function(k){
+        if(k.type==="meta"&&!meta){
+          meta=k; metaHead=ms.substr(k.ds,4);
+          mpBoxes(ms,k.ds+4,k.e).forEach(function(m){
+            if(m.type==="ilst") mpBoxes(ms,m.ds,m.e).forEach(function(it){items.push({type:it.type,raw:ms.substring(it.hs,it.e)})});
+            else others.push(ms.substring(m.hs,m.e));
+          });
+        }else udOthers.push(ms.substring(k.hs,k.e));
+      });
+    }
+    var hdlr=others.some(function(o){return o.substr(4,4)==="hdlr"})?"":mpBox("hdlr","\x00\x00\x00\x00\x00\x00\x00\x00mdir\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00");
+    if(all) items=[];
+    else{
+      var setItem=function(types,mk){
+        var pos=-1; items=items.filter(function(it,i){if(types.indexOf(it.type)>=0){if(pos<0)pos=i;return false}return true});
+        if(mk){var n=mk(); if(pos<0||pos>items.length) items.push(n); else items.splice(pos,0,n)}
+      };
+      Object.keys(ch).forEach(function(k){
+        var v=tv(ch[k]);
+        if(MP4TXT[k]) setItem(k==="genre"?[MP4TXT[k],"gnre"]:[MP4TXT[k]],v?function(){var n=mpItem(MP4TXT[k],1,utf8enc(v));return {type:MP4TXT[k],raw:n}}:null);
+        else if(k==="track") setItem(["trkn"],v?function(){return {type:"trkn",raw:mpItem("trkn",0,mpNum(v,true))}}:null);
+        else if(k==="disc") setItem(["disk"],v?function(){return {type:"disk",raw:mpItem("disk",0,mpNum(v,false))}}:null);
+        else if(k==="bpm") setItem(["tmpo"],v&&parseInt(v,10)?function(){var n=parseInt(v,10);return {type:"tmpo",raw:mpItem("tmpo",21,String.fromCharCode((n>>8)&255,n&255))}}:null);
+      });
+      if(cover) setItem(["covr"],cover.op==="set"?function(){return {type:"covr",raw:mpItem("covr",coverMime(cover.bytes)==="image/png"?14:13,u8ToBin(cover.bytes))}}:null);
+    }
+    var newUd="";
+    if(items.length){
+      var ilst=mpBox("ilst",items.map(function(i){return i.raw}).join(""));
+      var nm=mpBox("meta",metaHead+hdlr+others.join("")+ilst);
+      newUd=mpBox("udta",udOthers.join("")+nm);
+    }else if(udOthers.length) newUd=mpBox("udta",udOthers.join(""));
+    var content=kids.filter(function(k){return k!==ud}).map(function(k){return ms.substring(k.hs,k.e)});
+    var nmoov=mpBox("moov",content.join("")+newUd);
+    var delta=nmoov.length-mv.size, after=top.slice(mi+1).some(function(t){return t.type==="mdat"});
+    var out=delta!==0&&after?mpPatch(nmoov,delta):binToU8(nmoov);
+    return new Blob([file.slice(0,mv.off),out,file.slice(mv.off+mv.size)],{type:"audio/mp4"});
+  }
+  /* --- WMA / ASF --- */
+  function ple64(n){return ple32(n%4294967296)+ple32(Math.floor(n/4294967296))}
+  function ple16(n){return String.fromCharCode(n&255,(n>>8)&255)}
+  var ASFALIAS={title:["title"],artist:["author","wm/author"],album:["wm/albumtitle","album"],albumartist:["wm/albumartist"],date:["wm/year","date","year"],track:["wm/tracknumber","wm/track"],disc:["wm/partofset"],genre:["wm/genre","genre"],composer:["wm/composer","wm/writer"],comment:["description","comment"],lyrics:["wm/lyrics"],copyright:["copyright"],publisher:["wm/publisher"],bpm:["wm/beatsperminute"]};
+  var ASFNAME={album:"WM/AlbumTitle",albumartist:"WM/AlbumArtist",date:"WM/Year",track:"WM/TrackNumber",disc:"WM/PartOfSet",genre:"WM/Genre",composer:"WM/Composer",lyrics:"WM/Lyrics",publisher:"WM/Publisher",bpm:"WM/BeatsPerMinute"};
+  var ASFHDR="\x30\x26\xB2\x75\x8E\x66\xCF\x11\xA6\xD9\x00\xAA\x00\x62\xCE\x6C";
+  function asfStr(s){return s?u16le(s)+"\x00\x00":""}
+  function asfObj(guidHexStr,data){var g="";for(var i=0;i<32;i+=2) g+=String.fromCharCode(parseInt(guidHexStr.substr(i,2),16));return g+ple64(24+data.length)+data}
+  function asfEcdParse(raw){
+    var d=raw.slice(24), cnt=le16(d,0), r=2, out=[];
+    for(var k=0;k<cnt&&r<d.length;k++){
+      var nl=le16(d,r), nm=u16s(d.substr(r+2,nl)); r+=2+nl; var vt=le16(d,r), vl=le16(d,r+2); r+=4; out.push({name:nm,type:vt,val:d.substr(r,vl)}); r+=vl;
+    }
+    return out;
+  }
+  function asfEcdBuild(list){
+    return asfObj(ASFG.ext,ple16(list.length)+list.map(function(e){var nm=u16le(e.name)+"\x00\x00";return ple16(nm.length)+nm+ple16(e.type)+ple16(e.val.length)+e.val}).join(""));
+  }
+  function asfMetaFilter(raw){   // retire les images WM/Picture d'un objet Metadata / Metadata Library
+    var d=raw.slice(24), cnt=le16(d,0), r=2, keep=[], isLib=guidHex(raw,0)===ASFG.lib, removed=false;
+    for(var k=0;k<cnt&&r<d.length;k++){
+      var nl=le16(d,r+4), dl=le32(d,r+8), nm=u16s(d.substr(r+12,nl)), rl=12+nl+dl;
+      if(/^WM\/Picture$/i.test(nm)) removed=true; else keep.push(d.substr(r,rl));
+      r+=rl;
+    }
+    if(!removed) return raw;
+    return keep.length?asfObj(guidHex(raw,0),ple16(keep.length)+keep.join("")):"";
+  }
+  function asfHextFilter(raw){   // objet d'extension d'en-tête : filtre ses sous-objets de métadonnées
+    var head=raw.substr(24,22), data=raw.slice(46), p=0, out="", changed=false;
+    while(p+24<=data.length){
+      var sz=le64(data,p+16); if(sz<24||p+sz>data.length) break;
+      var sub=data.substr(p,sz), g=guidHex(sub,0);
+      if(g===ASFG.meta||g===ASFG.lib){var f=asfMetaFilter(sub); if(f!==sub) changed=true; out+=f}
+      else out+=sub;
+      p+=sz;
+    }
+    if(!changed) return raw;
+    return asfObj(ASFG.hext,head.slice(0,18)+ple32(out.length)+out);
+  }
+  async function writeWma(file,ch,cover,all){
+    var R=rdr(file), h0=await R.read(0,30);
+    if(h0.slice(0,16)!==ASFHDR) throw new Error("Fichier WMA invalide.");
+    var hsz=le64(h0,16), body=await R.read(30,hsz-30), p=0, objs=[];
+    while(p+24<=body.length){var sz=le64(body,p+16); if(sz<24||p+sz>body.length) break; objs.push({g:guidHex(body,p),raw:body.substr(p,sz)}); p+=sz}
+    var cdoI=-1, ecdI=-1, cdo={title:"",author:"",copyright:"",description:"",rating:""}, ecd=[];
+    objs.forEach(function(o,i){
+      if(o.g===ASFG.content&&cdoI<0){
+        cdoI=i; var d=o.raw.slice(24), L=[le16(d,0),le16(d,2),le16(d,4),le16(d,6),le16(d,8)], q=10;
+        ["title","author","copyright","description","rating"].forEach(function(k,j){cdo[k]=u16s(d.substr(q,L[j]));q+=L[j]});
+      }else if(o.g===ASFG.ext&&ecdI<0){ecdI=i;ecd=asfEcdParse(o.raw)}
+    });
+    var removeEcd=function(aliases){ecd=ecd.filter(function(e){return aliases.indexOf(e.name.toLowerCase())<0})};
+    if(all){cdo={title:"",author:"",copyright:"",description:"",rating:""};ecd=[]}
+    else{
+      Object.keys(ch).forEach(function(k){
+        var v=tv(ch[k]); if(!ASFALIAS[k]) return;
+        removeEcd(ASFALIAS[k]);
+        if(k==="title") cdo.title=v; else if(k==="artist") cdo.author=v; else if(k==="copyright") cdo.copyright=v; else if(k==="comment") cdo.description=v;
+        else if(v){
+          var val=u16le(v)+"\x00\x00"; if(val.length>65535) throw new Error("Le champ « "+k+" » est trop long pour le format WMA.");
+          ecd.push({name:ASFNAME[k],type:0,val:val});
+        }
+      });
+    }
+    if(cover||all){
+      ecd=ecd.filter(function(e){return !/^WM\/Picture$/i.test(e.name)});
+      if(cover&&cover.op==="set"&&!all){
+        var mime=coverMime(cover.bytes), pic="\x03"+ple32(cover.bytes.length)+u16le(mime)+"\x00\x00\x00\x00"+u8ToBin(cover.bytes);
+        if(pic.length>65535) throw new Error("La pochette est trop volumineuse pour le format WMA (65 Ko maximum).");
+        ecd.push({name:"WM/Picture",type:1,val:pic});
+      }
+    }
+    var cdoRaw="", any=cdo.title||cdo.author||cdo.copyright||cdo.description||cdo.rating;
+    if(any){
+      var strs=["title","author","copyright","description","rating"].map(function(k){return asfStr(cdo[k])});
+      strs.forEach(function(s){if(s.length>65535) throw new Error("Un champ texte est trop long pour le format WMA.")});
+      cdoRaw=asfObj(ASFG.content,strs.map(function(s){return ple16(s.length)}).join("")+strs.join(""));
+    }
+    var ecdRaw=ecd.length?asfEcdBuild(ecd):"", out=[], placedC=false, placedE=false;
+    objs.forEach(function(o,i){
+      if(i===cdoI){if(cdoRaw) out.push(cdoRaw);placedC=true;return}
+      if(i===ecdI){if(ecdRaw) out.push(ecdRaw);placedE=true;return}
+      if(o.g===ASFG.hext&&(cover||all)){out.push(asfHextFilter(o.raw));return}
+      out.push(o.raw);
+    });
+    if(!placedC&&cdoRaw) out.push(cdoRaw);
+    if(!placedE&&ecdRaw) out.push(ecdRaw);
+    var hbody=out.join(""), newHsz=30+hbody.length, newSize=newHsz+(file.size-hsz);
+    hbody=hbody.replace(/^/,"");
+    // taille du fichier dans l'objet « File Properties »
+    var fi=out.map(function(r){return guidHex(r,0)}).indexOf(ASFG.fileprops);
+    if(fi>=0){
+      var before=out.slice(0,fi).join("").length, o2=out[fi];
+      var fixed=o2.slice(0,24+16)+ple64(newSize)+o2.slice(24+24);
+      hbody=hbody.slice(0,before)+fixed+hbody.slice(before+o2.length);
+    }
+    var head=ASFHDR+ple64(newHsz)+ple32(out.length)+h0.slice(28,30);
+    return new Blob([binToU8(head+hbody),file.slice(hsz)],{type:"audio/x-ms-wma"});
+  }
+  /* --- lecture des valeurs actuelles, répartition par format, pochette --- */
+  var GENRES=["Blues","Classic Rock","Country","Dance","Disco","Funk","Grunge","Hip-Hop","Jazz","Metal","New Age","Oldies","Other","Pop","R&B","Rap","Reggae","Rock","Techno","Industrial","Alternative","Ska","Death Metal","Pranks","Soundtrack","Euro-Techno","Ambient","Trip-Hop","Vocal","Jazz+Funk","Fusion","Trance","Classical","Instrumental","Acid","House","Game","Sound Clip","Gospel","Noise","AlternRock","Bass","Soul","Punk","Space","Meditative","Instrumental Pop","Instrumental Rock","Ethnic","Gothic","Darkwave","Techno-Industrial","Electronic","Pop-Folk","Eurodance","Dream","Southern Rock","Comedy","Cult","Gangsta","Top 40","Christian Rap","Pop/Funk","Jungle","Native American","Cabaret","New Wave","Psychadelic","Rave","Showtunes","Trailer","Lo-Fi","Tribal","Acid Punk","Acid Jazz","Polka","Retro","Musical","Rock & Roll","Hard Rock"];
+  function id3Genre(s){var m=String(s).match(/^\((\d+)\)(.*)$/);if(m) return m[2]||GENRES[+m[1]]||s;if(/^\d+$/.test(s)) return GENRES[+s]||s;return s}
+  function id3Str2(f){   // COMM / USLT : { desc, text }
+    var e=f.data.charCodeAt(0), r=f.data.slice(4), w=(e===1||e===2)?2:1, i=0;
+    for(;i+w<=r.length;i+=w){if(r.charCodeAt(i)===0&&(w===1||r.charCodeAt(i+1)===0)) break}
+    return {desc:id3Text(e,r.slice(0,i)),text:id3Text(e,r.slice(i+w))};
+  }
+  function id3Cover(fr){
+    var f=fr.filter(function(x){return x.id==="APIC"})[0]; if(!f) return null;
+    var e=f.data.charCodeAt(0), rest=f.data.slice(1), z=rest.indexOf("\x00"), mime=rest.slice(0,z), r2=rest.slice(z+2), w=(e===1||e===2)?2:1, i=0;
+    for(;i+w<=r2.length;i+=w){if(r2.charCodeAt(i)===0&&(w===1||r2.charCodeAt(i+1)===0)) break}
+    var data=binToU8(r2.slice(i+w));
+    return data.length?{format:mime==="image/jpg"?"image/jpeg":(mime||coverMime(data)),data:data}:null;
+  }
+  async function mp3Tags(file){
+    var R=rdr(file), hd=await R.read(0,10), fr=[], v={};
+    if(hd.slice(0,3)==="ID3"){var tag=id3Parse(await R.read(0,10+sInt(hd,6)+((hd.charCodeAt(5)&16)&&hd.charCodeAt(3)===4?10:0))); if(tag) fr=tag.frames}
+    var T=function(id){return id3Text1(fr,id)};
+    v.title=T("TIT2");v.artist=T("TPE1");v.album=T("TALB");v.albumartist=T("TPE2");v.composer=T("TCOM");v.copyright=T("TCOP");v.publisher=T("TPUB");v.bpm=T("TBPM");v.track=T("TRCK");v.disc=T("TPOS");
+    v.genre=id3Genre(T("TCON"));
+    v.date=T("TDRC");
+    if(!v.date){var y=T("TYER"), dd=T("TDAT"); v.date=y&&/^\d{4}$/.test(dd)?y+"-"+dd.slice(2)+"-"+dd.slice(0,2):y}
+    var cm=fr.filter(function(f){return f.id==="COMM"}).map(id3Str2), c1=cm.filter(function(c){return c.desc===""})[0]||cm[0];
+    v.comment=c1?c1.text:"";
+    if(!v.comment){var tx=fr.filter(function(f){return f.id==="TXXX"}).map(function(f){var e=f.data.charCodeAt(0),r=f.data.slice(1),w=(e===1||e===2)?2:1,i=0;for(;i+w<=r.length;i+=w){if(r.charCodeAt(i)===0&&(w===1||r.charCodeAt(i+1)===0)) break}return {d:id3Text(e,r.slice(0,i)),t:id3Text(e,r.slice(i+w))}}).filter(function(x){return /^(comment|description)$/i.test(x.d)})[0]; if(tx) v.comment=tx.t}
+    var ly=fr.filter(function(f){return f.id==="USLT"}).map(id3Str2)[0]; v.lyrics=ly?ly.text:"";
+    if(!fr.length&&file.size>=128){
+      var t1=await R.read(file.size-128,128);
+      if(t1.slice(0,3)==="TAG"){var cl=function(s){return decAuto(s.replace(/\x00+$/,""))};v.title=cl(t1.substr(3,30));v.artist=cl(t1.substr(33,30));v.album=cl(t1.substr(63,30));v.date=cl(t1.substr(93,4));v.comment=cl(t1.substr(97,t1.charCodeAt(125)===0?28:30));if(t1.charCodeAt(125)===0&&t1.charCodeAt(126)) v.track=String(t1.charCodeAt(126));v.genre=GENRES[t1.charCodeAt(127)]||""}
+    }
+    return {vals:v,cover:id3Cover(fr)};
+  }
+  async function mp4Tags(file){
+    var R=rdr(file), off=0, v={}, cover=null;
+    while(off+8<=R.size){
+      var h=await R.read(off,16), sz=be32(h,0), hl=8;
+      if(sz===1){sz=be64(h,8);hl=16}else if(sz===0) sz=R.size-off;
+      if(sz<8) break;
+      if(h.substr(4,4)==="moov"&&sz-hl<=100663296){
+        var ms="\x00\x00\x00\x00moov"+await R.read(off+hl,sz-hl);
+        var ud=mpBoxes(ms,8,ms.length).filter(function(k){return k.type==="udta"})[0];
+        if(ud) mpBoxes(ms,ud.ds,ud.e).filter(function(k){return k.type==="meta"}).forEach(function(m){
+          mpBoxes(ms,m.ds+4,m.e).filter(function(x){return x.type==="ilst"}).forEach(function(il){
+            mpBoxes(ms,il.ds,il.e).forEach(function(it){
+              var d=mpBoxes(ms,it.ds,it.e).filter(function(x){return x.type==="data"})[0]; if(!d) return;
+              var dt=be32(ms,d.ds)&0xFFFFFF, pl=ms.slice(d.ds+8,d.e), k=null;
+              Object.keys(MP4TXT).forEach(function(q){if(MP4TXT[q]===it.type) k=q});
+              if(k){if(v[k]===undefined) v[k]=utf8dec(pl)}
+              else if(it.type==="trkn"&&pl.length>=6){var a=be16(pl,2),b=be16(pl,4);v.track=a?(b?a+"/"+b:String(a)):""}
+              else if(it.type==="disk"&&pl.length>=6){var a2=be16(pl,2),b2=be16(pl,4);v.disc=a2?(b2?a2+"/"+b2:String(a2)):""}
+              else if(it.type==="tmpo"&&pl.length>=2){v.bpm=String(be16(pl,0))}
+              else if(it.type==="gnre"&&pl.length>=2&&v.genre===undefined){v.genre=GENRES[be16(pl,0)-1]||""}
+              else if(it.type==="covr"&&!cover&&pl.length){var u=binToU8(pl);cover={format:dt===14?"image/png":"image/jpeg",data:u}}
+            });
+          });
+        });
+        break;
+      }
+      off+=sz;
+    }
+    return {vals:v,cover:cover};
+  }
+  var AUDW={mp3:writeMp3,flac:writeFlac,wav:writeWav,aiff:writeAiff,ogg:writeOgg,mp4:writeMp4,wma:writeWma};
+  async function audioEditState(file){
+    var R=rdr(file), fmt=audioSniff(await R.read(0,16)), r;
+    if(!AUDW[fmt]) return {msg:"Format audio non reconnu."};
+    if(fmt==="mp3") r=await mp3Tags(file);
+    else if(fmt==="mp4"){r=await mp4Tags(file); if(!r.vals) r={vals:{},cover:null}}
+    else{
+      var A=await readAudio(file), map={}, rev={}; Object.keys(TAGNAMES).forEach(function(k){rev[TAGNAMES[k]]=k});
+      if(!A) return {msg:"Fichier audio illisible."};
+      if(fmt==="ogg"&&!(A.info&&/^(Vorbis|Opus)$/.test(A.info.codec))) return {msg:"Seuls les fichiers Ogg Vorbis et Opus peuvent être modifiés (pas Ogg FLAC ni Speex)."};
+      A.tags.forEach(function(t){if(rev[t[0]]) map[rev[t[0]]]=t[1]});
+      r={vals:map,cover:A.cover};
+    }
+    var vals={}; AF.forEach(function(f){vals[f.id]=r.vals[f.k]===undefined?"":String(r.vals[f.k])});
+    var unsup={}; if(fmt==="mp4") unsup.publisher=true;
+    return {fmt:fmt,vals:vals,cover:r.cover,unsup:unsup};
+  }
+  async function fitCoverBytes(bytes,limit){
+    var bmp=await createImageBitmap(new Blob([bytes])), sizes=[600,500,400,300,220,160,120], qs=[.85,.7,.55,.4], i, j;
+    for(i=0;i<sizes.length;i++){
+      var k=Math.min(1,sizes[i]/Math.max(bmp.width,bmp.height)), c=document.createElement("canvas"); c.width=Math.max(1,Math.round(bmp.width*k)); c.height=Math.max(1,Math.round(bmp.height*k));
+      var x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height); x.drawImage(bmp,0,0,c.width,c.height);
+      for(j=0;j<qs.length;j++){
+        var u=c.toDataURL("image/jpeg",qs[j]), b=binToU8(atob(u.split(",")[1]));
+        if(b.length<=limit) return b;
+      }
+    }
+    throw new Error("Impossible de réduire la pochette à la taille acceptée par ce format.");
+  }
+  async function prepareCover(file){
+    var bytes=new Uint8Array(await file.arrayBuffer());
+    if((bytes[0]===0xFF&&bytes[1]===0xD8)||(bytes[0]===0x89&&bytes[1]===0x50)){
+      if(bytes.length>8*1024*1024) throw new Error("Image trop volumineuse (8 Mo maximum).");
+      return bytes;
+    }
+    var bmp;
+    try{bmp=await createImageBitmap(file)}catch(e){throw new Error("Ce fichier n’est pas une image lisible.")}
+    var k=Math.min(1,1200/Math.max(bmp.width,bmp.height)), c=document.createElement("canvas"); c.width=Math.max(1,Math.round(bmp.width*k)); c.height=Math.max(1,Math.round(bmp.height*k));
+    var x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height); x.drawImage(bmp,0,0,c.width,c.height);
+    return binToU8(atob(c.toDataURL("image/jpeg",.9).split(",")[1]));
+  }
+  async function buildAudio(file,vals,base,purge){
+    var fmt=audioSniff(await rdr(file).read(0,16)), w=AUDW[fmt];
+    if(!w) return null;
+    var ch={}, s=function(x){return x===undefined?"":String(x)};
+    AF.forEach(function(f){if(s(vals[f.id])!==s(base[f.id])) ch[f.k]=s(vals[f.id])});
+    var cv=null, c=vals.__cover;
+    if(c&&c!==base.__cover&&c.mode&&c.mode!=="keep"){
+      cv=c.mode==="set"?{op:"set",bytes:c.bytes}:{op:"remove"};
+      if(cv.op==="set"&&fmt==="wma"&&cv.bytes.length>60000){try{cv={op:"set",bytes:await fitCoverBytes(cv.bytes,60000)}}catch(e){return {errs:[e.message||String(e)]}}}
+    }
+    try{return {blob:await w(file,ch,cv,!!(purge&&purge.all)),fmt:fmt,note:""}}
+    catch(e){return {errs:[e&&e.message||String(e)]}}
+  }
+  /* --- interface : édition des fichiers audio (fichier unique et lot) --- */
+  function isAudEdit(it){return AUD_EDIT.test(it.name)}
+  function itemsOfKind(kind){return kind==="aud"?items.filter(isAudEdit):items.filter(isJpegItem)}
+  function audCoverHtml(pfx,cv,orig,batchMode,off){
+    var url="", msg="";
+    if(cv.mode==="set") url=cv.url;
+    else if(cv.mode==="keep"){if(orig&&orig.url) url=orig.url; else msg=batchMode?"Les pochettes d’origine sont conservées.":"Aucune pochette."}
+    else msg="La pochette sera retirée.";
+    return '<div class="acover"><div class="acimg">'+(url?'<img src="'+esc(url)+'" alt="Pochette">':'<span>'+esc(msg)+'</span>')+'</div><div class="acbtns">'+
+      '<button type="button" class="bx ed-ctl" id="'+pfx+'CoverSet"'+(off?" disabled":"")+' title="Choisir une image JPEG ou PNG sur l’ordinateur (les autres formats d’image sont convertis en JPEG)">🖼 Choisir une pochette…</button>'+
+      '<button type="button" class="bx ed-ctl" id="'+pfx+'CoverDel"'+((off||cv.mode==="remove")?" disabled":"")+' title="Retire la pochette de la copie">🗑 Retirer la pochette</button>'+
+      '<input type="file" id="'+pfx+'CoverFile" accept="image/*" hidden></div></div>';
+  }
+  function audioEditHtml(it){
+    var ed=it.ed, lk=!!ed.purge.all;
+    var fields=AF.map(function(f){
+      var un=!!(ed.unsup&&ed.unsup[f.k]), v=(lk||un)?"":(ed.vals[f.id]===undefined?"":ed.vals[f.id]);
+      var dirty=lk||(!un&&v!==(ed.orig[f.id]===undefined?"":ed.orig[f.id]));
+      var ph=un?"Non disponible pour ce format":(lk?"Supprimé dans ce fichier":(f.ph||""));
+      var at=' data-ef="'+f.id+'" placeholder="'+esc(ph)+'" autocomplete="off"'+((lk||un)?" readonly":"")+' class="ed-ctl'+(dirty?" dirty":"")+'"';
+      return '<label class="ef'+(f.multi?" wide":"")+'"><span>'+esc(f.label)+'</span>'+(f.multi?'<textarea rows="3"'+at+'>'+esc(v)+'</textarea>':'<input type="text"'+at+' value="'+esc(v)+'">')+'</label>';
+    }).join("");
+    return '<div class="eform">'+fields+'</div>'+audCoverHtml("a",lk?{mode:"remove"}:ed.vals.__cover,ed.cover0,false,lk);
+  }
+  function batchAudInput(f){
+    var lk=!!batch.purge.aud, del=lk||!!batch.del[f.id], v=del?"":batch.vals[f.id], mod=del||batch.vals[f.id]!==SENT;
+    return '<div class="ef"><span>'+esc(f.label)+'</span><span class="efw"><input type="text" data-bf="'+f.id+'" aria-label="'+esc(f.label)+'" value="'+esc(v)+'" placeholder="'+esc(del?"Supprimé dans tous les fichiers":(f.ph||""))+'" autocomplete="off"'+(lk?" readonly":"")+' class="ed-ctl'+(mod?" dirty":"")+'">'+
+      '<button type="button" class="eraser ed-ctl" data-er="'+f.id+'" aria-pressed="'+del+'"'+(lk?" disabled":"")+' title="'+(lk?"Suppression demandée par le bouton Tout supprimer":(del?"Annuler la suppression de ce champ":"Supprimer ce champ dans tous les fichiers"))+'" aria-label="Supprimer le champ « '+esc(f.label)+' » dans tous les fichiers">'+ERASER+'</button></span></div>';
+  }
+  function batchDirty(){
+    var aud=batch.kind==="aud", isA=function(k){return k.indexOf("a_")===0};
+    var n=Object.keys(batch.vals).filter(function(k){return isA(k)===aud&&batch.vals[k]!==SENT&&!batch.del[k]}).length+Object.keys(batch.del).filter(function(k){return isA(k)===aud}).length;
+    if(aud) return n+(batch.purge.aud?1:0)+(batch.cover&&batch.cover.mode!=="keep"?1:0);
+    return n+purgeCount(batch.purge)-(batch.purge.aud?1:0);
+  }
+  function batchPurge(){var p=copyObj(batch.purge); if(batch.kind==="aud") return {all:!!p.aud}; delete p.aud; return p}
+  function batchPrep(m){if(batch.kind==="aud"&&batch.cover&&batch.cover.mode!=="keep"){m.vals.__cover=batch.cover;m.base.__cover=null}}
+  function batchLinesAud(){
+    if(batch.purge.aud) return ["Suppression de toutes les balises et de la pochette"];
+    var ch=[], m=batchMaps(batch.vals,batch.del);
+    AF.forEach(function(f){if(batch.del[f.id]) ch.push(f.label+" → supprimé");else if(m.vals[f.id]!=="") ch.push(f.label+" → "+m.vals[f.id])});
+    if(batch.cover.mode==="set") ch.push("Pochette → nouvelle image"); else if(batch.cover.mode==="remove") ch.push("Pochette → retirée");
+    return ch;
+  }
+  function kindBar(){
+    var a=items.filter(isJpegItem).length, b=items.filter(isAudEdit).length; if(!a||!b) return;
+    $("panel").insertAdjacentHTML("afterbegin",'<div class="bkind" role="group" aria-label="Type de fichiers à modifier"><span>Fichiers à modifier :</span>'+
+      '<button type="button" class="bx ed-ctl" data-bk="img" aria-pressed="'+(batch.kind!=="aud")+'">🖼 Photos ('+a+')</button>'+
+      '<button type="button" class="bx ed-ctl" data-bk="aud" aria-pressed="'+(batch.kind==="aud")+'">🎵 Audio ('+b+')</button></div>');
+  }
+  function drawBatchAudio(){
+    var p=$("panel"), files=batchFiles(), n=files.length, ign=items.length-n, lk=!!batch.purge.aud;
+    p.hidden=false;
+    p.innerHTML='<div class="phead"><div class="ptitle"><h2>📚 Modification en lot audio ('+n+' / '+items.length+') ⚠️</h2><p class="sub">'+n+' fichier'+(n>1?"s":"")+' audio modifiable'+(n>1?"s":"")+' concerné'+(n>1?"s":"")+(ign?" ("+ign+" ignoré"+(ign>1?"s":"")+" : autre type ou format non pris en charge)":"")+'. Les champs « '+SENT+' » conservent les valeurs existantes ; saisissez une valeur pour l’appliquer à tous les fichiers.</p></div>'+
+      '<div class="pact">'+exitBtn()+saveHtml("bSave",batchDirty()>0,"",SAVE_TIP_B)+'<button type="button" class="bx ed-ctl" id="bCancel" title="Annule toutes les modifications non enregistrées et remet les informations d’origine"'+(batchDirty()?"":" disabled")+'>↩ Annuler tout</button>'+allBtn("bAll")+'</div></div>'+
+      '<div role="tabpanel"><div class="eform">'+AF.map(batchAudInput).join("")+'</div>'+audCoverHtml("b",lk?{mode:"remove"}:batch.cover,null,true,lk)+'</div>';
+    kindBar();
+  }
+  function batchSaveAudio(){
+    var files=batchFiles(); if(!files.length||!batchDirty()) return;
+    var ign=items.length-files.length;
+    $("batchBody").innerHTML='<p><strong>Modifications appliquées à chaque copie :</strong></p><ul>'+batchLinesAud().map(function(l){return "<li>"+esc(l)+"</li>"}).join("")+'</ul>'+
+      '<p><strong>Fichiers ciblés ('+files.length+') :</strong></p><ul class="flist">'+files.map(function(f){return "<li>"+esc(f.name)+"</li>"}).join("")+'</ul>'+
+      (ign?'<p>'+ign+' fichier'+(ign>1?"s":"")+' ignoré'+(ign>1?"s":"")+' (autre type ou format non pris en charge).</p>':"")+
+      '<p>Une copie « nom_modif.extension » est créée pour chaque fichier ; les originaux ne sont pas modifiés. Le navigateur vous demande ensuite le dossier des copies.</p>';
+    openDlg($("batchDlg"));
+  }
+  var ALLTXT=null;
+  function allIsAudio(ctx){if(ctx==="batch") return batch.kind==="aud"; var it=selItem(); return !!(it&&it.ed&&it.ed.kind==="audio")}
+  /* audioInfoOf : voir le bloc vidéo */
+  /* ===== Vidéo : lecture des métadonnées (MP4, MOV, M4V, 3GP, MKV, WebM, AVI, WMV) ===== */
+  var VID_EXT=/\.(mp4|m4v|mov|3gp|3g2|mkv|webm|avi|wmv|asf)$/i, VID_EDIT=/\.(mp4|m4v|mov|3gp|3g2)$/i;
+  function isVideoItem(it){return VID_EXT.test(it.name)||/^video\//.test(it.type)}
+  function isVidEdit(it){return VID_EDIT.test(it.name)}
+  function isMediaItem(it){return isAudioItem(it)||isVideoItem(it)}
+  var QTEPOCH=2082844800;
+  function qtDate(s){return s?new Date((s-QTEPOCH)*1000):null}
+  function fix16(b,i){var v=be32(b,i);if(v>2147483647) v-=4294967296;return v/65536}
+  function iso6709(s){
+    var m=String(s).trim().match(/^([+-]\d+(?:\.\d+)?)([+-]\d+(?:\.\d+)?)([+-]\d+(?:\.\d+)?)?\/?$/);
+    if(!m) return null;
+    var la=parseFloat(m[1]), lo=parseFloat(m[2]);
+    if(!isFinite(la)||!isFinite(lo)||Math.abs(la)>90||Math.abs(lo)>180) return null;
+    return {lat:la,lng:lo,alt:m[3]!==undefined?parseFloat(m[3]):null,raw:String(s).trim()};
+  }
+  function txtAtom(d){var n=be16(d,0);return (n>0&&4+n<=d.length)?decTxt(d.substr(4,n)):decTxt(d.slice(4)).replace(/\x00+$/,"")}
+  function gppText(d){
+    var t=d.slice(6);
+    if(t.slice(0,2)==="\xFE\xFF"||t.slice(0,2)==="\xFF\xFE") return decTxt(t.slice(2),t.charAt(0)==="\xFE"?"utf-16be":"utf-16le").replace(/\x00+$/,"");
+    return decTxt(t.replace(/\x00+$/,""));
+  }
+  function chTime(t){
+    var h=Math.floor(t/3600), m=Math.floor(t/60)%60, s=t-h*3600-m*60;
+    return (h?h+":"+String(m).padStart(2,"0"):m)+":"+(s<10?"0":"")+s.toFixed(1).replace(".",",");
+  }
+  var VTAG={"\xA9nam":"title","com.apple.quicktime.title":"title","titl":"title","\xA9cmt":"comment","com.apple.quicktime.comment":"comment","desc":"comment","\xA9des":"comment","dscp":"comment","com.apple.quicktime.description":"comment","\xA9ART":"artist","\xA9aut":"artist","perf":"artist","auth":"artist","com.apple.quicktime.author":"artist","com.apple.quicktime.artist":"artist","cprt":"copyright","\xA9cpy":"copyright","com.apple.quicktime.copyright":"copyright","\xA9too":"software","\xA9swr":"software","com.apple.quicktime.software":"software","\xA9mak":"make","com.apple.quicktime.make":"make","\xA9mod":"model","com.apple.quicktime.model":"model","\xA9day":"date","com.apple.quicktime.creationdate":"creationdate","creation_time":"creationutc","\xA9gen":"genre","\xA9alb":"album","com.apple.quicktime.location.ISO6709":"location","\xA9xyz":"location"};
+  var VTAGFR={title:"Titre",comment:"Description / commentaire",artist:"Auteur / artiste",copyright:"Copyright",software:"Logiciel",make:"Marque de l’appareil",model:"Modèle de l’appareil",date:"Date (balise)",creationdate:"Date de création (QuickTime)",genre:"Genre",album:"Album"};
+  var VCODEC={avc1:"H.264 (AVC)",avc3:"H.264 (AVC)",hvc1:"H.265 (HEVC)",hev1:"H.265 (HEVC)",av01:"AV1",vp09:"VP9",mp4v:"MPEG-4 Visuel",jpeg:"Motion JPEG",mjpa:"Motion JPEG",s263:"H.263",h263:"H.263",mp4a:"AAC","ac-3":"Dolby Digital (AC-3)","ec-3":"Dolby Digital Plus",alac:"ALAC",samr:"AMR-NB",sawb:"AMR-WB",Opus:"Opus",sowt:"PCM",twos:"PCM",lpcm:"PCM",ulaw:"µ-law",tx3g:"Texte 3GPP",text:"Texte QuickTime",c608:"Sous-titres CEA-608",mp4s:"MPEG-4 Systems",tmcd:"Code temporel"};
+  var AVCP={66:"Baseline",77:"Main",88:"Extended",100:"High",110:"High 10",122:"High 4:2:2",244:"High 4:4:4"};
+  function mpTrack(ms,trak){
+    var t={kind:"",codec:"",id:0,w:0,h:0,rot:0,dur:0,ts:0,frames:0,lang:"",chap:[],prof:"",avg:0,ch:0,sr:0,bits:0,stbl:null}, kids=mpBoxes(ms,trak.ds,trak.e);
+    kids.forEach(function(k){
+      if(k.type==="tkhd"){
+        var v=ms.charCodeAt(k.ds), o=v===1?{id:20,mat:52,w:88,h:92}:{id:12,mat:40,w:76,h:80};
+        t.id=be32(ms,k.ds+o.id); t.w=Math.round(be32(ms,k.ds+o.w)/65536); t.h=Math.round(be32(ms,k.ds+o.h)/65536);
+        t.rot=((Math.round(Math.atan2(fix16(ms,k.ds+o.mat+4),fix16(ms,k.ds+o.mat))*180/Math.PI)%360)+360)%360;
+      }else if(k.type==="tref"){
+        mpBoxes(ms,k.ds,k.e).forEach(function(r){if(r.type==="chap"){for(var p=r.ds;p+4<=r.e;p+=4) t.chap.push(be32(ms,p))}});
+      }else if(k.type==="mdia"){
+        mpBoxes(ms,k.ds,k.e).forEach(function(m){
+          if(m.type==="mdhd"){var v2=ms.charCodeAt(m.ds);t.ts=be32(ms,m.ds+(v2===1?20:12));t.dur=v2===1?be64(ms,m.ds+24):be32(ms,m.ds+16);var lg=be16(ms,m.ds+(v2===1?32:20));t.lang=String.fromCharCode(((lg>>10)&31)+96,((lg>>5)&31)+96,(lg&31)+96)}
+          else if(m.type==="hdlr") t.kind=ms.substr(m.ds+8,4);
+          else if(m.type==="minf") mpBoxes(ms,m.ds,m.e).forEach(function(n){
+            if(n.type!=="stbl") return;
+            t.stbl={};
+            mpBoxes(ms,n.ds,n.e).forEach(function(x){
+              t.stbl[x.type]=x;
+              if(x.type==="stsd"){
+                var es=x.ds+8, esz=be32(ms,es), et=ms.substr(es+4,4); t.codec=et;
+                if(t.kind==="soun"){
+                  t.ch=be16(ms,es+24);t.bits=be16(ms,es+26);t.sr=be32(ms,es+32)>>>16;
+                  mpBoxes(ms,es+36,es+esz).forEach(function(c){if(c.type==="esds"){var e=parseEsds(ms,c.ds,c.e);if(e.aot) t.prof=({1:"Main",2:"LC",3:"SSR",4:"LTP",5:"HE-AAC",29:"HE-AAC v2",23:"LD",39:"ELD"})[e.aot]||"";if(e.avg) t.avg=e.avg}})
+                }else if(t.kind==="vide"){
+                  t.vw=be16(ms,es+32);t.vh=be16(ms,es+34);
+                  mpBoxes(ms,es+86,es+esz).forEach(function(c){
+                    if(c.type==="avcC") t.prof=(AVCP[ms.charCodeAt(c.ds+1)]||("profil "+ms.charCodeAt(c.ds+1)))+"@L"+(ms.charCodeAt(c.ds+3)/10).toFixed(1);
+                    else if(c.type==="hvcC") t.prof=({1:"Main",2:"Main 10",3:"Main Still"})[ms.charCodeAt(c.ds+1)&31]+"@L"+(ms.charCodeAt(c.ds+12)/30).toFixed(1);
+                    else if(c.type==="btrt"&&be32(ms,c.ds+8)) t.avg=be32(ms,c.ds+8);
+                  });
+                }
+              }else if(x.type==="stsz") t.frames=be32(ms,x.ds+8);
+            });
+          });
+        });
+      }
+    });
+    return t;
+  }
+  async function mpChapterTrack(R,ms,t){
+    var sb=t.stbl; if(!sb||!sb.stsz||!sb.stsc||!(sb.stco||sb.co64)||!sb.stts) return [];
+    var n=Math.min(be32(ms,sb.stsz.ds+8),500), fixed=be32(ms,sb.stsz.ds+4), sizes=[], i;
+    for(i=0;i<n;i++) sizes.push(fixed||be32(ms,sb.stsz.ds+12+4*i));
+    var co=sb.stco||sb.co64, w=sb.stco?4:8, nc=be32(ms,co.ds+4), offs=[];
+    for(i=0;i<nc&&offs.length<500;i++) offs.push(w===4?be32(ms,co.ds+8+4*i):be64(ms,co.ds+8+8*i));
+    var ns=be32(ms,sb.stsc.ds+4), sc=[]; for(i=0;i<ns;i++) sc.push([be32(ms,sb.stsc.ds+8+12*i),be32(ms,sb.stsc.ds+12+12*i)]);
+    var samples=[], si=0, ci, j, o;
+    for(ci=0;ci<offs.length&&si<n;ci++){
+      var spc=1; sc.forEach(function(e){if(e[0]<=ci+1) spc=e[1]});
+      o=offs[ci]; for(j=0;j<spc&&si<n;j++,si++){samples.push({off:o,size:sizes[si]});o+=sizes[si]}
+    }
+    var nt=be32(ms,sb.stts.ds+4), times=[], cur=0;
+    for(i=0;i<nt;i++){var cnt=be32(ms,sb.stts.ds+8+8*i), dl=be32(ms,sb.stts.ds+12+8*i);for(j=0;j<cnt&&times.length<n;j++){times.push(cur);cur+=dl}}
+    var out=[];
+    for(i=0;i<samples.length;i++){
+      var d=await R.read(samples[i].off,Math.min(samples[i].size,600)), l=be16(d,0), tx=d.substr(2,l);
+      tx=tx.slice(0,2)==="\xFE\xFF"?decTxt(tx.slice(2),"utf-16be"):(tx.slice(0,2)==="\xFF\xFE"?decTxt(tx.slice(2),"utf-16le"):decTxt(tx));
+      if(tx) out.push({t:(times[i]||0)/(t.ts||1),title:tx});
+    }
+    return out;
+  }
+  function mpMeta(ms,mb,V){
+    var kids=mpBoxes(ms,mb.ds+4,mb.e), hd=kids.filter(function(k){return k.type==="hdlr"})[0], htype=hd?ms.substr(hd.ds+8,4):"", names=[];
+    var ks=kids.filter(function(k){return k.type==="keys"})[0];
+    if(ks){var cnt=be32(ms,ks.ds+4), p=ks.ds+8; for(var i=0;i<cnt&&p+8<=ks.e;i++){var sz=be32(ms,p);names.push(ms.substr(p+8,sz-8));p+=sz}}
+    kids.filter(function(k){return k.type==="ilst"}).forEach(function(il){
+      mpBoxes(ms,il.ds,il.e).forEach(function(it){
+        var d=mpBoxes(ms,it.ds,it.e).filter(function(x){return x.type==="data"})[0]; if(!d) return;
+        var dt=be32(ms,d.ds)&0xFFFFFF, pl=ms.slice(d.ds+8,d.e), key=htype==="mdta"?names[be32(ms,it.hs+4)-1]:it.type, val;
+        if(!key||dt===13||dt===14) return;
+        if(dt===1||dt===0&&/^[\x20-\xFF\n]*$/.test(pl)&&key!=="trkn"&&key!=="disk") val=utf8dec(pl);
+        else if(dt===21&&pl.length<=4){var n=0;for(var q=0;q<pl.length;q++) n=n*256+pl.charCodeAt(q);val=String(n)}
+        else return;
+        V.raw.push([key.replace(/\xA9/g,"©"),val]);
+        if(VTAG[key]&&V.tags[VTAG[key]]===undefined) V.tags[VTAG[key]]=val;
+      });
+    });
+  }
+  async function readMp4Video(file){
+    var R=rdr(file), off=0, brand="", moov=null, frag=false;
+    while(off+8<=R.size){
+      var h=await R.read(off,16), sz=be32(h,0), hl=8, ty=h.substr(4,4);
+      if(sz===1){sz=be64(h,8);hl=16}else if(sz===0) sz=R.size-off;
+      if(sz<8) break;
+      if(ty==="ftyp") brand=(await R.read(off+8,4)).replace(/\s+$/,"");
+      else if(ty==="moov"&&sz-hl<=100663296) moov=await R.read(off+hl,sz-hl);
+      else if(ty==="moof") frag=true;
+      off+=sz;
+    }
+    if(!moov) return null;
+    var ms="\x00\x00\x00\x00moov"+moov, K=mpBoxes(ms,8,ms.length);
+    var V={vfmt:"mp4",brand:brand,fragmented:frag,tech:[],meta:[],raw:[],tags:{},chapters:[],gps:null,date:null,created:null,dur:0,hasVideo:false,extra:"",tracks:[],has:{}};
+    var mv=K.filter(function(k){return k.type==="mvhd"})[0];
+    if(mv){var v=ms.charCodeAt(mv.ds), ts=be32(ms,mv.ds+(v===1?20:12)), du=v===1?be64(ms,mv.ds+24):be32(ms,mv.ds+16); V.dur=ts?du/ts:0; V.created=qtDate(v===1?be64(ms,mv.ds+4):be32(ms,mv.ds+4))}
+    K.filter(function(k){return k.type==="trak"}).forEach(function(k){V.tracks.push(mpTrack(ms,k))});
+    var pending=[];
+    K.forEach(function(k){
+      if(k.type==="meta") mpMeta(ms,k,V);
+      else if(k.type==="udta") mpBoxes(ms,k.ds,k.e).forEach(function(u){
+        var d=ms.slice(u.ds,u.e), t=u.type;
+        if(t==="meta") mpMeta(ms,u,V);
+        else if(t==="\xA9xyz"){var txt=txtAtom(d);V.raw.push(["©xyz",txt]);var g=iso6709(txt);if(g&&!V.gps){V.gps=g;V.gps.src="©xyz"}V.has.xyz=true}
+        else if(t==="loci"){
+          var p=6, z=d.indexOf("\x00",p); if(z<0) return; p=z+2;
+          var lo=fix16(d,p), la=fix16(d,p+4), al=fix16(d,p+8);
+          if(isFinite(la)&&isFinite(lo)&&(la||lo)&&Math.abs(la)<=90&&Math.abs(lo)<=180){V.raw.push(["loci",la.toFixed(6)+", "+lo.toFixed(6)+(al?", "+al+" m":"")]);if(!V.gps) V.gps={lat:la,lng:lo,alt:al||null,raw:la.toFixed(4)+", "+lo.toFixed(4),src:"loci"}}
+          V.has.loci=true;
+        }
+        else if(t==="chpl"){
+          var o2=d.charCodeAt(0)===1?9:5, cnt=d.charCodeAt(o2-1), q;
+          for(q=0;q<cnt&&o2+9<=d.length;q++){var tm=be64(d,o2)/1e7, ln=d.charCodeAt(o2+8);V.chapters.push({t:tm,title:decTxt(d.substr(o2+9,ln))});o2+=9+ln}
+          V.has.chpl=true;
+        }
+        else if(t==="titl"||t==="dscp"||t==="perf"||t==="auth"||t==="cprt"||t==="gnre"||t==="albm"){var tx=gppText(d);V.raw.push([t,tx]);if(VTAG[t]&&V.tags[VTAG[t]]===undefined) V.tags[VTAG[t]]=tx}
+        else if(t.charCodeAt(0)===0xA9){var tx2=txtAtom(d);V.raw.push([t.replace(/\xA9/g,"©"),tx2]);if(VTAG[t]&&V.tags[VTAG[t]]===undefined) V.tags[VTAG[t]]=tx2}
+      });
+    });
+    if(V.tags.location&&!V.gps){var g2=iso6709(V.tags.location);if(g2){V.gps=g2;V.gps.src="ISO 6709"}}
+    // l'iPhone : position QuickTime prioritaire
+    if(V.tags.location){var g3=iso6709(V.tags.location);if(g3){V.gps=g3;V.gps.src=V.has.xyz&&V.gps.raw===V.tags.location?"©xyz":"QuickTime (ISO 6709)"}}
+    if(!V.chapters.length){
+      var cands=[];
+      V.tracks.forEach(function(t){t.chap.forEach(function(id){V.tracks.forEach(function(c){if(c.id===id&&cands.indexOf(c)<0) cands.push(c)})})});
+      for(var ci=0;ci<cands.length&&!V.chapters.length;ci++) V.chapters=await mpChapterTrack(R,ms,cands[ci]);
+    }
+    var vt=V.tracks.filter(function(t){return t.kind==="vide"&&t.vw})[0];
+    V.hasVideo=!!vt;
+    // date : création QuickTime (avec fuseau) sinon conteneur
+    var cd=V.tags.creationdate||V.tags.creationutc, cdd=null;
+    if(cd){var m=String(cd).match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2}):(\d{2})(?:\.\d+)?\s*(Z|[+-]\d{2}:?\d{2})?$/);if(m){var tz=m[7]||"Z";cdd=new Date(m[1]+"-"+m[2]+"-"+m[3]+"T"+m[4]+":"+m[5]+":"+m[6]+(tz==="Z"?"Z":tz.length===5?tz.slice(0,3)+":"+tz.slice(3):tz));if(isNaN(cdd)) cdd=null}}
+    V.date=cdd||(V.created&&V.created.getFullYear()>1970?V.created:null);
+    // lignes d'affichage
+    var T=V.tech, kb=function(b){return b>=1e6?(b/1e6).toLocaleString("fr-FR",{maximumFractionDigits:1})+" Mb/s":Math.round(b/1000)+" kb/s"};
+    T.push(["Format","MPEG-4 / QuickTime"+(brand?" ("+brand+")":"")+(frag?" — fragmenté":"")]);
+    if(V.dur) T.push(["Durée",durLabel(V.dur)]);
+    if(V.created&&V.created.getFullYear()>1970) T.push(["Date de création (conteneur)",V.created.toLocaleString("fr-FR",{dateStyle:"medium",timeStyle:"medium"})]);
+    if(V.dur) T.push(["Débit global",kb(R.size*8/V.dur)]);
+    V.tracks.forEach(function(t,i){
+      var d=t.ts?t.dur/t.ts:0, nm=VCODEC[t.codec]||t.codec;
+      if(t.kind==="vide"&&t.vw){
+        var fps=d?t.frames/d:0;
+        T.push(["Vidéo (piste "+t.id+")",nm+(t.prof?" "+t.prof:"")+" — "+t.vw+" × "+t.vh+" px"+(fps?" — "+fps.toLocaleString("fr-FR",{maximumFractionDigits:2})+" images/s":"")+(t.avg?" — "+kb(t.avg):"")+(t.rot?" — rotation "+t.rot+"°":"")]);
+      }else if(t.kind==="soun") T.push(["Audio (piste "+t.id+")",nm+(t.prof?" "+t.prof:"")+" — "+khz(t.sr)+" — "+chLabel(t.ch).toLowerCase()+(t.avg?" — "+kb(t.avg):"")+(t.lang&&t.lang!=="und"&&t.lang!=="```"?" — "+t.lang:"")]);
+      else if(t.kind&&t.kind!=="vide") T.push([(t.kind==="text"||t.kind==="sbtl"||t.kind==="subt"?"Texte":(t.kind==="tmcd"?"Code temporel":"Piste"))+" (piste "+t.id+")",nm]);
+    });
+    Object.keys(VTAGFR).forEach(function(k){if(V.tags[k]!==undefined&&V.tags[k]!=="") V.meta.push([VTAGFR[k],V.tags[k]])});
+    var x=[]; if(V.dur) x.push(fmtDur(V.dur));
+    if(vt){var sw=vt.rot===90||vt.rot===270; x.push((sw?vt.vh:vt.vw)+"×"+(sw?vt.vw:vt.vh))}
+    V.extra=x.join(" · "); V.rotation=vt?vt.rot:0;
+    return V;
+  }
+  /* --- Matroska / WebM --- */
+  function ebId(s,i){var b=s.charCodeAt(i), len=(b&0x80)?1:(b&0x40)?2:(b&0x20)?3:(b&0x10)?4:0; if(!len) return null; var v=0; for(var k=0;k<len;k++) v=v*256+s.charCodeAt(i+k); return {id:v,len:len}}
+  function ebSize(s,i){
+    var b=s.charCodeAt(i), len=1, mask=0x80; while(len<=8&&!(b&mask)){len++;mask>>=1} if(len>8) return null;
+    var v=b&(mask-1), all=(v===mask-1); for(var k=1;k<len;k++){var c=s.charCodeAt(i+k);v=v*256+c;if(c!==255) all=false}
+    return {size:all?-1:v,len:len};
+  }
+  function ebElems(s,start,end){
+    var out=[], p=start;
+    while(p+2<=end){
+      var a=ebId(s,p); if(!a) break; var z=ebSize(s,p+a.len); if(!z) break;
+      var ds=p+a.len+z.len, e=z.size<0?end:Math.min(end,ds+z.size);
+      out.push({id:a.id,ds:ds,e:e}); p=e;
+    }
+    return out;
+  }
+  function ebUint(s){var v=0;for(var i=0;i<s.length;i++) v=v*256+s.charCodeAt(i);return v}
+  function ebFloat(s){var u=binToU8(s),dv=new DataView(u.buffer);return s.length===4?dv.getFloat32(0):s.length===8?dv.getFloat64(0):0}
+  var MKVCODEC={"V_MPEG4/ISO/AVC":"H.264 (AVC)","V_MPEGH/ISO/HEVC":"H.265 (HEVC)","V_VP8":"VP8","V_VP9":"VP9","V_AV1":"AV1","V_MPEG4/ISO/SP":"MPEG-4 Visuel","V_MPEG4/ISO/ASP":"MPEG-4 Visuel (ASP)","V_MPEG2":"MPEG-2","V_MS/VFW/FOURCC":"VFW (Microsoft)","A_AAC":"AAC","A_AC3":"Dolby Digital (AC-3)","A_EAC3":"Dolby Digital Plus","A_DTS":"DTS","A_VORBIS":"Vorbis","A_OPUS":"Opus","A_FLAC":"FLAC","A_MPEG/L3":"MP3","A_MPEG/L2":"MP2","A_PCM/INT/LIT":"PCM","S_TEXT/UTF8":"SubRip (SRT)","S_TEXT/ASS":"ASS / SSA","S_TEXT/WEBVTT":"WebVTT","S_VOBSUB":"VobSub","S_HDMV/PGS":"PGS"};
+  async function readMkv(file){
+    var R=rdr(file), head=await R.read(0,Math.min(R.size,4096)), V={vfmt:"mkv",tech:[],meta:[],raw:[],tags:{},chapters:[],gps:null,date:null,dur:0,hasVideo:false,extra:"",tracks:[]}, doc="matroska";
+    var he=ebElems(head,0,head.length)[0]; if(!he||he.id!==0x1A45DFA3) return null;
+    ebElems(head,he.ds,he.e).forEach(function(e){if(e.id===0x4282) doc=head.slice(e.ds,e.e)});
+    var off=he.e, segStart=0, segEnd=R.size, n=0, info=null, scale=1000000, attach=[];
+    // Segment
+    var sh=await R.read(off,16), sid=ebId(sh,0), ssz=sid&&ebSize(sh,sid.len);
+    if(!sid||sid.id!==0x18538067) return null;
+    off+=sid.len+ssz.len; segEnd=ssz.size<0?R.size:Math.min(R.size,off+ssz.size);
+    while(off+4<segEnd&&n++<20000){
+      var h=await R.read(off,16), a=ebId(h,0); if(!a) break; var z=ebSize(h,a.len); if(!z) break;
+      var ds=off+a.len+z.len, len=z.size<0?segEnd-ds:z.size;
+      if(a.id===0x1549A966||a.id===0x1654AE6B||a.id===0x1254C367||a.id===0x1043A770||a.id===0x1941A469){
+        if(len>16777216){off=ds+len;continue}
+        var b=await R.read(ds,len);
+        if(a.id===0x1549A966){
+          ebElems(b,0,b.length).forEach(function(e){var v=b.slice(e.ds,e.e);
+            if(e.id===0x2AD7B1) scale=ebUint(v); else if(e.id===0x4489) V.dur=ebFloat(v); else if(e.id===0x4D80) V.tags.muxing=decTxt(v); else if(e.id===0x5741) V.tags.software=decTxt(v);
+            else if(e.id===0x7BA9) V.tags.title=decTxt(v); else if(e.id===0x4461&&v.length){var ns=0,sg=v.charCodeAt(0)>127;for(var q=0;q<v.length;q++) ns=ns*256+v.charCodeAt(q);if(sg&&v.length===8) ns-=18446744073709551616;V.date=new Date(Date.UTC(2001,0,1)+ns/1e6)}
+          });
+          V.dur=V.dur*scale/1e9;
+        }else if(a.id===0x1654AE6B){
+          ebElems(b,0,b.length).filter(function(e){return e.id===0xAE}).forEach(function(te){
+            var t={type:0,codec:"",name:"",lang:"",w:0,h:0,fps:0,sr:0,ch:0,bits:0};
+            ebElems(b,te.ds,te.e).forEach(function(e){var v=b.slice(e.ds,e.e);
+              if(e.id===0x83) t.type=ebUint(v); else if(e.id===0x86) t.codec=decTxt(v); else if(e.id===0x536E) t.name=decTxt(v); else if(e.id===0x22B59C) t.lang=decTxt(v);
+              else if(e.id===0x23E383&&ebUint(v)) t.fps=1e9/ebUint(v);
+              else if(e.id===0xE0) ebElems(b,e.ds,e.e).forEach(function(x){var y=b.slice(x.ds,x.e);if(x.id===0xB0) t.w=ebUint(y); else if(x.id===0xBA) t.h=ebUint(y)});
+              else if(e.id===0xE1) ebElems(b,e.ds,e.e).forEach(function(x){var y=b.slice(x.ds,x.e);if(x.id===0xB5) t.sr=ebFloat(y); else if(x.id===0x9F) t.ch=ebUint(y); else if(x.id===0x6264) t.bits=ebUint(y)});
+            });
+            V.tracks.push(t);
+          });
+        }else if(a.id===0x1254C367){
+          var simple=function(s,st,en,pfx){ebElems(s,st,en).forEach(function(e){
+            if(e.id===0x7373||e.id===0x67C8){
+              if(e.id===0x67C8){
+                var nm="", val="", sub=[];
+                ebElems(s,e.ds,e.e).forEach(function(x){if(x.id===0x45A3) nm=decTxt(s.slice(x.ds,x.e)); else if(x.id===0x4487) val=decTxt(s.slice(x.ds,x.e)); else if(x.id===0x67C8) sub.push(x)});
+                if(nm&&val){V.raw.push([(pfx?pfx+" › ":"")+nm,val]); var k=nm.toLowerCase(); if(V.tags[k]===undefined) V.tags[k]=val}
+                sub.forEach(function(x){simple(s,x.ds-0,x.e,nm)});
+                return;
+              }
+              simple(s,e.ds,e.e,pfx);
+            }
+          })};
+          simple(b,0,b.length,"");
+        }else if(a.id===0x1043A770){
+          ebElems(b,0,b.length).filter(function(e){return e.id===0x45B9}).forEach(function(ed){
+            ebElems(b,ed.ds,ed.e).filter(function(e){return e.id===0xB6}).forEach(function(at){
+              var tm=0, tt="";
+              ebElems(b,at.ds,at.e).forEach(function(e){if(e.id===0x91) tm=ebUint(b.slice(e.ds,e.e)); else if(e.id===0x80) ebElems(b,e.ds,e.e).forEach(function(x){if(x.id===0x85&&!tt) tt=decTxt(b.slice(x.ds,x.e))})});
+              V.chapters.push({t:tm/1e9,title:tt});
+            });
+          });
+        }else{
+          ebElems(b,0,b.length).filter(function(e){return e.id===0x61A7}).forEach(function(f){var nm="",mi="";ebElems(b,f.ds,f.e).forEach(function(e){if(e.id===0x466E) nm=decTxt(b.slice(e.ds,e.e)); else if(e.id===0x4660) mi=decTxt(b.slice(e.ds,e.e))});attach.push(nm+(mi?" ("+mi+")":""))});
+        }
+      }else if(a.id===0x1F43B675&&z.size<0) break;     // grappe de taille inconnue : on arrête
+      off=ds+len;
+    }
+    var vt=V.tracks.filter(function(t){return t.type===1})[0]; V.hasVideo=!!vt;
+    var T=V.tech, kbit=function(b){return b>=1e6?(b/1e6).toLocaleString("fr-FR",{maximumFractionDigits:1})+" Mb/s":Math.round(b/1000)+" kb/s"};
+    T.push(["Format",doc==="webm"?"WebM":"Matroska"]);
+    if(V.dur) T.push(["Durée",durLabel(V.dur)]);
+    if(V.dur) T.push(["Débit global",kbit(R.size*8/V.dur)]);
+    if(V.tags.muxing) T.push(["Bibliothèque d’écriture",V.tags.muxing]);
+    if(V.tags.software) T.push(["Application d’écriture",V.tags.software]);
+    V.tracks.forEach(function(t,i){
+      var nm=MKVCODEC[t.codec]||t.codec;
+      if(t.type===1) T.push(["Vidéo (piste "+(i+1)+")",nm+" — "+t.w+" × "+t.h+" px"+(t.fps?" — "+t.fps.toLocaleString("fr-FR",{maximumFractionDigits:2})+" images/s":"")+(t.lang&&t.lang!=="und"?" — "+t.lang:"")]);
+      else if(t.type===2) T.push(["Audio (piste "+(i+1)+")",nm+(t.sr?" — "+khz(t.sr):"")+(t.ch?" — "+chLabel(t.ch).toLowerCase():"")+(t.bits?" — "+t.bits+" bits":"")+(t.lang&&t.lang!=="und"?" — "+t.lang:"")+(t.name?" — « "+t.name+" »":"")]);
+      else if(t.type===17) T.push(["Sous-titres (piste "+(i+1)+")",nm+(t.lang&&t.lang!=="und"?" — "+t.lang:"")+(t.name?" — « "+t.name+" »":"")]);
+    });
+    if(attach.length) T.push(["Pièces jointes",attach.join(" ; ")]);
+    if(V.date) T.push(["Date (segment)",V.date.toLocaleString("fr-FR",{dateStyle:"medium",timeStyle:"medium"})]);
+    ["title","artist","comment","copyright","encoder","creation_time","date_recorded","location"].forEach(function(k){if(V.tags[k]) V.meta.push([({title:"Titre",artist:"Artiste",comment:"Commentaire",copyright:"Copyright",encoder:"Encodeur",creation_time:"Date de création (balise)",date_recorded:"Date d’enregistrement",location:"Lieu"})[k],V.tags[k]])});
+    if(V.tags.creation_time&&!V.date){var cd=new Date(V.tags.creation_time);if(!isNaN(cd)) V.date=cd}
+    if(V.tags.location){var g=iso6709(V.tags.location);if(g){V.gps=g;V.gps.src="balise « location »"}}
+    var x=[]; if(V.dur) x.push(fmtDur(V.dur)); if(vt&&vt.w) x.push(vt.w+"×"+vt.h);
+    V.extra=x.join(" · ");
+    return V;
+  }
+  /* --- AVI --- */
+  var AVICODEC={XVID:"MPEG-4 Visuel (Xvid)",DIVX:"MPEG-4 Visuel (DivX)",DX50:"MPEG-4 Visuel (DivX 5)",FMP4:"MPEG-4 Visuel",MP4V:"MPEG-4 Visuel",H264:"H.264 (AVC)",X264:"H.264 (AVC)",AVC1:"H.264 (AVC)",MJPG:"Motion JPEG",DIV3:"MPEG-4 v3 (DivX 3)",MP42:"MPEG-4 v2",MP43:"MPEG-4 v3",WMV1:"WMV 7",WMV2:"WMV 8",WMV3:"WMV 9",CVID:"Cinepak",IV50:"Indeo 5",DVSD:"DV",HFYU:"HuffYUV"};
+  var AVIATAG={1:"PCM",2:"ADPCM",3:"PCM flottant",6:"A-law",7:"µ-law",85:"MP3",80:"MP2",353:"WMA v2",255:"AAC",8192:"Dolby Digital (AC-3)",8193:"DTS",65534:"PCM étendu"};
+  async function readAvi(file){
+    var R=rdr(file), V={vfmt:"avi",tech:[],meta:[],raw:[],tags:{},chapters:[],gps:null,date:null,dur:0,hasVideo:false,extra:"",tracks:[]}, off=12, avih=null, streams=[], info=null, idit="";
+    while(off+8<=R.size){
+      var h=await R.read(off,8), id=h.slice(0,4), sz=le32(h,4), body=off+8;
+      if(id==="LIST"){
+        var tp=await R.read(body,4);
+        if(tp==="hdrl"||tp==="INFO"){
+          var d=await R.read(body+4,Math.min(sz-4,2097152)), p=0;
+          var walk=function(s,start,end){
+            var q=start;
+            while(q+8<=end){
+              var cid=s.substr(q,4), cs=le32(s,q+4), cb=q+8;
+              if(cid==="LIST"){var lt=s.substr(cb,4);if(lt==="strl"){var st={};streams.push(st);var w2=function(a,b2){var z=a;while(z+8<=b2){var i2=s.substr(z,4),s2=le32(s,z+4);st[i2]=s.substr(z+8,s2);z+=8+s2+(s2&1)}};w2(cb+4,cb+cs)}else walk(s,cb+4,cb+cs)}
+              else if(cid==="avih") avih=s.substr(cb,cs);
+              else if(tp==="INFO"){info=info||[];info.push([cid,decAuto(s.substr(cb,cs))])}
+              q=cb+cs+(cs&1);
+            }
+          };
+          if(tp==="hdrl") walk(d,0,d.length);
+          else{var q2=0;info=info||[];while(q2+8<=d.length){var c2=d.substr(q2,4),s3=le32(d,q2+4);info.push([c2,decAuto(d.substr(q2+8,s3))]);q2+=8+s3+(s3&1)}}
+        }
+      }else if(id==="IDIT") idit=decAuto(await R.read(body,Math.min(sz,64)));
+      off=body+sz+(sz&1);
+    }
+    if(!avih) return null;
+    var us=le32(avih,0), tf=le32(avih,16), w=le32(avih,32), hh=le32(avih,36);
+    V.dur=us&&tf?us*tf/1e6:0;
+    var T=V.tech; T.push(["Format","AVI"]); if(V.dur) T.push(["Durée",durLabel(V.dur)]);
+    streams.forEach(function(st,i){
+      var sh=st.strh||"", tp2=sh.substr(0,4), fh=sh.substr(4,4), sc=le32(sh,20), rt=le32(sh,24), f=st.strf||"";
+      if(tp2==="vids"){
+        V.hasVideo=true; var fc=(f.length>=20?f.substr(16,4):fh).replace(/\x00/g,""), fps=sc?rt/sc:0, ww=f.length>=8?le32(f,4):w, hh2=f.length>=12?le32(f,8):hh;
+        T.push(["Vidéo (flux "+(i+1)+")",(AVICODEC[fc.toUpperCase()]||fc||"inconnu")+" — "+ww+" × "+hh2+" px"+(fps?" — "+fps.toLocaleString("fr-FR",{maximumFractionDigits:2})+" images/s":"")]);
+        V.tracks.push({w:ww,h:hh2});
+      }else if(tp2==="auds"){
+        var tag=le16(f,0), ch=le16(f,2), sr=le32(f,4), br=le32(f,8)*8, bt=le16(f,14);
+        T.push(["Audio (flux "+(i+1)+")",(AVIATAG[tag]||("0x"+tag.toString(16)))+" — "+khz(sr)+" — "+chLabel(ch).toLowerCase()+(bt?" — "+bt+" bits":"")+(br?" — "+kbps(br):"")]);
+      }
+    });
+    var IM={INAM:"Titre",IART:"Artiste",ICMT:"Commentaire",ICRD:"Date de création",ISFT:"Logiciel",IGNR:"Genre",ICOP:"Copyright",IPRD:"Produit",ISBJ:"Sujet",IENG:"Ingénieur",IKEY:"Mots-clés",ISRC:"Source"};
+    (info||[]).forEach(function(e){V.raw.push([e[0],e[1]]);if(IM[e[0]]&&e[1]){V.meta.push([IM[e[0]],e[1]]);if(e[0]==="ICRD"&&!V.date){var d3=new Date(e[1]);if(!isNaN(d3)) V.date=d3}}});
+    if(idit){V.raw.push(["IDIT",idit]);V.meta.push(["Date (IDIT)",idit]);if(!V.date){var d4=new Date(idit.trim());if(!isNaN(d4)) V.date=d4}}
+    var x=[]; if(V.dur) x.push(fmtDur(V.dur)); if(w&&hh) x.push(w+"×"+hh); V.extra=x.join(" · ");
+    return V;
+  }
+  /* --- aiguillage vidéo / audio --- */
+  function wmvCodecName(f){return ({WMV1:"WMV 7",WMV2:"WMV 8",WMV3:"WMV 9",WVC1:"VC-1",WMVA:"WMV Advanced",MP4S:"MPEG-4 v3",MP43:"MPEG-4 v3",MSS1:"Capture d’écran 1",MSS2:"Capture d’écran 2"})[f]||f}
+  async function mediaRead(file){
+    var R=rdr(file), h=await R.read(0,16), qt=/^(ftyp|moov|mdat|wide|free|skip|pnot)$/.test(h.slice(4,8));
+    if(h.slice(0,4)==="\x1A\x45\xDF\xA3"){var K=await readMkv(file);return K?{kind:"video",V:K}:null}
+    if(h.slice(0,4)==="RIFF"&&h.slice(8,12)==="AVI "){var A2=await readAvi(file);return A2?{kind:"video",V:A2}:null}
+    if(qt){var V=await readMp4Video(file); if(V&&V.hasVideo) return {kind:"video",V:V}; var A=await readAudio(file); if(A) return {kind:"audio",A:A}; return V?{kind:"video",V:V}:null}
+    var A3=await readAudio(file);
+    if(A3&&A3.fmt==="wma"&&A3.info&&A3.info.video){
+      var iv=A3.info, V3={vfmt:"wmv",tech:A3.tech.map(function(r){return r[0]==="Format"?["Format","WMV (ASF)"]:(r[0]==="Codec"?["Codec audio",r[1]]:r)}),meta:A3.tags.slice(),raw:A3.raw,tags:{},chapters:[],gps:null,date:A3.created&&!isNaN(A3.created)?A3.created:null,dur:iv.dur||0,hasVideo:true,extra:[iv.dur?fmtDur(iv.dur):"",iv.video.w?iv.video.w+"×"+iv.video.h:""].filter(Boolean).join(" · "),tracks:[iv.video]};
+      return {kind:"video",V:V3};
+    }
+    return A3?{kind:"audio",A:A3}:null;
+  }
+  function mediaOf(it){
+    if(!it.mediaP) it.mediaP=mediaRead(it.file).catch(function(){return null});
+    return it.mediaP;
+  }
+  /* ===== Vidéo : écriture (MP4, MOV, M4V, 3GP) ===== */
+  var VFT={
+    title:{ilst:["\xA9nam"],direct:["\xA9nam"],gpp:["titl"],mdta:["com.apple.quicktime.title"]},
+    comment:{ilst:["\xA9cmt","desc","\xA9des"],direct:["\xA9cmt","\xA9des"],gpp:["dscp"],mdta:["com.apple.quicktime.comment","com.apple.quicktime.description"]},
+    artist:{ilst:["\xA9ART"],direct:["\xA9ART","\xA9aut"],gpp:["perf","auth"],mdta:["com.apple.quicktime.author","com.apple.quicktime.artist"]},
+    copyright:{ilst:["cprt"],direct:["\xA9cpy"],gpp:["cprt"],mdta:["com.apple.quicktime.copyright"]},
+    software:{ilst:["\xA9too"],direct:["\xA9swr","\xA9too"],gpp:[],mdta:["com.apple.quicktime.software"]},
+    make:{ilst:["\xA9mak"],direct:["\xA9mak"],gpp:[],mdta:["com.apple.quicktime.make"]},
+    model:{ilst:["\xA9mod"],direct:["\xA9mod"],gpp:[],mdta:["com.apple.quicktime.model"]},
+    date:{ilst:["\xA9day"],direct:["\xA9day"],gpp:[],mdta:["com.apple.quicktime.creationdate","creation_time"]}
+  };
+  var VEF=[{id:"v_title",label:"Titre"},{id:"desc",label:"Description / commentaire"},{id:"artist",label:"Auteur / artiste"},{id:"copy",label:"Copyright"},{id:"soft",label:"Logiciel"},{id:"make",label:"Marque de l’appareil"},{id:"model",label:"Modèle de l’appareil"},{id:"dto",label:"Date de création",ph:"2026-07-15 09:25:01"}];
+  var VMAP={v_title:"title",desc:"comment",artist:"artist",copy:"copyright",soft:"software",make:"make",model:"model",dto:"date"};
+  function p2(n){return String(n).padStart(2,"0")}
+  function localDateText(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())+" "+p2(d.getHours())+":"+p2(d.getMinutes())+":"+p2(d.getSeconds())}
+  function parseLocalDate(s){
+    var m=String(s).trim().match(/^(\d{4})[-:](\d{2})[-:](\d{2})[ T](\d{2}):(\d{2}):(\d{2})$/); if(!m) return null;
+    var d=new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+m[6]);
+    return isNaN(d)||d.getMonth()!==+m[2]-1?null:d;
+  }
+  function isoOffset(d){var o=-d.getTimezoneOffset(), a=Math.abs(o);return (o<0?"-":"+")+p2(Math.floor(a/60))+p2(a%60)}
+  function iso6709Text(lat,lng,alt){
+    var f=function(v,n){return (v<0?"-":"+")+Math.abs(v).toFixed(6).padStart(n+7,"0")};
+    return f(lat,2)+f(lng,3)+(alt!==null&&alt!==undefined&&isFinite(alt)?(alt<0?"-":"+")+Math.abs(alt).toFixed(3).padStart(7,"0"):"")+"/";
+  }
+  function qtAtom(type,text){var t=utf8enc(text);return mpBox(type,String.fromCharCode((t.length>>8)&255,t.length&255)+"\x15\xC7"+t)}
+  function gppAtom(type,text){return mpBox(type,"\x00\x00\x00\x00\x15\xC7"+utf8enc(text)+"\x00")}
+  function strPut(s,pos,x){return s.slice(0,pos)+x+s.slice(pos+x.length)}
+  function setTimes(ms,secs){
+    var sec=secs||0, b8=pbe32(Math.floor(sec/4294967296))+pbe32(sec%4294967296), put=function(s,ds){
+      return s.charCodeAt(ds)===1?strPut(strPut(s,ds+4,b8),ds+12,b8):strPut(strPut(s,ds+4,pbe32(sec)),ds+8,pbe32(sec));
+    };
+    var K=mpBoxes(ms,8,ms.length);
+    K.forEach(function(k){
+      if(k.type==="mvhd") ms=put(ms,k.ds);
+      else if(k.type==="trak") mpBoxes(ms,k.ds,k.e).forEach(function(t){
+        if(t.type==="tkhd") ms=put(ms,t.ds);
+        else if(t.type==="mdia") mpBoxes(ms,t.ds,t.e).forEach(function(m){if(m.type==="mdhd") ms=put(ms,m.ds)});
+      });
+    });
+    return ms;
+  }
+  function parseMetaBox(ms,mb){
+    var kids=mpBoxes(ms,mb.ds+4,mb.e), m={head:ms.substr(mb.ds,4),htype:"",hdlr:"",keys:"",names:[],items:[],others:[],pos:mb.hs};
+    kids.forEach(function(k){
+      var raw=ms.substring(k.hs,k.e);
+      if(k.type==="hdlr"){m.hdlr=raw;m.htype=ms.substr(k.ds+8,4)}
+      else if(k.type==="keys"){m.keys=raw;var cnt=be32(ms,k.ds+4),p=k.ds+8;for(var i=0;i<cnt&&p+8<=k.e;i++){var sz=be32(ms,p);m.names.push(ms.substr(p+8,sz-8));p+=sz}}
+      else if(k.type==="ilst") mpBoxes(ms,k.ds,k.e).forEach(function(it){m.items.push({type:it.type,raw:ms.substring(it.hs,it.e)})});
+      else m.others.push(raw);
+    });
+    m.items.forEach(function(it){it.key=m.htype==="mdta"?m.names[be32(it.raw,4)-1]:it.type});
+    return m;
+  }
+  function metaBuild(m){
+    if(!m.items.length) return "";
+    return mpBox("meta",m.head+m.hdlr+m.keys+m.others.join("")+mpBox("ilst",m.items.map(function(i){return i.raw}).join("")));
+  }
+  async function writeVideo(file,ch,purge){
+    purge=purge||{}; var all=!!purge.all, R=rdr(file), off=0, top=[];
+    while(off+8<=R.size){
+      var h=await R.read(off,16), sz=be32(h,0), hl=8;
+      if(sz===1){sz=be64(h,8);hl=16}else if(sz===0) sz=R.size-off;
+      if(sz<8) break;
+      top.push({type:h.substr(4,4),off:off,size:sz,hl:hl}); off+=sz;
+    }
+    var mi=-1; top.forEach(function(t,i){if(t.type==="moov") mi=i});
+    if(mi<0) throw new Error("Bloc « moov » introuvable : fichier non pris en charge.");
+    if(top.some(function(t){return t.type==="moof"})) throw new Error("Les fichiers MP4 fragmentés ne sont pas pris en charge.");
+    var mv=top[mi], body=await R.read(mv.off+mv.hl,mv.size-mv.hl), ms="\x00\x00\x00\x00moov"+body;
+    var kids=mpBoxes(ms,8,ms.length), ud=kids.filter(function(k){return k.type==="udta"})[0];
+    var direct=[], metas=[];
+    if(ud) mpBoxes(ms,ud.ds,ud.e).forEach(function(u){
+      if(u.type==="meta"){var m=parseMetaBox(ms,u);m.where="udta";metas.push(m)}
+      else direct.push({type:u.type,raw:ms.substring(u.hs,u.e)});
+    });
+    kids.forEach(function(k){if(k.type==="meta"){var m=parseMetaBox(ms,k);m.where="moov";m.boxStart=k.hs;metas.push(m)}});
+    // dates
+    var secs=null;
+    if(all||purge.dates||ch.date==="") secs=0;
+    else if(ch.date){var dd=parseLocalDate(ch.date); if(!dd) throw new Error("Date de création invalide (format attendu : 2026-07-15 09:25:01)."); secs=Math.floor(dd.getTime()/1000)+QTEPOCH}
+    if(secs!==null) ms=setTimes(ms,secs);
+    kids=mpBoxes(ms,8,ms.length);
+    ud=kids.filter(function(k){return k.type==="udta"})[0];
+    if(all){direct=[];metas=metas.filter(function(m){return false})}
+    else{
+      var edits={};
+      if(purge.desc){edits.title="";edits.comment=""}
+      if(purge.author){edits.artist="";edits.copyright=""}
+      if(purge.device){edits.software="";edits.make="";edits.model=""}
+      if(purge.dates) edits.date="";
+      Object.keys(ch).forEach(function(k){if(k!=="gps"&&VFT[k]) edits[k]=ch[k]});
+      var dateObj=ch.date?parseLocalDate(ch.date):null;
+      var mkMir=function(){
+        var m=metas.filter(function(x){return x.htype==="mdir"&&x.where==="udta"})[0];
+        if(!m){m={head:"\x00\x00\x00\x00",htype:"mdir",hdlr:mpBox("hdlr","\x00\x00\x00\x00\x00\x00\x00\x00mdir\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"),keys:"",names:[],items:[],others:[],where:"udta"};metas.push(m)}
+        return m;
+      };
+      Object.keys(edits).forEach(function(f){
+        var spec=VFT[f], v=edits[f], found=false, tx=f==="date"&&dateObj?localDateText(dateObj).replace(" ","T"):v;
+        direct=direct.filter(function(d){
+          var isQt=spec.direct.indexOf(d.type)>=0, isG=spec.gpp.indexOf(d.type)>=0;
+          if(!isQt&&!isG) return true;
+          found=true; if(!v) return false;
+          d.raw=isQt?qtAtom(d.type,tx):gppAtom(d.type,v); return true;
+        });
+        metas.forEach(function(m){
+          m.items=m.items.filter(function(it){
+            var hit=m.htype==="mdta"?spec.mdta.indexOf(it.key)>=0:spec.ilst.indexOf(it.key)>=0;
+            if(!hit) return true;
+            found=true; if(!v) return false;
+            var val=(m.htype==="mdta"&&f==="date"&&dateObj)?(it.key==="creation_time"?dateObj.toISOString().slice(0,19)+".000000Z":localDateText(dateObj).replace(" ","T")+isoOffset(dateObj)):tx;
+            it.raw=mpItem(it.raw.substr(4,4),1,utf8enc(val)); return true;
+          });
+        });
+        if(!found&&v&&f!=="date") mkMir().items.push({type:spec.ilst[0],key:spec.ilst[0],raw:mpItem(spec.ilst[0],1,utf8enc(v))});
+      });
+      if(purge.gps||ch.gps!==undefined){
+        var g=purge.gps?null:ch.gps, iso=g?iso6709Text(g.lat,g.lng,g.alt):null, found2=false;
+        direct=direct.filter(function(d){
+          if(d.type==="\xA9xyz"){found2=true;if(!g) return false;d.raw=qtAtom("\xA9xyz",iso);return true}
+          if(d.type==="loci"){
+            found2=true; if(!g) return false;
+            var data=d.raw.slice(8), p=6, z=data.indexOf("\x00",p);
+            if(z>=0&&data.length>=z+2+12){
+              var fx=function(v){var n=Math.round(v*65536);if(n<0) n+=4294967296;return pbe32(n)};
+              data=data.slice(0,z+2)+fx(g.lng)+fx(g.lat)+fx(g.alt||0)+data.slice(z+14);
+              d.raw=mpBox("loci",data);
+            }
+            return true;
+          }
+          return true;
+        });
+        metas.forEach(function(m){
+          m.items=m.items.filter(function(it){
+            var hit=m.htype==="mdta"?it.key==="com.apple.quicktime.location.ISO6709":it.key==="\xA9xyz";
+            if(!hit) return true;
+            found2=true; if(!g) return false;
+            it.raw=mpItem(it.raw.substr(4,4),1,utf8enc(iso)); return true;
+          });
+        });
+        if(!found2&&g) direct.push({type:"\xA9xyz",raw:qtAtom("\xA9xyz",iso)});
+      }
+    }
+    var udContent=direct.map(function(d){return d.raw}).join("")+metas.filter(function(m){return m.where==="udta"}).map(metaBuild).join(""), newUd=udContent?mpBox("udta",udContent):"";
+    var moovMetas=metas.filter(function(m){return m.where==="moov"}), parts=[], placed=false;
+    kids.forEach(function(k){
+      if(k.type==="udta"){if(newUd&&!placed) parts.push(newUd); placed=true}
+      else if(k.type==="meta"){var mm=moovMetas.filter(function(x){return x.boxStart===k.hs})[0]; if(mm) parts.push(metaBuild(mm)); else if(!all) parts.push(ms.substring(k.hs,k.e))}
+      else parts.push(ms.substring(k.hs,k.e));
+    });
+    if(!placed&&newUd) parts.push(newUd);
+    var nmoov=mpBox("moov",parts.join("")), delta=nmoov.length-mv.size, after=top.slice(mi+1).some(function(t){return t.type==="mdat"});
+    var out=delta!==0&&after?mpPatch(nmoov,delta):binToU8(nmoov);
+    return new Blob([file.slice(0,mv.off),out,file.slice(mv.off+mv.size)],{type:file.type||"video/mp4"});
+  }
+  function videoEditState(V){
+    var t=V.tags, g=V.gps, v={};
+    v.v_title=t.title||""; v.desc=t.comment||""; v.artist=t.artist||""; v.copy=t.copyright||""; v.soft=t.software||""; v.make=t.make||""; v.model=t.model||"";
+    v.dto=V.date?localDateText(V.date):"";
+    v.lat=g?String(+g.lat.toFixed(6)):""; v.lng=g?String(+g.lng.toFixed(6)):""; v.alt=g&&g.alt!==null&&g.alt!==undefined?String(+(+g.alt).toFixed(2)):"";
+    var present={gps:!!g,dates:!!V.date,device:!!(t.make||t.model||t.software),author:!!(t.artist||t.copyright),desc:!!(t.title||t.comment)};
+    return {vals:v,present:present};
+  }
+  async function buildVideo(file,vals,base,purge){
+    var s=function(x){return x===undefined?"":String(x)}, ch={};
+    Object.keys(VMAP).forEach(function(k){if(s(vals[k])!==s(base[k])) ch[VMAP[k]]=s(vals[k]).trim()});
+    if(["lat","lng","alt"].some(function(k){return s(vals[k])!==s(base[k])})){
+      var la=s(vals.lat).trim(), lo=s(vals.lng).trim(), al=s(vals.alt).trim();
+      if(!la&&!lo) ch.gps=null;
+      else{
+        var a=parseNum(la), b=parseNum(lo), c=al?parseNum(al):null;
+        if(!isFinite(a)||Math.abs(a)>90) return {errs:["Latitude invalide : un nombre compris entre -90 et 90 est attendu."]};
+        if(!isFinite(b)||Math.abs(b)>180) return {errs:["Longitude invalide : un nombre compris entre -180 et 180 est attendu."]};
+        if(al&&!isFinite(c)) return {errs:["Altitude invalide : un nombre est attendu."]};
+        ch.gps={lat:a,lng:b,alt:c};
+      }
+    }
+    try{return {blob:await writeVideo(file,ch,purge),fmt:"video",note:""}}
+    catch(e){return {errs:[e&&e.message||String(e)]}}
+  }
+  /* --- vidéo : affichage, miniature, édition, verrouillages --- */
+  function audioInfoOf(it){
+    if(!it.audioP) it.audioP=mediaOf(it).then(function(M){return M&&M.kind==="audio"?M.A:null}).catch(function(){return null});
+    return it.audioP;
+  }
+  function videoThumb(it){
+    return new Promise(function(resolve){
+      var url=URL.createObjectURL(it.file), v=document.createElement("video"), done=false, tm;
+      var fin=function(r){if(done) return; done=true; clearTimeout(tm); try{v.removeAttribute("src");v.load()}catch(e){} URL.revokeObjectURL(url); resolve(r)};
+      var shot=function(){
+        try{
+          if(!v.videoWidth||!v.videoHeight) return fin(false);
+          var k=Math.min(1,160/Math.max(v.videoWidth,v.videoHeight)), c=document.createElement("canvas"), x;
+          c.width=Math.max(1,Math.round(v.videoWidth*k)); c.height=Math.max(1,Math.round(v.videoHeight*k));
+          x=c.getContext("2d"); x.fillStyle="#000"; x.fillRect(0,0,c.width,c.height); x.drawImage(v,0,0,c.width,c.height);
+          fin(c.toDataURL("image/jpeg",.75));
+        }catch(e){fin(false)}
+      };
+      v.muted=true; v.preload="auto"; v.setAttribute("playsinline","");
+      v.onerror=function(){fin(false)};
+      v.onloadeddata=function(){try{v.currentTime=Math.min(0.1,(v.duration||1)/2)}catch(e){shot()}};
+      v.onseeked=shot;
+      tm=setTimeout(function(){fin(false)},6000);
+      v.src=url;
+    });
+  }
+  function addVideoCats(it,cats,V){
+    if(V.tech.length) cats.push({label:"Technique",rows:V.tech});
+    if(V.meta.length) cats.push({label:"Métadonnées",rows:V.meta,pre:true});
+    if(V.gps){
+      it.gps=[V.gps.lat,V.gps.lng];
+      var rows=[["Coordonnées décimales",V.gps.lat.toFixed(6)+", "+V.gps.lng.toFixed(6)]];
+      if(V.gps.alt!==null&&V.gps.alt!==undefined) rows.push(["Altitude",V.gps.alt+" m"]);
+      if(V.gps.raw) rows.push(["Valeur d’origine ("+(V.gps.src||"balise")+")",V.gps.raw]);
+      cats.push({label:"GPS",rows:rows});
+    }
+    if(V.chapters&&V.chapters.length) cats.push({label:"Chapitres",rows:V.chapters.map(function(c){return [chTime(c.t),c.title]}),pre:true});
+    if(V.raw&&V.raw.length) cats.push({label:"Tous les champs",rows:V.raw,pre:true});
+  }
+  function videoEditHtml(it){
+    var ed=it.ed;
+    return '<div class="eform">'+VEF.map(function(f){return inputHtml("data-ef",f.id,f.label,f.ph||"",ed.vals,ed.orig,ed.purge,"Supprimé dans ce fichier",undefined)}).join("")+'</div>'+
+      '<p class="sub">Les dates et la position sont écrites dans le conteneur du fichier (et dans les balises QuickTime ou Android déjà présentes). L’image et le son ne sont jamais recompressés.</p>';
+  }
+  function updateAddLock(){
+    var lock=!!batch.on, d=$("drop");
+    $("pick").disabled=lock; $("folderBtn").disabled=lock; $("demoBtn").disabled=lock;
+    d.classList.toggle("locked",lock); d.setAttribute("aria-disabled",String(lock));
+    if(lock) d.setAttribute("title","Ajout de fichiers impossible pendant la modification en lot : quittez ce mode pour ajouter des fichiers.");
+    else{d.removeAttribute("title");d.removeAttribute("data-ntip")}
+  }
+  function setExtraCell(it){var td=document.querySelector('#body td[data-ex="'+it.id+'"]');if(td) td.textContent=it.extra||"—"}
+
   async function loadMeta(it){
     var f=it.file, cats=[];
     var gen=[["Nom",f.name],["Chemin",it.path||"—"],["Extension",it.ext||"—"],["Type MIME",it.type],["Taille",fmtSize(f.size)+" ("+f.size.toLocaleString("fr-FR")+" octets)"],["Modifié le",fmtDate(f.lastModified)]];
@@ -3777,9 +5662,9 @@ SOFTWARE.
     cats.push({label:"Général",rows:gen});
     if(window.exifr&&(/^image\//.test(f.type)||/\.(jpe?g|tiff?|heic|heif|avif|png|webp)$/i.test(f.name))){
       try{
-        var m=await exifr.parse(f,{tiff:true,exif:true,gps:true,interop:true,ifd1:true,iptc:true,xmp:true,icc:true,mergeOutput:false,translateKeys:true,translateValues:true,reviveValues:true});
-        if(m) Object.keys(PCATS).forEach(function(k){var r=entries(m[k]);if(r.length)cats.push({label:PCATS[k],rows:r})});
-        var g=await exifr.gps(f);
+        var m=await exifr.parse(await exifrSrc(it),{tiff:true,exif:true,gps:true,interop:true,ifd1:true,iptc:true,xmp:true,icc:true,mergeOutput:false,translateKeys:true,translateValues:true,reviveValues:true});
+        if(m) Object.keys(PCATS).forEach(function(k){var r=k==="xmp"?xmpRowsOf(m):entries(m[k]);if(r.length)cats.push({label:PCATS[k],rows:r,pre:k==="xmp"})});
+        var g=await exifr.gps(await exifrSrc(it));
         if(g&&g.latitude!=null){
           it.gps=[g.latitude,g.longitude];
           var row=["Coordonnées décimales",g.latitude.toFixed(6)+", "+g.longitude.toFixed(6)];
@@ -3788,7 +5673,21 @@ SOFTWARE.
         }
       }catch(e){}
     }
-    if(window.jsmediatags&&(/^(audio|video)\//.test(f.type)||/\.(mp3|m4a|mp4|flac|aac)$/i.test(f.name))){
+    if(/\.png$/i.test(f.name)||f.type==="image/png"){
+      try{var PT=await pngTexts(f); if(PT&&PT.length) cats.push({label:"Textes PNG",rows:PT,pre:true})}catch(e){}
+    }
+    var A=null, VI=null;
+    if(isMediaItem(it)){var MD=await mediaOf(it); if(MD&&MD.kind==="audio") A=MD.A; else if(MD&&MD.kind==="video") VI=MD.V}
+    if(VI) addVideoCats(it,cats,VI);
+    if(A){
+      if(A.tech.length) cats.push({label:"Technique",rows:A.tech});
+      if(A.own){
+        if(A.tags.length||A.cover) cats.push({label:"Tags audio",rows:A.tags.length?A.tags:[["Balises","Aucune balise de titre, d’artiste ou d’album"]],cover:A.cover,pre:true});
+        if(A.raw.length) cats.push({label:"Tous les champs",rows:A.raw,pre:true});
+      }
+      if(A.error) cats.push({label:"Lecture audio",rows:[["Avertissement","Lecture incomplète : "+A.error]]});
+    }
+    if(!VI&&(!A||!A.own)&&window.jsmediatags&&(/^(audio|video)\//.test(f.type)||/\.(mp3|m4a|mp4|aac)$/i.test(f.name))){
       try{
         var t=await new Promise(function(ok,ko){window.jsmediatags.read(f,{onSuccess:ok,onError:ko})});
         var tg=t.tags||{}, nice=[["Format",t.type+" "+(t.version||"")]], raw=[], cover=null;
@@ -3816,7 +5715,7 @@ SOFTWARE.
     if(c.cover){try{cov='<img class="cover" alt="Pochette" src="data:'+esc(c.cover.format||"image/jpeg")+';base64,'+b64(c.cover.data)+'">'}catch(e){}}
     $("panel").innerHTML='<div class="phead">'+thumbHtml(it)+'<div class="ptitle"><h2>'+esc(it.name)+'</h2><p class="sub">'+cats.length+' catégorie'+(cats.length>1?'s':'')+' de métadonnées</p></div><div class="pact">'+editCtl(it)+'<button type="button" id="jsonBtn" class="bx viewonly">'+ico("json")+'Copier en JSON</button><button type="button" id="csvBtn" class="bx viewonly">'+ico("csv")+'Copier en CSV</button></div></div>'+
       '<div class="tabs" role="tablist">'+cats.map(function(x,i){return '<button type="button" role="tab" aria-selected="'+(i===curTab)+'" data-t="'+i+'"'+(x.edit?' class="ed-ctl"':'')+'>'+esc(x.label)+'<i>('+x.rows.length+')</i></button>'}).join("")+'</div>'+
-      '<div role="tabpanel">'+cov+(c.edit?editHtml(it,c.edit):'<dl class="kv">'+c.rows.map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(fv(r[1]))+'</dd>'}).join("")+'</dl>')+map+'</div>';
+      '<div role="tabpanel">'+cov+(c.edit?editHtml(it,c.edit):'<dl class="kv'+(c.pre?" pre":"")+'">'+c.rows.map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(fv(r[1]))+'</dd>'}).join("")+'</dl>')+map+'</div>';
     initGpsMap(it); if(c.edit==="gps") startMap(it.ed.vals);
   }
 
@@ -3878,12 +5777,15 @@ SOFTWARE.
   function geoOf(it){
     if(!it.geoP) it.geoP=(async function(){
       var r=false;
-      if(window.exifr&&(/^image\//.test(it.type)||/\.(jpe?g|jfif|tiff?|heic|heif|avif|png|webp)$/i.test(it.name))){
+      if(!isImg(it)&&isVideoItem(it)){
+        var VG=await mediaOf(it);
+        if(VG&&VG.kind==="video"&&VG.V.gps){var vd=VG.V.date;r={lat:VG.V.gps.lat,lng:VG.V.gps.lng,t:vd?vd.getTime():it.mod,exact:!!vd}}
+      }else if(window.exifr&&(/^image\//.test(it.type)||/\.(jpe?g|jfif|tiff?|heic|heif|avif|png|webp)$/i.test(it.name))){
         try{
-          var g=await exifr.gps(it.file);
+          var g=await exifr.gps(await exifrSrc(it));
           if(g&&isFinite(g.latitude)&&isFinite(g.longitude)){
             var d=null;
-            try{var m=await exifr.parse(it.file,["DateTimeOriginal","CreateDate"]);d=m&&(m.DateTimeOriginal||m.CreateDate)}catch(e){}
+            try{var m=await exifr.parse(await exifrSrc(it),["DateTimeOriginal","CreateDate"]);d=m&&(m.DateTimeOriginal||m.CreateDate)}catch(e){}
             var ok=d instanceof Date&&!isNaN(d);
             r={lat:g.latitude,lng:g.longitude,t:ok?d.getTime():it.mod,exact:ok};
           }
@@ -3977,7 +5879,7 @@ SOFTWARE.
     var ll=[it.gps[0],it.gps[1]], lm=L.map(el,{scrollWheelZoom:false}).setView(ll,15);
     addBaseMaps(lm);
     gpsMap=lm;
-    L.circleMarker(ll,{radius:8,color:"#2740e6",weight:3,fillColor:"#fff",fillOpacity:1}).addTo(lm).bindTooltip(esc(it.name));
+    L.circleMarker(ll,{radius:8,color:"#2740e6",weight:3,fillColor:"#fff",fillOpacity:1}).addTo(lm).bindTooltip(esc(it.name),{className:"thm"});
   }
 
   function leafletRoute(r,pts,n){
@@ -4001,6 +5903,11 @@ SOFTWARE.
     if(it.thumbP) return it.thumbP;
     it.thumbP=(async function(){
       var u=false;
+      if(!isImg(it)&&isMediaItem(it)){
+        var MT=await mediaOf(it);
+        u=((MT&&MT.kind==="video")||(!MT&&isVideoItem(it)))?await videoThumb(it):await coverThumb(it);
+        it.thumb=u;return u;
+      }
       try{
         var bmp=await createImageBitmap(it.file), k=Math.min(1,160/Math.max(bmp.width,bmp.height)), c=document.createElement("canvas");
         c.width=Math.max(1,Math.round(bmp.width*k));c.height=Math.max(1,Math.round(bmp.height*k));
@@ -4009,7 +5916,7 @@ SOFTWARE.
         u=c.toDataURL("image/jpeg",.75);
       }catch(e){
         try{
-          var tb=window.exifr&&await exifr.thumbnail(it.file);
+          var tb=window.exifr&&await exifr.thumbnail(await exifrSrc(it));
           if(tb) u=await new Promise(function(ok){var fr=new FileReader();fr.onload=function(){ok(fr.result)};fr.onerror=function(){ok(false)};fr.readAsDataURL(new Blob([tb],{type:"image/jpeg"}))});
         }catch(e2){}
       }
@@ -4452,7 +6359,7 @@ SOFTWARE.
   var PRIV=[
     {id:"gps",label:"Position GPS (latitude, longitude, altitude, direction…)",fields:["lat","lng","alt"]},
     {id:"author",label:"Auteur, copyright et propriétaire de l’appareil",fields:["artist","copy"]},
-    {id:"desc",label:"Description et commentaire",fields:["desc"]},
+    {id:"desc",label:"Description et commentaire",fields:["desc","v_title"]},
     {id:"device",label:"Appareil, objectif et logiciel (marque, modèle…)",fields:["make","model","soft","lens"]},
     {id:"serial",label:"Numéros de série (boîtier et objectif)",fields:[]},
     {id:"dates",label:"Dates et heures (prise de vue, numérisation, modification)",fields:["dto","dtd","dt"]},
@@ -4524,7 +6431,7 @@ SOFTWARE.
     if(p.maker) del(e,[X.MakerNote]);
   }
   /* ===== Formats PNG et WebP (EXIF + textes) ===== */
-  var MIME={jpeg:"image/jpeg",png:"image/png",webp:"image/webp"};
+  var MIME={video:"video/mp4",jpeg:"image/jpeg",png:"image/png",webp:"image/webp",mp3:"audio/mpeg",flac:"audio/flac",wav:"audio/wav",aiff:"audio/aiff",ogg:"audio/ogg",mp4:"audio/mp4",wma:"audio/x-ms-wma"};
   function fmtOf(bin){
     if(bin.charCodeAt(0)===0xFF&&bin.charCodeAt(1)===0xD8) return "jpeg";
     if(bin.slice(0,8)==="\x89PNG\r\n\x1a\n") return "png";
@@ -4692,6 +6599,8 @@ SOFTWARE.
     return p;
   }
   async function buildCopy(file,vals,base,purge){
+    if(vals&&vals.__video) return await buildVideo(file,vals,base,purge);
+    var au=await buildAudio(file,vals,base,purge); if(au) return au;
     var bin=u8ToBin(new Uint8Array(await file.arrayBuffer())), fmt=fmtOf(bin);
     if(fmt==="png") return buildPng(bin,vals,base,purge);
     if(fmt==="webp") return buildWebp(bin,vals,base,purge);
@@ -4769,17 +6678,41 @@ SOFTWARE.
   async function ensureEdit(it){
     if(it.ed) return;
     var ed=it.ed={supported:false,vals:{},orig:{},base:{},purge:{},purgeSaved:{},present:{},fmt:""};
+    if(isVideoItem(it)&&!isVidEdit(it)){ed.msg="Les fichiers MKV, WebM, AVI et WMV sont en lecture seule : leurs métadonnées ne peuvent pas être modifiées.";return}
+    if(isAudEdit(it)||isVidEdit(it)){
+      try{
+        var MV=await mediaOf(it);
+        if(MV&&MV.kind==="video"){
+          if(!isVidEdit(it)){ed.msg="Format vidéo en lecture seule.";return}
+          if(MV.V.fragmented){ed.msg="Les fichiers MP4 fragmentés ne sont pas modifiables.";return}
+          var vs=videoEditState(MV.V);
+          ed.kind="video"; ed.fmt="video"; ed.base=copyObj(vs.vals); ed.base.__video="1"; ed.orig=copyObj(ed.base); ed.vals=copyObj(ed.base); ed.present=vs.present; ed.supported=true;
+          return;
+        }
+        if(isAudEdit(it)){
+          var st=await audioEditState(it.file);
+          if(st&&st.vals){
+            ed.kind="audio"; ed.fmt=st.fmt; ed.unsup=st.unsup||{}; ed.base=copyObj(st.vals); ed.base.__cover={mode:"keep"};
+            ed.cover0=st.cover?{url:URL.createObjectURL(new Blob([st.cover.data],{type:st.cover.format||"image/jpeg"}))}:null;
+            ed.orig=copyObj(ed.base); ed.vals=copyObj(ed.base); ed.supported=true;
+          }else ed.msg=(st&&st.msg)||"Fichier audio illisible.";
+        }else ed.msg="Fichier vidéo illisible.";
+      }catch(e){ed.supported=false;ed.msg="Lecture du fichier impossible : "+(e&&e.message||e)}
+      return;
+    }
     if(!window.piexif||!isJpegItem(it)) return;
     try{
       var bin=u8ToBin(new Uint8Array(await it.file.arrayBuffer())), fmt=fmtOf(bin);
       if(!fmt) return;
-      var st=readStateFmt(bin,fmt);
-      ed.base=st.state; ed.orig=copyObj(ed.base); ed.vals=copyObj(ed.base); ed.present=privPresentFmt(st.ex,bin,fmt); ed.fmt=fmt;
+      var st2=readStateFmt(bin,fmt);
+      ed.base=st2.state; ed.base.v_title=""; ed.orig=copyObj(ed.base); ed.vals=copyObj(ed.base); ed.present=privPresentFmt(st2.ex,bin,fmt); ed.fmt=fmt;
       ed.supported=true;
     }catch(e){ed.supported=false}
   }
   function panelCats(it){
     if(!editOn||!it.ed||!it.ed.supported) return it.cats;
+    if(it.ed.kind==="audio") return it.cats.concat([{label:"✏ Tags audio",edit:"audio",rows:AF}]);
+    if(it.ed.kind==="video") return it.cats.filter(function(c){return c.label!=="GPS"}).concat([{label:"✏ Infos",edit:"vinfo",rows:VEF},{label:"✏ GPS",edit:"gps",rows:GF}]);
     var cnt=function(tab){return EF.filter(function(f){return f.tab===tab})};
     return it.cats.filter(function(c){return c.label!=="GPS"}).concat([
       {label:"✏ Description",edit:"desc",rows:cnt("desc")},
@@ -4830,13 +6763,15 @@ SOFTWARE.
     var b=$(btnId); if(!b) return;
     b.disabled=!dirty||!!reason;
     var w=b.parentNode;
-    if(reason){w.setAttribute("data-tip","⚠ Enregistrement impossible : "+reason);b.removeAttribute("title")}
+    if(reason){w.setAttribute("data-tip","⚠ Enregistrement impossible : "+reason);b.removeAttribute("title");b.removeAttribute("data-ntip")}
     else{w.removeAttribute("data-tip");b.title=okTitle}
   }
   function saveHtml(id,dirty,reason,okTitle){
     return '<span class="sv"'+(reason?' data-tip="'+esc("⚠ Enregistrement impossible : "+reason)+'"':"")+'><button type="button" class="bx primary ed-ctl" id="'+id+'"'+(reason?"":' title="'+esc(okTitle)+'"')+((dirty&&!reason)?"":" disabled")+'>💾 Enregistrer</button></span>';
   }
   function editHtml(it,tab){
+    if(tab==="audio") return audioEditHtml(it);
+    if(tab==="vinfo") return videoEditHtml(it);
     if(tab==="gps") return gpsBlock("gpsSet","data-gf",it.ed.vals,it.ed.orig,it.ed.purge,"Supprimé dans ce fichier");
     return '<div class="eform">'+EF.filter(function(f){return f.tab===tab}).map(function(f){return inputHtml("data-ef",f.id,f.label,f.ph,it.ed.vals,it.ed.orig,it.ed.purge,"Supprimé dans ce fichier")}).join("")+'</div>';
   }
@@ -4852,14 +6787,14 @@ SOFTWARE.
   }
   function editCtl(it){
     if(!editOn) return "";
-    if(!it.ed||!it.ed.supported) return '<span class="sub" style="margin:0">Édition non disponible pour ce format (JPEG, PNG et WebP uniquement).</span>'+exitBtn();
-    var n=dirtyCount(it), r=gpsCheck(it.ed.vals,false,it.ed.purge);
+    if(!it.ed||!it.ed.supported) return '<span class="sub" style="margin:0">'+esc((it.ed&&it.ed.msg)||"Édition non disponible pour ce format (JPEG, PNG, WebP et fichiers audio MP3, FLAC, Ogg, Opus, M4A, WAV, AIFF, WMA uniquement).")+'</span>'+exitBtn();
+    var n=dirtyCount(it), aud=it.ed.kind==="audio", r=aud?{first:""}:gpsCheck(it.ed.vals,false,it.ed.purge);
     return exitBtn()+saveHtml("saveBtn",n>0,r.first,SAVE_TIP)+
       '<button type="button" class="bx ed-ctl" id="cancelEdit" title="Annule toutes les modifications non enregistrées et remet les informations d’origine"'+(n?"":" disabled")+'>↩ Annuler tout</button>'+
-      privBtn("privBtn",purgeCount(it.ed.purge))+allBtn("allBtn");
+      (aud?"":privBtn("privBtn",purgeCount(it.ed.purge)))+allBtn("allBtn");
   }
   function updateDirtyUI(it){
-    Array.prototype.forEach.call($("panel").querySelectorAll("input[data-ef],input[data-gf]"),function(inp){
+    Array.prototype.forEach.call($("panel").querySelectorAll("input[data-ef],input[data-gf],textarea[data-ef]"),function(inp){
       if(inp.readOnly) return;
       var k=inp.getAttribute("data-ef")||inp.getAttribute("data-gf");
       inp.classList.toggle("dirty",it.ed.vals[k]!==it.ed.orig[k]);
@@ -4924,7 +6859,7 @@ SOFTWARE.
       var r=await buildCopy(it.file,ed.vals,ed.base,ed.purge);
       if(r.errs){notify("Enregistrement impossible",r.errs);return}
       var name=modifName(it.name);
-      var mime=MIME[r.fmt]||"image/jpeg", res=await writeCopy(new Blob([binToU8(r.out)],{type:mime}),name,mime);
+      var mime=MIME[r.fmt]||"image/jpeg", res=await writeCopy(r.blob||new Blob([binToU8(r.out)],{type:mime}),name,mime);
       if(!res.done){statusEl.textContent="Enregistrement annulé.";return}
       ed.orig=copyObj(ed.vals); ed.purgeSaved=copyObj(ed.purge);
       var lines=res.picker?["La copie a été enregistrée sous le nom : "+res.name,"Le fichier d’origine n’a pas été modifié."]
@@ -4952,23 +6887,40 @@ SOFTWARE.
     openDlg($("privDlg"));
   }
   var allCtx=null;
+  function allKind(ctx){if(ctx==="batch") return batch.kind==="aud"?"aud":"img"; var it=selItem(); return it&&it.ed?(it.ed.kind==="audio"?"aud":it.ed.kind==="video"?"vid":"img"):"img"}
   function openAll(ctx){
     allCtx=ctx;
+    if(!ALLTXT) ALLTXT=[$("allBody1").textContent,$("allBody2").textContent];
+    var kd=allKind(ctx), n=batchFiles().length;
+    var what=kd==="aud"?"toutes les balises et la pochette seront supprimées":"toutes les métadonnées possibles seront supprimées";
     $("allIntro").textContent=ctx==="batch"
-      ?"Attention : toutes les métadonnées possibles seront supprimées des copies de tous les fichiers modifiables de la liste ("+batchFiles().length+" fichier"+(batchFiles().length>1?"s":"")+")."
-      :"Attention : toutes les métadonnées possibles seront supprimées de la copie de ce fichier.";
+      ?"Attention : "+what+" des copies de tous les fichiers modifiables de la liste ("+n+" fichier"+(n>1?"s":"")+")."
+      :"Attention : "+what+" de la copie de ce fichier.";
+    $("allBody1").textContent=kd==="aud"?"Cela concerne le titre, l’artiste, l’album, les dates, les paroles, les commentaires et la pochette. Une fois la copie enregistrée, ces informations ne pourront plus être récupérées dans cette copie."
+      :kd==="vid"?"Cela concerne la position GPS, les dates de création, l’auteur, le copyright, l’appareil (marque, modèle, logiciel), le titre, la description, les chapitres et les autres balises. Une fois la copie enregistrée, ces informations ne pourront plus être récupérées dans cette copie.":ALLTXT[0];
+    $("allBody2").textContent=kd==="aud"?"Le son lui-même n’est pas modifié. Les fichiers d’origine ne sont jamais modifiés, et la suppression n’est appliquée qu’à l’enregistrement."
+      :kd==="vid"?"L’image et le son ne sont pas modifiés. Les fichiers d’origine ne sont jamais modifiés, et la suppression n’est appliquée qu’à l’enregistrement (« Annuler tout » permet de la retirer avant).":ALLTXT[1];
     openDlg($("allDlg"));
   }
   function applyAll(){
     if(allCtx==="batch"){
-      PRIV.forEach(function(p){batch.purge[p.id]=true});
-      EF.concat(GF).forEach(function(f){delete batch.del[f.id];batch.vals[f.id]=SENT});
-      batch.purge.all=true; drawBatch();
+      if(batch.kind==="aud"){
+        batch.purge.aud=true; AF.forEach(function(f){delete batch.del[f.id];batch.vals[f.id]=SENT}); batch.cover={mode:"remove"}; drawBatch();
+      }else{
+        PRIV.forEach(function(p){batch.purge[p.id]=true});
+        EF.concat(GF).forEach(function(f){delete batch.del[f.id];batch.vals[f.id]=SENT});
+        batch.purge.all=true; drawBatch();
+      }
     }else{
       var it=selItem(); if(it&&it.ed){
-        PRIV.forEach(function(p){it.ed.purge[p.id]=true});
-        EF.concat(GF).forEach(function(f){it.ed.vals[f.id]=""});
-        it.ed.purge.all=true; refreshPanel();
+        if(it.ed.kind==="audio"){
+          AF.forEach(function(f){it.ed.vals[f.id]=""}); it.ed.vals.__cover={mode:"remove"}; it.ed.purge.all=true; refreshPanel();
+        }else{
+          PRIV.forEach(function(p){it.ed.purge[p.id]=true});
+          EF.concat(GF).forEach(function(f){it.ed.vals[f.id]=""});
+          if(it.ed.kind==="video") it.ed.vals.v_title="";
+          it.ed.purge.all=true; refreshPanel();
+        }
       }
     }
     closeDlg($("allDlg"));
@@ -5000,9 +6952,9 @@ SOFTWARE.
     closeDlg($("privDlg"));
   }
   /* --- modification en lot --- */
-  function batchFiles(){return items.filter(isJpegItem)}
-  function batchInit(){batch.vals={};EF.concat(GF).forEach(function(f){batch.vals[f.id]=SENT});batch.purge={};batch.del={};batch.tab=0}
-  function batchDirty(){return Object.keys(batch.vals).filter(function(k){return batch.vals[k]!==SENT&&!batch.del[k]}).length+Object.keys(batch.del).length+purgeCount(batch.purge)}
+  function batchFiles(){return itemsOfKind(batch.kind||"img")}
+  function batchInit(){batch.vals={};EF.concat(GF).concat(AF).forEach(function(f){batch.vals[f.id]=SENT});batch.purge={};batch.del={};batch.tab=0;batch.cover={mode:"keep"}}
+  /* batchDirty : version dépendant du type de fichiers, voir plus bas */
   var ERASER='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g transform="rotate(-45 12 11)"><rect x="3.5" y="7" width="17" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><line x1="11" y1="7" x2="11" y2="15" stroke="currentColor" stroke-width="2"/></g><line x1="3" y1="21" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   function batchInput(f){
     var lk=lockedBy(batch.purge,f.id), del=lk||!!batch.del[f.id], v=del?"":batch.vals[f.id], mod=del||batch.vals[f.id]!==SENT;
@@ -5012,6 +6964,7 @@ SOFTWARE.
       (isG?'<span class="tipbad" data-bad="'+f.id+'" role="alert"'+(bad?"":" hidden")+'>⚠ '+esc(bad)+'</span>':"")+'</div>';
   }
   function drawBatch(){
+    if(batch.kind==="aud"){drawBatchAudio();return}
     var p=$("panel"), files=batchFiles(), t=BTABS[batch.tab]||BTABS[0], n=files.length, ign=items.length-n;
     p.hidden=false;
     var body=t.k==="gps"
@@ -5023,8 +6976,10 @@ SOFTWARE.
       '<div class="tabs" role="tablist">'+BTABS.map(function(b,i){return '<button type="button" role="tab" class="ed-ctl" aria-selected="'+(i===batch.tab)+'" data-bt="'+i+'">'+esc(b.l)+'<i>('+cnt(b.k)+')</i></button>'}).join("")+'</div>'+
       '<div role="tabpanel">'+body+'</div>';
     if(t.k==="gps") startMap(batch.vals);
+    kindBar();
   }
   function setBatch(on){
+    if(on&&!itemsOfKind(batch.kind||"img").length) batch.kind=items.some(isJpegItem)?"img":"aud";
     if(on&&!batchFiles().length) return;
     batch.on=on;
     var b=$("batchBtn"); b.setAttribute("aria-pressed",String(on)); b.textContent=on?"✖ Quitter la modification en lot":"✏️ Modifier en lot 📚";
@@ -5033,11 +6988,17 @@ SOFTWARE.
       Array.prototype.forEach.call(document.querySelectorAll("#body tr.sel"),function(tr){tr.classList.remove("sel")});
       drawBatch();
     }else{$("panel").hidden=true;$("panel").innerHTML=""}
+    updateAddLock();
   }
+  var BATCH_TIP="Modifier les mêmes métadonnées dans tous les fichiers compatibles (photos JPEG, PNG, WebP) de la liste", BATCH_HINT="…ou sélectionnez 1 fichier pour le modifier individuellement";
   function updateBatchRow(){
-    var show=editOn&&batchFiles().length>0;
+    var hasI=items.some(isJpegItem), blocked=items.some(isMediaItem), show=editOn&&(hasI||blocked);
     $("batchRow").hidden=!show;
-    if(batch.on&&!show) setBatch(false);
+    var b=$("batchBtn"), hint=$("batchHint");
+    b.disabled=!!blocked||!hasI;
+    b.setAttribute("title",blocked?"La modification en lot est indisponible tant que la liste contient des fichiers audio ou vidéo (les copies seraient trop volumineuses). Retirez-les de la liste pour l’utiliser.":BATCH_TIP);
+    if(hint) hint.textContent=blocked?"Indisponible : la liste contient des fichiers audio ou vidéo (retirez-les pour modifier en lot).":BATCH_HINT;
+    if(batch.on&&(!show||blocked)) setBatch(false);
     else if(batch.on) drawBatch();
   }
   function batchLines(m){
@@ -5048,6 +7009,7 @@ SOFTWARE.
     return ch;
   }
   function batchSave(){
+    if(batch.kind==="aud"){batchSaveAudio();return}
     var files=batchFiles(); if(!files.length||!batchDirty()||gpsCheck(batch.vals,true,batch.purge).first) return;
     var m=batchMaps(batch.vals,batch.del), errs=applyEdits(emptyExif(),m.vals,m.base);
     if(errs.length){notify("Enregistrement impossible",errs);return}
@@ -5059,11 +7021,12 @@ SOFTWARE.
     openDlg($("batchDlg"));
   }
   async function batchRun(){
-    var files=batchFiles(), m=batchMaps(batch.vals,batch.del), purge=copyObj(batch.purge), dir=null, zip=[], ok=0, errs=[], used={};
+    var files=batchFiles(), m=batchMaps(batch.vals,batch.del), purge=batchPurge(), dir=null, zip=[], ok=0, errs=[], used={};
     if(window.showDirectoryPicker){
       try{dir=await window.showDirectoryPicker({mode:"readwrite"})}
       catch(e){if(e&&e.name==="AbortError"){statusEl.textContent="Enregistrement annulé.";return}}
     }
+    batchPrep(m);
     $("bSave")&&($("bSave").disabled=true);
     statusEl.textContent="Enregistrement des copies…";
     for(var i=0;i<files.length;i++){
@@ -5073,7 +7036,7 @@ SOFTWARE.
         if(r.errs){errs.push(f.name+" : "+r.errs.join(" "));continue}
         var name=modifName(f.name), k=name.toLowerCase();
         if(used[k]){var c=used[k]++;name=name.replace(/(\.[^.]+)$/," ("+c+")$1")}else used[k]=1;
-        var data=binToU8(r.out);
+        var data=r.blob?new Uint8Array(await r.blob.arrayBuffer()):binToU8(r.out);
         if(dir){var fh=await dir.getFileHandle(name,{create:true}), w=await fh.createWritable(); await w.write(new Blob([data],{type:MIME[r.fmt]||"image/jpeg"})); await w.close()}
         else zip.push({name:name,data:data});
         ok++;
@@ -5084,7 +7047,7 @@ SOFTWARE.
     errs.forEach(function(e){lines.push("Échec : "+e)});
     notify(errs.length?"Enregistrement terminé avec des erreurs":(dir?"Enregistrement réussi":"Enregistrement lancé"),lines);
     statusEl.textContent=ok+" copie"+(ok>1?"s":"")+" modifiée"+(ok>1?"s":"")+".";
-    if(batch.on){Object.keys(batch.vals).forEach(function(k){batch.vals[k]=SENT});batch.purge={};batch.del={};drawBatch()}
+    if(batch.on){Object.keys(batch.vals).forEach(function(k){batch.vals[k]=SENT});batch.purge={};batch.del={};batch.cover={mode:"keep"};drawBatch()}
   }
   /* --- panneau de détails, mode Édition --- */
   async function refreshPanel(){
@@ -5144,6 +7107,9 @@ SOFTWARE.
     var b=e.target.closest&&e.target.closest("button"); if(!b) return;
     if(b.id==="exitEdit"){requestExit();return}
     if(batch.on){
+      if(b.hasAttribute("data-bk")){batch.kind=b.getAttribute("data-bk");drawBatch();return}
+      if(b.id==="bCoverSet"){$("bCoverFile").click();return}
+      if(b.id==="bCoverDel"){batch.cover={mode:"remove"};drawBatch();return}
       if(b.hasAttribute("data-er")){
         var ek=b.getAttribute("data-er"), inp=$("panel").querySelector('input[data-bf="'+ek+'"]');
         if(batch.del[ek]){delete batch.del[ek];batch.vals[ek]=SENT;if(inp){inp.value=SENT;inp.placeholder=""}}
@@ -5165,7 +7131,18 @@ SOFTWARE.
     else if(b.id==="saveBtn") saveEdit(it);
     else if(b.id==="privBtn") openPriv("single");
     else if(b.id==="allBtn") openAll("single");
+    else if(b.id==="aCoverSet"){$("aCoverFile").click()}
+    else if(b.id==="aCoverDel"){it.ed.vals.__cover={mode:"remove"};refreshPanel()}
     else if(b.id==="gpsSet"){if(centerToVals(it.ed.vals,"data-gf")) updateDirtyUI(it)}
+  });
+  $("panel").addEventListener("change",async function(e){
+    var t=e.target; if(!t||(t.id!=="aCoverFile"&&t.id!=="bCoverFile")) return;
+    var f=t.files&&t.files[0]; t.value=""; if(!f) return;
+    try{
+      var bytes=await prepareCover(f), mime=coverMime(bytes), cv={mode:"set",bytes:bytes,mime:mime,url:URL.createObjectURL(new Blob([bytes],{type:mime}))};
+      if(t.id==="bCoverFile"){batch.cover=cv;drawBatch()}
+      else{var it=selItem(); if(it&&it.ed){it.ed.vals.__cover=cv;refreshPanel()}}
+    }catch(err){notify("Pochette inutilisable",[String(err&&err.message||err)])}
   });
   function drawBatchDirty(){
     Array.prototype.forEach.call($("panel").querySelectorAll("input[data-bf]"),function(inp){var k=inp.getAttribute("data-bf");inp.classList.toggle("dirty",!!batch.del[k]||batch.vals[k]!==SENT)});
@@ -5227,6 +7204,88 @@ SOFTWARE.
   $("fontSw").addEventListener("click",function(){setFont(root.getAttribute("data-font")!=="dys")});
 
   render();
+})();
+</script>
+<script>
+(function(){
+  /* Infobulles néon : les attributs title sont convertis une fois pour toutes en data-ntip,
+     de sorte que l'infobulle native du navigateur ne peut plus jamais s'afficher. */
+  var tip=document.createElement("div");
+  tip.id="ntip"; tip.setAttribute("role","tooltip"); tip.setAttribute("aria-hidden","true");
+  if("popover" in tip) tip.setAttribute("popover","manual");
+  document.body.appendChild(tip);
+  var cur=null, mute=null;
+  function conv(el){
+    var t=el.getAttribute("title");
+    if(t===null) return;
+    el.removeAttribute("title");
+    if(t==="") return;
+    el.setAttribute("data-ntip",t);
+    if(!el.hasAttribute("aria-label")&&!el.hasAttribute("aria-labelledby")&&!(el.textContent||"").trim()) el.setAttribute("aria-label",t);
+    if(cur===el&&tip.classList.contains("on")) tip.textContent=t;
+  }
+  function convTree(root){
+    if(!root||root.nodeType!==1) return;
+    if(root.hasAttribute("title")) conv(root);
+    var all=root.querySelectorAll("[title]"), i;
+    for(i=0;i<all.length;i++) conv(all[i]);
+    var st=root.querySelectorAll("svg title");
+    for(i=0;i<st.length;i++){
+      var p=st[i].parentNode;
+      if(p&&st[i].textContent){p.setAttribute("data-ntip",st[i].textContent);st[i].parentNode.removeChild(st[i])}
+    }
+  }
+  function dataOf(el){
+    var d=el.getAttribute("data-tip");
+    return d?{t:d,err:true}:{t:el.getAttribute("data-ntip")||"",err:false};
+  }
+  function place(el){
+    var r=el.getBoundingClientRect(), vw=document.documentElement.clientWidth, vh=document.documentElement.clientHeight;
+    tip.style.left="0px"; tip.style.top="0px";
+    var w=tip.offsetWidth, h=tip.offsetHeight, gap=12;
+    var x=Math.min(Math.max(8,r.left+r.width/2-w/2),Math.max(8,vw-w-8));
+    var y=r.bottom+gap; if(y+h>vh-8) y=Math.max(8,r.top-h-gap);
+    tip.style.left=Math.round(x)+"px"; tip.style.top=Math.round(y)+"px";
+  }
+  function show(el){
+    var d=dataOf(el); if(!d.t) return;
+    cur=el; tip.textContent=d.t; tip.classList.toggle("err",d.err);
+    try{if(tip.matches(":popover-open")) tip.hidePopover(); if(tip.showPopover) tip.showPopover()}catch(e){}
+    place(el); tip.classList.add("on");
+  }
+  function hide(){tip.classList.remove("on"); cur=null}
+  function find(t){return t&&t.closest?t.closest("[data-tip],[data-ntip]"):null}
+  var mo=new MutationObserver(function(recs){
+    recs.forEach(function(r){
+      if(r.type==="childList"){for(var i=0;i<r.addedNodes.length;i++) convTree(r.addedNodes[i])}
+      else if(r.attributeName==="title") conv(r.target);
+      else if(r.attributeName==="data-tip"&&r.target===cur){if(r.target.getAttribute("data-tip")) show(cur); else if(r.target.getAttribute("data-ntip")) show(cur); else hide()}
+    });
+  });
+  mo.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["title","data-tip"]});
+  convTree(document.documentElement);
+  document.addEventListener("pointerover",function(e){
+    if(e.pointerType==="touch") return;
+    var el=find(e.target);
+    if(el!==mute) mute=null;
+    if(el===cur||(el&&el===mute)) return;
+    if(!el){if(cur) hide();return}
+    show(el);
+  },true);
+  document.addEventListener("pointermove",function(e){
+    if(cur||e.pointerType==="touch") return;
+    var el=find(e.target);
+    if(el&&el!==mute) show(el);
+  },true);
+  document.addEventListener("pointerout",function(e){if(cur&&!(e.relatedTarget&&cur.contains(e.relatedTarget))) hide()},true);
+  document.addEventListener("pointerdown",function(){if(cur) mute=cur; hide()},true);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(cur) mute=cur; hide()}},true);
+  window.addEventListener("scroll",hide,true);
+  window.addEventListener("blur",hide);
+  window.addEventListener("resize",hide);
+  document.addEventListener("focusin",function(e){var el=find(e.target);if(el&&el.matches&&el.matches(":focus-visible")) show(el)},true);
+  document.addEventListener("focusout",hide,true);
+  window.__ntip={show:show,hide:hide,tip:tip};
 })();
 </script>
 </body>
