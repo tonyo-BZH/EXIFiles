@@ -9,8 +9,8 @@
 <title>EXIFiles</title>
 <script>
 /* === À MODIFIER À CHAQUE PUBLICATION (mettre aussi à jour version.json et créer la release GitHub) === */
-var APP_VERSION = "3.0";
-var APP_DATE = "15/12/2026";
+var APP_VERSION = "3.1";
+var APP_DATE = "21/12/2026";
 </script>
 <style>
 /* Leaflet 1.9.4 (BSD-2-Clause) */
@@ -745,6 +745,9 @@ body.editmode .stamp{display:block}
 .sv{position:relative;display:inline-flex}
 .kv.pre dd{white-space:pre-wrap;overflow-wrap:anywhere}
 #drop.locked{opacity:.45;filter:grayscale(1);cursor:not-allowed}
+#geoBtn{margin-left:8px}
+.geomsg{display:block;margin:8px 0 0;font-size:.85rem;line-height:1.35}
+.geomsg.bad{color:#ff6b63}
 #drop.locked *{pointer-events:none}
 .ef textarea{width:100%;box-sizing:border-box;font:inherit;padding:7px 9px;border:2px dotted #ffd400;border-radius:8px;background:transparent;color:inherit;resize:vertical;min-height:4.2em}
 .ef textarea.dirty{color:#ff6b63}
@@ -753,8 +756,6 @@ body.editmode .stamp{display:block}
 .acimg{width:120px;height:120px;display:flex;align-items:center;justify-content:center;border:2px dotted #ffd400;border-radius:10px;overflow:hidden;font-size:.8rem;text-align:center;padding:4px;box-sizing:border-box}
 .acimg img{max-width:100%;max-height:100%;display:block}
 .acbtns{display:flex;gap:10px;flex-wrap:wrap}
-.bkind{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
-.bkind button[aria-pressed="true"]{outline:2px solid #ffd400}
 #ntip{position:fixed;inset:auto;margin:0;overflow:visible;width:max-content;max-width:min(340px,86vw);padding:9px 14px;border:1px solid #0ff;border-radius:6px;background:#000;color:#0ff;font:500 13.5px/1.4 var(--body);text-align:left;white-space:normal;box-shadow:0 0 10px #0ff,0 0 20px #0ff;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility .3s;z-index:2000}
 #ntip.on{opacity:1;visibility:visible}
 #ntip.err{border-color:#ff3b30;color:#ff6b63;box-shadow:0 0 10px #ff3b30,0 0 20px #ff3b30}
@@ -5005,7 +5006,6 @@ SOFTWARE.
   }
   /* --- interface : édition des fichiers audio (fichier unique et lot) --- */
   function isAudEdit(it){return AUD_EDIT.test(it.name)}
-  function itemsOfKind(kind){return kind==="aud"?items.filter(isAudEdit):items.filter(isJpegItem)}
   function audCoverHtml(pfx,cv,orig,batchMode,off){
     var url="", msg="";
     if(cv.mode==="set") url=cv.url;
@@ -5027,51 +5027,10 @@ SOFTWARE.
     }).join("");
     return '<div class="eform">'+fields+'</div>'+audCoverHtml("a",lk?{mode:"remove"}:ed.vals.__cover,ed.cover0,false,lk);
   }
-  function batchAudInput(f){
-    var lk=!!batch.purge.aud, del=lk||!!batch.del[f.id], v=del?"":batch.vals[f.id], mod=del||batch.vals[f.id]!==SENT;
-    return '<div class="ef"><span>'+esc(f.label)+'</span><span class="efw"><input type="text" data-bf="'+f.id+'" aria-label="'+esc(f.label)+'" value="'+esc(v)+'" placeholder="'+esc(del?"Supprimé dans tous les fichiers":(f.ph||""))+'" autocomplete="off"'+(lk?" readonly":"")+' class="ed-ctl'+(mod?" dirty":"")+'">'+
-      '<button type="button" class="eraser ed-ctl" data-er="'+f.id+'" aria-pressed="'+del+'"'+(lk?" disabled":"")+' title="'+(lk?"Suppression demandée par le bouton Tout supprimer":(del?"Annuler la suppression de ce champ":"Supprimer ce champ dans tous les fichiers"))+'" aria-label="Supprimer le champ « '+esc(f.label)+' » dans tous les fichiers">'+ERASER+'</button></span></div>';
-  }
   function batchDirty(){
-    var aud=batch.kind==="aud", isA=function(k){return k.indexOf("a_")===0};
-    var n=Object.keys(batch.vals).filter(function(k){return isA(k)===aud&&batch.vals[k]!==SENT&&!batch.del[k]}).length+Object.keys(batch.del).filter(function(k){return isA(k)===aud}).length;
-    if(aud) return n+(batch.purge.aud?1:0)+(batch.cover&&batch.cover.mode!=="keep"?1:0);
-    return n+purgeCount(batch.purge)-(batch.purge.aud?1:0);
-  }
-  function batchPurge(){var p=copyObj(batch.purge); if(batch.kind==="aud") return {all:!!p.aud}; delete p.aud; return p}
-  function batchPrep(m){if(batch.kind==="aud"&&batch.cover&&batch.cover.mode!=="keep"){m.vals.__cover=batch.cover;m.base.__cover=null}}
-  function batchLinesAud(){
-    if(batch.purge.aud) return ["Suppression de toutes les balises et de la pochette"];
-    var ch=[], m=batchMaps(batch.vals,batch.del);
-    AF.forEach(function(f){if(batch.del[f.id]) ch.push(f.label+" → supprimé");else if(m.vals[f.id]!=="") ch.push(f.label+" → "+m.vals[f.id])});
-    if(batch.cover.mode==="set") ch.push("Pochette → nouvelle image"); else if(batch.cover.mode==="remove") ch.push("Pochette → retirée");
-    return ch;
-  }
-  function kindBar(){
-    var a=items.filter(isJpegItem).length, b=items.filter(isAudEdit).length; if(!a||!b) return;
-    $("panel").insertAdjacentHTML("afterbegin",'<div class="bkind" role="group" aria-label="Type de fichiers à modifier"><span>Fichiers à modifier :</span>'+
-      '<button type="button" class="bx ed-ctl" data-bk="img" aria-pressed="'+(batch.kind!=="aud")+'">🖼 Photos ('+a+')</button>'+
-      '<button type="button" class="bx ed-ctl" data-bk="aud" aria-pressed="'+(batch.kind==="aud")+'">🎵 Audio ('+b+')</button></div>');
-  }
-  function drawBatchAudio(){
-    var p=$("panel"), files=batchFiles(), n=files.length, ign=items.length-n, lk=!!batch.purge.aud;
-    p.hidden=false;
-    p.innerHTML='<div class="phead"><div class="ptitle"><h2>📚 Modification en lot audio ('+n+' / '+items.length+') ⚠️</h2><p class="sub">'+n+' fichier'+(n>1?"s":"")+' audio modifiable'+(n>1?"s":"")+' concerné'+(n>1?"s":"")+(ign?" ("+ign+" ignoré"+(ign>1?"s":"")+" : autre type ou format non pris en charge)":"")+'. Les champs « '+SENT+' » conservent les valeurs existantes ; saisissez une valeur pour l’appliquer à tous les fichiers.</p></div>'+
-      '<div class="pact">'+exitBtn()+saveHtml("bSave",batchDirty()>0,"",SAVE_TIP_B)+'<button type="button" class="bx ed-ctl" id="bCancel" title="Annule toutes les modifications non enregistrées et remet les informations d’origine"'+(batchDirty()?"":" disabled")+'>↩ Annuler tout</button>'+allBtn("bAll")+'</div></div>'+
-      '<div role="tabpanel"><div class="eform">'+AF.map(batchAudInput).join("")+'</div>'+audCoverHtml("b",lk?{mode:"remove"}:batch.cover,null,true,lk)+'</div>';
-    kindBar();
-  }
-  function batchSaveAudio(){
-    var files=batchFiles(); if(!files.length||!batchDirty()) return;
-    var ign=items.length-files.length;
-    $("batchBody").innerHTML='<p><strong>Modifications appliquées à chaque copie :</strong></p><ul>'+batchLinesAud().map(function(l){return "<li>"+esc(l)+"</li>"}).join("")+'</ul>'+
-      '<p><strong>Fichiers ciblés ('+files.length+') :</strong></p><ul class="flist">'+files.map(function(f){return "<li>"+esc(f.name)+"</li>"}).join("")+'</ul>'+
-      (ign?'<p>'+ign+' fichier'+(ign>1?"s":"")+' ignoré'+(ign>1?"s":"")+' (autre type ou format non pris en charge).</p>':"")+
-      '<p>Une copie « nom_modif.extension » est créée pour chaque fichier ; les originaux ne sont pas modifiés. Le navigateur vous demande ensuite le dossier des copies.</p>';
-    openDlg($("batchDlg"));
+    return Object.keys(batch.vals).filter(function(k){return batch.vals[k]!==SENT&&!batch.del[k]}).length+Object.keys(batch.del).length+purgeCount(batch.purge);
   }
   var ALLTXT=null;
-  function allIsAudio(ctx){if(ctx==="batch") return batch.kind==="aud"; var it=selItem(); return !!(it&&it.ed&&it.ed.kind==="audio")}
   /* audioInfoOf : voir le bloc vidéo */
   /* ===== Vidéo : lecture des métadonnées (MP4, MOV, M4V, 3GP, MKV, WebM, AVI, WMV) ===== */
   var VID_EXT=/\.(mp4|m4v|mov|3gp|3g2|mkv|webm|avi|wmv|asf)$/i, VID_EDIT=/\.(mp4|m4v|mov|3gp|3g2)$/i;
@@ -6598,6 +6557,13 @@ SOFTWARE.
     p.text=false;
     return p;
   }
+  function jfifFirst(o){   // garde l'en-tête JFIF en premier (APP0 avant APP1 Exif), comme dans le fichier d'origine
+    if(o.charCodeAt(2)!==255||o.charCodeAt(3)!==0xE1||o.substr(6,5)!=="Exif\x00") return o;
+    var l1=(o.charCodeAt(4)<<8)|o.charCodeAt(5), p=4+l1;
+    if(o.charCodeAt(p)!==255||o.charCodeAt(p+1)!==0xE0||o.substr(p+4,5)!=="JFIF\x00") return o;
+    var l0=(o.charCodeAt(p+2)<<8)|o.charCodeAt(p+3);
+    return o.slice(0,2)+o.substr(p,2+l0)+o.substr(2,2+l1)+o.slice(p+2+l0);
+  }
   async function buildCopy(file,vals,base,purge){
     if(vals&&vals.__video) return await buildVideo(file,vals,base,purge);
     var au=await buildAudio(file,vals,base,purge); if(au) return au;
@@ -6608,7 +6574,7 @@ SOFTWARE.
     var errs=applyEdits(ex,vals,base);
     if(errs.length) return {errs:errs};
     applyPurge(ex,purge||{});
-    var d=dumpSafe(ex), out=piexif.insert(d.s,bin), segs=[];
+    var d=dumpSafe(ex), out=jfifFirst(piexif.insert(d.s,bin)), segs=[];
     if(purge&&(purge.iptc||purge.all)) segs.push("iptc");
     if(purge&&(purge.xmp||purge.all)) segs.push("xmp");
     if(purge&&(purge.text||purge.all)) segs.push("com");
@@ -6659,7 +6625,7 @@ SOFTWARE.
   var batch={on:false,vals:{},purge:{},del:{},tab:0};
   var BTABS=[{k:"desc",l:"✏ Description"},{k:"dates",l:"✏ Dates"},{k:"shot",l:"✏ Prise de vue"},{k:"gps",l:"✏ GPS"}];
   function selItem(){return items.filter(function(i){return i.id===selId})[0]}
-  function isJpegItem(it){return /^image\/(jpeg|png|webp)$/i.test(it.file.type)||/\.(jpe?g|png|webp)$/i.test(it.name)}
+  function isJpegItem(it){return /^image\/(jpeg|png|webp)$/i.test(it.file.type)||/\.(jpe?g|jpe|jfif|png|webp)$/i.test(it.name)}
   function copyObj(o){var r={};Object.keys(o).forEach(function(k){r[k]=o[k]});return r}
   function openDlg(d){if(d.showModal){if(!d.open)d.showModal()}else d.setAttribute("open","")}
   function closeDlg(d){if(d.close)d.close();else d.removeAttribute("open")}
@@ -6730,7 +6696,7 @@ SOFTWARE.
   }
   function gpsBlock(btnId,attr,vals,orig,flags,lockTxt){
     var chk=gpsCheck(vals,false,flags);
-    return '<div class="gpsedit"><button type="button" class="bx primary ed-ctl" id="'+btnId+'"'+(lockedBy(flags,"lat")?" disabled":"")+' title="Copie dans les champs ci-dessous les coordonnées du viseur (centre de la carte)">📍 Mettre ces coordonnées en métadonnées</button>'+
+    return '<div class="gpsedit"><button type="button" class="bx primary ed-ctl" id="'+btnId+'"'+(lockedBy(flags,"lat")?" disabled":"")+' title="Copie dans les champs ci-dessous les coordonnées du viseur (centre de la carte)">📍 Mettre ces coordonnées en métadonnées</button>'+GEOBTN+''+
       '<div class="mapbox"><div id="editmap" class="gmap"></div><div class="xhair" aria-hidden="true"></div></div>'+
       '<div class="eform">'+GF.map(function(g){return inputHtml(attr,g.id,g.label,g.ph,vals,orig,flags,lockTxt,chk[g.id])}).join("")+'</div></div>';
   }
@@ -6803,8 +6769,41 @@ SOFTWARE.
     saveUI("saveBtn",n>0,r.first,SAVE_TIP);
     var cb=$("cancelEdit"); if(cb) cb.disabled=!n;
   }
+  /* --- carte d'édition : se géolocaliser --- */
+  var locLayer=null, locBusy=false;
+  var GEOBTN='<button type="button" class="bx ed-ctl" id="geoBtn" title="Centre la carte sur votre position actuelle. Le navigateur demande d’abord votre autorisation ; la position n’est ni envoyée ni enregistrée par l’application.">🎯 Me géolocaliser</button><span id="geoMsg" class="geomsg" role="status" aria-live="polite"></span>';
+  function fmtAcc(m){return m>=1000?(m/1000).toLocaleString("fr-FR",{maximumFractionDigits:1})+" km":m+" m"}
+  function geoSay(t,bad){var m=$("geoMsg"); if(m){m.textContent=t;m.className="geomsg"+(bad?" bad":"")}}
+  function geoZoom(ac){return ac<=30?18:ac<=100?17:ac<=400?16:ac<=1500?15:ac<=6000?13:12}
+  function locateMe(){
+    if(!editMap||!document.body.contains(editMap.getContainer())) return;
+    if(!navigator.geolocation){geoSay("La géolocalisation n’est pas disponible dans ce navigateur.",true);return}
+    if(window.isSecureContext===false){geoSay("La géolocalisation exige une page sécurisée (adresse en https:// ou localhost). Ouvrez l’application depuis une adresse sécurisée.",true);return}
+    if(locBusy){geoSay("Localisation déjà en cours…");return}
+    locBusy=true; var b=$("geoBtn"); if(b) b.disabled=true;
+    geoSay("Localisation en cours… (autorisez la demande du navigateur)");
+    navigator.geolocation.getCurrentPosition(function(p){
+      locBusy=false; var b2=$("geoBtn"); if(b2) b2.disabled=false;
+      if(!editMap||!document.body.contains(editMap.getContainer())) return;
+      var la=p.coords.latitude, lo=p.coords.longitude, ac=Math.round(p.coords.accuracy||0);
+      if(locLayer&&locLayer._map) locLayer.remove();
+      locLayer=L.layerGroup([
+        L.circle([la,lo],{radius:Math.max(ac,5),color:"#1a73e8",weight:1,fillColor:"#1a73e8",fillOpacity:.12,interactive:false}),
+        L.circleMarker([la,lo],{radius:6,color:"#fff",weight:2,fillColor:"#1a73e8",fillOpacity:1,interactive:false})
+      ]).addTo(editMap);
+      editMap.setView([la,lo],geoZoom(ac));
+      geoSay("Position trouvée (précision ± "+fmtAcc(ac)+")."+(ac>500?" Précision faible : la position vient sans doute de votre connexion et non d’un GPS.":" Ajustez le viseur si besoin, puis cliquez sur « Mettre ces coordonnées en métadonnées »."),ac>500);
+    },function(e){
+      locBusy=false; var b3=$("geoBtn"); if(b3) b3.disabled=false;
+      var c=e&&e.code;
+      geoSay(c===1?"Autorisation refusée : autorisez la localisation pour cette page (icône à gauche de l’adresse du navigateur), puis recommencez."
+        :c===2?"Position indisponible : vérifiez que la localisation est activée dans votre système (Windows, macOS, Android ou iOS)."
+        :c===3?"Délai dépassé (15 s) : la position n’a pas pu être obtenue. Recommencez, de préférence près d’une fenêtre ou en extérieur."
+        :"Impossible d’obtenir la position.",true);
+    },{enableHighAccuracy:true,timeout:15000,maximumAge:0});
+  }
   function startMap(vals){
-    var el=$("editmap"); editMap=null; editMarker=null; if(!el) return;
+    var el=$("editmap"); editMap=null; editMarker=null; locLayer=null; if(!el) return;
     if(!window.L){el.outerHTML='<p class="nomap">La bibliothèque de cartes n’a pas pu être chargée.</p>';return}
     var la=parseNum(vals.lat), lo=parseNum(vals.lng), has=validCoord(la,lo);
     editMap=L.map(el,{scrollWheelZoom:true}).setView(has?[la,lo]:PONTIVY,has?15:13);
@@ -6887,7 +6886,7 @@ SOFTWARE.
     openDlg($("privDlg"));
   }
   var allCtx=null;
-  function allKind(ctx){if(ctx==="batch") return batch.kind==="aud"?"aud":"img"; var it=selItem(); return it&&it.ed?(it.ed.kind==="audio"?"aud":it.ed.kind==="video"?"vid":"img"):"img"}
+  function allKind(ctx){if(ctx==="batch") return "img"; var it=selItem(); return it&&it.ed?(it.ed.kind==="audio"?"aud":it.ed.kind==="video"?"vid":"img"):"img"}
   function openAll(ctx){
     allCtx=ctx;
     if(!ALLTXT) ALLTXT=[$("allBody1").textContent,$("allBody2").textContent];
@@ -6904,13 +6903,9 @@ SOFTWARE.
   }
   function applyAll(){
     if(allCtx==="batch"){
-      if(batch.kind==="aud"){
-        batch.purge.aud=true; AF.forEach(function(f){delete batch.del[f.id];batch.vals[f.id]=SENT}); batch.cover={mode:"remove"}; drawBatch();
-      }else{
-        PRIV.forEach(function(p){batch.purge[p.id]=true});
-        EF.concat(GF).forEach(function(f){delete batch.del[f.id];batch.vals[f.id]=SENT});
-        batch.purge.all=true; drawBatch();
-      }
+      PRIV.forEach(function(p){batch.purge[p.id]=true});
+      EF.concat(GF).forEach(function(f){delete batch.del[f.id];batch.vals[f.id]=SENT});
+      batch.purge.all=true; drawBatch();
     }else{
       var it=selItem(); if(it&&it.ed){
         if(it.ed.kind==="audio"){
@@ -6952,8 +6947,8 @@ SOFTWARE.
     closeDlg($("privDlg"));
   }
   /* --- modification en lot --- */
-  function batchFiles(){return itemsOfKind(batch.kind||"img")}
-  function batchInit(){batch.vals={};EF.concat(GF).concat(AF).forEach(function(f){batch.vals[f.id]=SENT});batch.purge={};batch.del={};batch.tab=0;batch.cover={mode:"keep"}}
+  function batchFiles(){return items.filter(isJpegItem)}
+  function batchInit(){batch.vals={};EF.concat(GF).forEach(function(f){batch.vals[f.id]=SENT});batch.purge={};batch.del={};batch.tab=0}
   /* batchDirty : version dépendant du type de fichiers, voir plus bas */
   var ERASER='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g transform="rotate(-45 12 11)"><rect x="3.5" y="7" width="17" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><line x1="11" y1="7" x2="11" y2="15" stroke="currentColor" stroke-width="2"/></g><line x1="3" y1="21" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   function batchInput(f){
@@ -6964,11 +6959,10 @@ SOFTWARE.
       (isG?'<span class="tipbad" data-bad="'+f.id+'" role="alert"'+(bad?"":" hidden")+'>⚠ '+esc(bad)+'</span>':"")+'</div>';
   }
   function drawBatch(){
-    if(batch.kind==="aud"){drawBatchAudio();return}
     var p=$("panel"), files=batchFiles(), t=BTABS[batch.tab]||BTABS[0], n=files.length, ign=items.length-n;
     p.hidden=false;
     var body=t.k==="gps"
-      ?'<div class="gpsedit"><button type="button" class="bx primary ed-ctl" id="bGpsSet"'+(lockedBy(batch.purge,"lat")?" disabled":"")+' title="Copie dans les champs ci-dessous les coordonnées du viseur (centre de la carte)">📍 Mettre ces coordonnées en métadonnées</button><div class="mapbox"><div id="editmap" class="gmap"></div><div class="xhair" aria-hidden="true"></div></div><div class="eform">'+GF.map(batchInput).join("")+'</div></div>'
+      ?'<div class="gpsedit"><button type="button" class="bx primary ed-ctl" id="bGpsSet"'+(lockedBy(batch.purge,"lat")?" disabled":"")+' title="Copie dans les champs ci-dessous les coordonnées du viseur (centre de la carte)">📍 Mettre ces coordonnées en métadonnées</button>'+GEOBTN+'<div class="mapbox"><div id="editmap" class="gmap"></div><div class="xhair" aria-hidden="true"></div></div><div class="eform">'+GF.map(batchInput).join("")+'</div></div>'
       :'<div class="eform">'+EF.filter(function(f){return f.tab===t.k}).map(batchInput).join("")+'</div>';
     var cnt=function(k){return k==="gps"?GF.length:EF.filter(function(f){return f.tab===k}).length};
     p.innerHTML='<div class="phead"><div class="ptitle"><h2>📚 Modification en lot ('+n+' / '+items.length+') ⚠️</h2><p class="sub">'+n+' fichier'+(n>1?"s":"")+' modifiable'+(n>1?"s":"")+' concerné'+(n>1?"s":"")+(ign?" ("+ign+" ignoré"+(ign>1?"s":"")+" : format non pris en charge)":"")+'. Les champs « '+SENT+' » conservent les valeurs existantes ; saisissez une valeur pour l’appliquer à tous les fichiers.</p></div>'+
@@ -6976,10 +6970,8 @@ SOFTWARE.
       '<div class="tabs" role="tablist">'+BTABS.map(function(b,i){return '<button type="button" role="tab" class="ed-ctl" aria-selected="'+(i===batch.tab)+'" data-bt="'+i+'">'+esc(b.l)+'<i>('+cnt(b.k)+')</i></button>'}).join("")+'</div>'+
       '<div role="tabpanel">'+body+'</div>';
     if(t.k==="gps") startMap(batch.vals);
-    kindBar();
   }
   function setBatch(on){
-    if(on&&!itemsOfKind(batch.kind||"img").length) batch.kind=items.some(isJpegItem)?"img":"aud";
     if(on&&!batchFiles().length) return;
     batch.on=on;
     var b=$("batchBtn"); b.setAttribute("aria-pressed",String(on)); b.textContent=on?"✖ Quitter la modification en lot":"✏️ Modifier en lot 📚";
@@ -7009,7 +7001,6 @@ SOFTWARE.
     return ch;
   }
   function batchSave(){
-    if(batch.kind==="aud"){batchSaveAudio();return}
     var files=batchFiles(); if(!files.length||!batchDirty()||gpsCheck(batch.vals,true,batch.purge).first) return;
     var m=batchMaps(batch.vals,batch.del), errs=applyEdits(emptyExif(),m.vals,m.base);
     if(errs.length){notify("Enregistrement impossible",errs);return}
@@ -7021,12 +7012,11 @@ SOFTWARE.
     openDlg($("batchDlg"));
   }
   async function batchRun(){
-    var files=batchFiles(), m=batchMaps(batch.vals,batch.del), purge=batchPurge(), dir=null, zip=[], ok=0, errs=[], used={};
+    var files=batchFiles(), m=batchMaps(batch.vals,batch.del), purge=copyObj(batch.purge), dir=null, zip=[], ok=0, errs=[], used={};
     if(window.showDirectoryPicker){
       try{dir=await window.showDirectoryPicker({mode:"readwrite"})}
       catch(e){if(e&&e.name==="AbortError"){statusEl.textContent="Enregistrement annulé.";return}}
     }
-    batchPrep(m);
     $("bSave")&&($("bSave").disabled=true);
     statusEl.textContent="Enregistrement des copies…";
     for(var i=0;i<files.length;i++){
@@ -7036,7 +7026,7 @@ SOFTWARE.
         if(r.errs){errs.push(f.name+" : "+r.errs.join(" "));continue}
         var name=modifName(f.name), k=name.toLowerCase();
         if(used[k]){var c=used[k]++;name=name.replace(/(\.[^.]+)$/," ("+c+")$1")}else used[k]=1;
-        var data=r.blob?new Uint8Array(await r.blob.arrayBuffer()):binToU8(r.out);
+        var data=binToU8(r.out);
         if(dir){var fh=await dir.getFileHandle(name,{create:true}), w=await fh.createWritable(); await w.write(new Blob([data],{type:MIME[r.fmt]||"image/jpeg"})); await w.close()}
         else zip.push({name:name,data:data});
         ok++;
@@ -7047,7 +7037,7 @@ SOFTWARE.
     errs.forEach(function(e){lines.push("Échec : "+e)});
     notify(errs.length?"Enregistrement terminé avec des erreurs":(dir?"Enregistrement réussi":"Enregistrement lancé"),lines);
     statusEl.textContent=ok+" copie"+(ok>1?"s":"")+" modifiée"+(ok>1?"s":"")+".";
-    if(batch.on){Object.keys(batch.vals).forEach(function(k){batch.vals[k]=SENT});batch.purge={};batch.del={};batch.cover={mode:"keep"};drawBatch()}
+    if(batch.on){Object.keys(batch.vals).forEach(function(k){batch.vals[k]=SENT});batch.purge={};batch.del={};drawBatch()}
   }
   /* --- panneau de détails, mode Édition --- */
   async function refreshPanel(){
@@ -7106,10 +7096,8 @@ SOFTWARE.
   $("panel").addEventListener("click",function(e){
     var b=e.target.closest&&e.target.closest("button"); if(!b) return;
     if(b.id==="exitEdit"){requestExit();return}
+    if(b.id==="geoBtn"){locateMe();return}
     if(batch.on){
-      if(b.hasAttribute("data-bk")){batch.kind=b.getAttribute("data-bk");drawBatch();return}
-      if(b.id==="bCoverSet"){$("bCoverFile").click();return}
-      if(b.id==="bCoverDel"){batch.cover={mode:"remove"};drawBatch();return}
       if(b.hasAttribute("data-er")){
         var ek=b.getAttribute("data-er"), inp=$("panel").querySelector('input[data-bf="'+ek+'"]');
         if(batch.del[ek]){delete batch.del[ek];batch.vals[ek]=SENT;if(inp){inp.value=SENT;inp.placeholder=""}}
@@ -7136,12 +7124,11 @@ SOFTWARE.
     else if(b.id==="gpsSet"){if(centerToVals(it.ed.vals,"data-gf")) updateDirtyUI(it)}
   });
   $("panel").addEventListener("change",async function(e){
-    var t=e.target; if(!t||(t.id!=="aCoverFile"&&t.id!=="bCoverFile")) return;
+    var t=e.target; if(!t||t.id!=="aCoverFile") return;
     var f=t.files&&t.files[0]; t.value=""; if(!f) return;
     try{
       var bytes=await prepareCover(f), mime=coverMime(bytes), cv={mode:"set",bytes:bytes,mime:mime,url:URL.createObjectURL(new Blob([bytes],{type:mime}))};
-      if(t.id==="bCoverFile"){batch.cover=cv;drawBatch()}
-      else{var it=selItem(); if(it&&it.ed){it.ed.vals.__cover=cv;refreshPanel()}}
+      var it=selItem(); if(it&&it.ed){it.ed.vals.__cover=cv;refreshPanel()}
     }catch(err){notify("Pochette inutilisable",[String(err&&err.message||err)])}
   });
   function drawBatchDirty(){
