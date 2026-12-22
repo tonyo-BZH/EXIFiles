@@ -37,5 +37,5 @@ Visitez le [WIKI](https://github.com/tonyo-BZH/EXIFiles/wiki) pour plus de déta
 ***
 
 
-<img src="https://github.com/tonyo-BZH/EXIFiles/blob/main/ressources/logos/bandeau_slogan.jpg" alt="Bandeau" width="800">  
+<img src="https://github.com/tonyo-BZH/EXIFiles/blob/main/ressources/logos/bandeau_slogan-noir.jpg" alt="Bandeau" width="800">  
 
